@@ -275,7 +275,8 @@ main {
 }
 
 .gate-card,
-.qr-card {
+.qr-card,
+.retake-auth-card {
   margin-bottom: 18px;
   padding: 21px;
   border: 1px solid var(--line);
@@ -292,14 +293,16 @@ main {
 }
 
 .gate-overview h2,
-.qr-card h2 {
+.qr-card h2,
+.retake-auth-card h2 {
   margin: 0;
   font-family: var(--serif);
   font-size: 22px;
 }
 
 .gate-status-text,
-.qr-card p {
+.qr-card p,
+.retake-auth-card p {
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 11px;
@@ -406,6 +409,35 @@ main {
 .qr-code img {
   max-width: 100%;
   height: auto;
+}
+
+.retake-auth-card {
+  display: grid;
+  align-items: center;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+}
+
+.retake-auth-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.retake-auth-controls input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  color: var(--ink);
+  border: 1px solid #d8dfda;
+  border-radius: 9px;
+  background: #fbfcfa;
+}
+
+.retake-auth-controls button {
+  flex: 0 0 auto;
+  min-width: 100px;
+  min-height: 42px;
+  padding: 0 14px;
 }
 
 .stat-grid {
@@ -602,6 +634,14 @@ tbody tr:last-child td {
 
   .qr-card {
     grid-template-columns: 1fr;
+  }
+
+  .retake-auth-card {
+    grid-template-columns: 1fr;
+  }
+
+  .retake-auth-controls {
+    flex-direction: column;
   }
 
   .qr-code {

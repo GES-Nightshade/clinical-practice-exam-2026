@@ -36,6 +36,8 @@
     closeGateButton: document.querySelector("#close-gate-button"),
     examQr: document.querySelector("#exam-qr"),
     studentLink: document.querySelector("#student-link"),
+    manualStudentId: document.querySelector("#manual-student-id"),
+    manualRetakeButton: document.querySelector("#manual-retake-button"),
     statCount: document.querySelector("#stat-count"),
     statAverage: document.querySelector("#stat-average"),
     statHighest: document.querySelector("#stat-highest"),
@@ -73,6 +75,19 @@
     elements.logoutButton.addEventListener("click", logout);
     elements.openGateButton.addEventListener("click", openExamGate);
     elements.closeGateButton.addEventListener("click", closeExamGate);
+    elements.manualRetakeButton.addEventListener("click", () => {
+      const studentId = elements.manualStudentId.value.trim();
+      if (!studentId) {
+        showToast("请先输入学生学号");
+        return;
+      }
+      elements.manualRetakeButton.disabled = true;
+      allowStudentRetake(studentId)
+        .catch((error) => showToast(`授权失败：${error.message}`))
+        .finally(() => {
+          elements.manualRetakeButton.disabled = false;
+        });
+    });
     elements.searchInput.addEventListener("input", () => {
       state.filter = elements.searchInput.value.trim().toLowerCase();
       renderTable();
@@ -341,24 +356,40 @@
 
   async function resetRecord(record) {
     const confirmed = window.confirm(
-      `确认删除 ${record.name}（${record.student_id}）的考试记录，并允许其重新考试吗？`
+      `确认授权 ${record.name}（${record.student_id}）重考一次吗？原记录会归档保留。`
     );
     if (!confirmed) return;
 
+    elements.manualRetakeButton.disabled = true;
     try {
-      const response = await fetch(
-        `${baseUrl()}/rest/v1/exam_attempts?id=eq.${encodeURIComponent(record.id)}`,
-        { method: "DELETE", headers: authHeaders() }
-      );
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.message || `HTTP ${response.status}`);
-      }
-      showToast("记录已删除，该学号可以重新考试");
+      await allowStudentRetake(record.student_id, false);
       await loadRecords();
     } catch (error) {
-      showToast(`删除失败：${error.message}`);
+      showToast(`授权失败：${error.message}`);
+    } finally {
+      elements.manualRetakeButton.disabled = false;
     }
+  }
+
+  async function allowStudentRetake(studentId, notify = true) {
+    const response = await fetch(
+      `${baseUrl()}/rest/v1/rpc/teacher_allow_retake`,
+      {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ p_student_id: studentId }),
+      }
+    );
+    const data = await response.json();
+    if (!response.ok || !data?.ok) {
+      throw new Error(data.message || `HTTP ${response.status}`);
+    }
+    if (notify) {
+      elements.manualStudentId.value = "";
+      showToast(`已允许学号 ${studentId} 重考一次`);
+      await loadRecords();
+    }
+    return data;
   }
 
   function exportCsv() {

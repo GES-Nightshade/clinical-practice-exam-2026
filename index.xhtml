@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    />
+    <meta name="theme-color" content="#123c3a" />
+    <title>临床实践方法学期末考试</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="返回考试首页" id="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M9 5.5h14a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-15a3 3 0 0 1 3-3Z" />
+              <path d="M11 11h10M11 15.5h10M11 20h6" />
+            </svg>
+          </span>
+          <span>
+            <strong>临床实践方法学</strong>
+            <small>FINAL ASSESSMENT</small>
+          </span>
+        </a>
+        <div class="header-status" id="header-status">
+          <span class="status-dot"></span>
+          安全答题
+        </div>
+      </header>
+
+      <main>
+        <section class="view intro-view" id="intro-view">
+          <div class="hero-copy">
+            <p class="eyebrow">CLINICAL PRACTICE METHODOLOGY</p>
+            <h1>期末随机测评</h1>
+            <p class="hero-description">
+              从完整题库中随机抽取 30 题。请独立完成，考试期间请勿切换页面或应用。
+            </p>
+
+            <div class="rule-grid" aria-label="考试规则">
+              <article class="rule-card">
+                <span class="rule-number">30</span>
+                <span>随机题量</span>
+                <small>题库无重复抽取</small>
+              </article>
+              <article class="rule-card">
+                <span class="rule-number">20<em>min</em></span>
+                <span>考试限时</span>
+                <small>开始后计时不暂停</small>
+              </article>
+              <article class="rule-card">
+                <span class="rule-number">100</span>
+                <span>试卷满分</span>
+                <small>按答对比例折算</small>
+              </article>
+            </div>
+          </div>
+
+          <div class="entry-card">
+            <div class="entry-card-heading">
+              <div>
+                <p class="section-kicker">EXAM ENTRY</p>
+                <h2 id="entry-title">进入考试</h2>
+              </div>
+              <span class="secure-badge">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M5.5 8V6.4a4.5 4.5 0 0 1 9 0V8M4 8h12v8.5H4Z" />
+                </svg>
+                单设备
+              </span>
+            </div>
+
+            <div class="resume-notice" id="resume-notice" hidden>
+              <strong>检测到未完成试卷</strong>
+              <span>输入访问码可继续作答，倒计时不会暂停。</span>
+            </div>
+
+            <form id="entry-form" novalidate>
+              <label class="field">
+                <span>访问码</span>
+                <input
+                  id="access-code"
+                  name="access-code"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  maxlength="32"
+                  placeholder="请输入授课教师提供的访问码"
+                  required
+                />
+              </label>
+
+              <div id="identity-fields">
+                <div class="identity-grid">
+                  <label class="field">
+                    <span>姓名</span>
+                    <input
+                      id="student-name"
+                      name="student-name"
+                      type="text"
+                      autocomplete="name"
+                      maxlength="24"
+                      placeholder="请输入姓名"
+                      required
+                    />
+                  </label>
+                  <label class="field">
+                    <span>学号</span>
+                    <input
+                      id="student-id"
+                      name="student-id"
+                      type="text"
+                      autocomplete="off"
+                      inputmode="text"
+                      maxlength="30"
+                      placeholder="请输入学号"
+                      required
+                    />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>学院</span>
+                  <input
+                    id="college"
+                    name="college"
+                    type="text"
+                    autocomplete="organization"
+                    maxlength="32"
+                    placeholder="请输入学院名称"
+                    required
+                  />
+                </label>
+              </div>
+
+              <label class="consent-row" id="consent-row">
+                <input id="consent" type="checkbox" required />
+                <span class="custom-checkbox" aria-hidden="true"></span>
+                <span>
+                  我已阅读考试规则，并承诺独立完成。知晓切换页面、应用或窗口将导致本次问卷立即作废。
+                </span>
+              </label>
+
+              <button class="primary-button" id="enter-button" type="submit">
+                <span>开始考试</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="m7 4 6 6-6 6" />
+                </svg>
+              </button>
+              <p class="form-message" id="form-message" role="alert" aria-live="polite"></p>
+            </form>
+
+            <div class="device-note">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="5" y="2.5" width="10" height="15" rx="2" />
+                <path d="M8.5 14.5h3" />
+              </svg>
+              <p>同一浏览器设备仅允许开始一次考试。开始后刷新页面可继续，计时不会重置。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="view exam-view" id="exam-view" hidden>
+          <div class="exam-topbar">
+            <div class="exam-title-block">
+              <p class="section-kicker">IN PROGRESS</p>
+              <h1>临床实践方法学期末考试</h1>
+            </div>
+            <div class="exam-metrics">
+              <div class="metric">
+                <span>已答</span>
+                <strong id="answered-count">0 / 30</strong>
+              </div>
+              <div class="metric metric-timer" id="timer-metric">
+                <span>剩余时间</span>
+                <strong id="timer">20:00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="guard-banner">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>防作弊监控已开启</span>
+            <span class="guard-divider"></span>
+            <span>切换页面、应用或窗口将立即交卷并作废</span>
+          </div>
+
+          <div class="exam-layout">
+            <section class="question-panel" aria-live="polite">
+              <div class="question-meta">
+                <span id="question-number">第 1 题</span>
+                <span>单选题 · 每题同分</span>
+              </div>
+              <h2 class="question-title" id="question-title"></h2>
+              <div class="options" id="options"></div>
+              <div class="question-actions">
+                <button class="text-button" id="previous-button" type="button">
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="m13 4-6 6 6 6" />
+                  </svg>
+                  上一题
+                </button>
+                <button class="secondary-button" id="next-button" type="button">
+                  下一题
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="m7 4 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </section>
+
+            <aside class="answer-sheet">
+              <div class="answer-sheet-header">
+                <div>
+                  <p class="section-kicker">ANSWER SHEET</p>
+                  <h2>答题卡</h2>
+                </div>
+                <span id="progress-percent">0%</span>
+              </div>
+              <progress class="progress-track" id="progress-bar" max="30" value="0">
+                0%
+              </progress>
+              <div class="question-nav" id="question-nav" aria-label="题目导航"></div>
+              <div class="legend">
+                <span><i class="legend-current"></i>当前</span>
+                <span><i class="legend-answered"></i>已答</span>
+                <span><i class="legend-empty"></i>未答</span>
+              </div>
+              <button class="submit-button" id="submit-button" type="button">提交试卷</button>
+              <p class="autosave-note">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 10.5 8 14l8-8" />
+                </svg>
+                答案已自动保存
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view result-view" id="result-view" hidden>
+          <div class="result-card" id="result-card">
+            <div class="result-icon" id="result-icon" aria-hidden="true"></div>
+            <p class="section-kicker" id="result-kicker">SUBMISSION COMPLETE</p>
+            <h1 id="result-title">试卷已提交</h1>
+            <p class="result-message" id="result-message"></p>
+
+            <div class="score-panel" id="score-panel">
+              <span>本次得分</span>
+              <strong id="score-value">0</strong>
+              <small>/ 100</small>
+            </div>
+
+            <dl class="receipt" id="receipt"></dl>
+
+            <div class="result-actions">
+              <button class="primary-button" id="copy-receipt-button" type="button">
+                <span>复制成绩凭证</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <rect x="7" y="7" width="9" height="10" rx="1.5" />
+                  <path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v8A1.5 1.5 0 0 0 4.5 14H7" />
+                </svg>
+              </button>
+              <p class="copy-status" id="copy-status" role="status"></p>
+            </div>
+
+            <p class="receipt-note">
+              本设备已完成本次考试，不能再次开始。请妥善保存成绩凭证。
+            </p>
+          </div>
+        </section>
+
+        <section class="view locked-view" id="locked-view" hidden>
+          <div class="locked-card">
+            <span class="locked-mark" aria-hidden="true">×</span>
+            <p class="section-kicker">DEVICE LOCKED</p>
+            <h1>本设备已有考试记录</h1>
+            <p>同一设备仅允许开始一次考试。刷新页面不会获得新的答题机会。</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>临床实践方法学 · 在线测评</span>
+        <span>倒计时以系统时间为准</span>
+      </footer>
+    </div>
+
+    <div class="dialog-backdrop" id="submit-dialog" hidden>
+      <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <span class="dialog-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 8v5M12 16.5v.1" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+        </span>
+        <h2 id="dialog-title">确认提交试卷？</h2>
+        <p id="dialog-message">提交后将无法修改答案。</p>
+        <div class="dialog-actions">
+          <button class="text-button" id="cancel-submit-button" type="button">继续检查</button>
+          <button class="primary-button compact" id="confirm-submit-button" type="button">
+            确认提交
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="loading-overlay" id="loading-overlay" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <p>正在验证访问码…</p>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

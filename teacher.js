@@ -8,6 +8,9 @@
     records: [],
     filter: "",
     status: "all",
+    bankQuestions: new Map(),
+    bankError: null,
+    detailRecord: null,
   };
 
   const elements = {
@@ -42,6 +45,12 @@
     statAverage: document.querySelector("#stat-average"),
     statHighest: document.querySelector("#stat-highest"),
     statInvalidated: document.querySelector("#stat-invalidated"),
+    detailModal: document.querySelector("#detail-modal"),
+    detailTitle: document.querySelector("#detail-title"),
+    detailSummary: document.querySelector("#detail-summary"),
+    detailList: document.querySelector("#detail-list"),
+    detailClose: document.querySelector("#detail-close"),
+    exportDetailButton: document.querySelector("#export-detail-button"),
     toast: document.querySelector("#teacher-toast"),
   };
 
@@ -87,6 +96,14 @@
         .finally(() => {
           elements.manualRetakeButton.disabled = false;
         });
+    });
+    elements.detailClose.addEventListener("click", closeDetail);
+    elements.detailModal.addEventListener("click", (event) => {
+      if (event.target === elements.detailModal) closeDetail();
+    });
+    elements.exportDetailButton.addEventListener("click", exportDetailCsv);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !elements.detailModal.hidden) closeDetail();
     });
     elements.searchInput.addEventListener("input", () => {
       state.filter = elements.searchInput.value.trim().toLowerCase();
@@ -248,6 +265,10 @@
         "submit_reason",
         "started_at",
         "completed_at",
+        "question_ids",
+        "answers",
+        "gate_distance_m",
+        "gate_accuracy_m",
       ].join(",");
       const response = await fetch(
         `${baseUrl()}/rest/v1/exam_attempts?select=${fields}&order=completed_at.desc`,
@@ -261,6 +282,11 @@
       renderDashboard();
       elements.lastUpdated.textContent = `最后更新：${formatDateTime(new Date().toISOString())}`;
       await loadGate();
+      try {
+        await ensureExamBank();
+      } catch (error) {
+        state.bankError = error;
+      }
     } catch (error) {
       if (String(error.message).includes("JWT")) {
         clearSession();
@@ -336,12 +362,18 @@
       row.append(statusCell, cell(formatDateTime(record.completed_at)));
 
       const actionCell = document.createElement("td");
+      const detailButton = document.createElement("button");
+      detailButton.className = "detail-button";
+      detailButton.type = "button";
+      detailButton.textContent = "查看明细";
+      detailButton.addEventListener("click", () => openDetail(record));
+
       const resetButton = document.createElement("button");
       resetButton.className = "reset-button";
       resetButton.type = "button";
       resetButton.textContent = "允许重考";
       resetButton.addEventListener("click", () => resetRecord(record));
-      actionCell.append(resetButton);
+      actionCell.append(detailButton, resetButton);
       row.append(actionCell);
       elements.resultsBody.append(row);
     }
@@ -352,6 +384,172 @@
     element.textContent = text || "—";
     if (className) element.className = className;
     return element;
+  }
+
+  async function ensureExamBank() {
+    if (state.bankQuestions.size) return;
+
+    const keyResponse = await fetch(
+      `${baseUrl()}/rest/v1/rpc/teacher_get_bank_key`,
+      {
+        method: "POST",
+        headers: authHeaders(),
+        body: "{}",
+      }
+    );
+    const keyData = await keyResponse.json();
+    if (!keyResponse.ok || typeof keyData !== "string") {
+      throw new Error(keyData.message || `无法读取题库密钥：HTTP ${keyResponse.status}`);
+    }
+
+    const payloadResponse = await fetch("./bank.enc.json", { cache: "no-store" });
+    if (!payloadResponse.ok) throw new Error("无法读取加密题库");
+    const payload = await payloadResponse.json();
+    const subtle = window.crypto.subtle;
+    const material = await subtle.importKey(
+      "raw",
+      new TextEncoder().encode(keyData),
+      "PBKDF2",
+      false,
+      ["deriveKey"]
+    );
+    const key = await subtle.deriveKey(
+      {
+        name: "PBKDF2",
+        hash: "SHA-256",
+        salt: fromBase64(payload.salt),
+        iterations: payload.iterations,
+      },
+      material,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["decrypt"]
+    );
+    const plaintext = await subtle.decrypt(
+      { name: "AES-GCM", iv: fromBase64(payload.iv) },
+      key,
+      fromBase64(payload.data)
+    );
+    const bank = JSON.parse(new TextDecoder().decode(plaintext));
+    state.bankQuestions = new Map(
+      bank.questions.map((question) => [Number(question.id), question])
+    );
+    state.bankError = null;
+  }
+
+  async function openDetail(record) {
+    try {
+      await ensureExamBank();
+    } catch (error) {
+      showToast(`无法读取逐题明细：${error.message}`);
+      return;
+    }
+
+    state.detailRecord = record;
+    const invalid = record.status === "invalidated";
+    elements.detailTitle.textContent = `${record.name} · 逐题明细`;
+    elements.detailSummary.textContent =
+      `${record.student_id}｜${record.college}｜` +
+      `${invalid ? "问卷作废（计 0 分）" : `得分 ${formatScore(record.score)} / 30`}｜` +
+      `答对 ${record.correct_count} / 30`;
+    elements.detailList.replaceChildren();
+
+    const answers = record.answers || {};
+    const questionIds = Array.isArray(record.question_ids) ? record.question_ids : [];
+    questionIds.forEach((questionId, index) => {
+      const question = state.bankQuestions.get(Number(questionId));
+      if (!question) return;
+
+      const selected = String(answers[questionId] || "").toUpperCase();
+      const isCorrect = selected === question.answer;
+      const item = document.createElement("article");
+      item.className = "detail-question";
+      if (!isCorrect) item.classList.add("is-wrong");
+
+      const heading = document.createElement("div");
+      heading.className = "detail-question-heading";
+      const number = document.createElement("span");
+      number.className = "detail-number";
+      number.textContent = String(index + 1);
+      const prompt = document.createElement("h3");
+      prompt.textContent = question.prompt;
+      heading.append(number, prompt);
+
+      const answerLine = document.createElement("div");
+      answerLine.className = "detail-answer-line";
+      const studentAnswer = optionSummary(question, selected);
+      const correctAnswer = optionSummary(question, question.answer);
+      const chosen = document.createElement("span");
+      chosen.append("学生答案：");
+      const chosenStrong = document.createElement("strong");
+      chosenStrong.textContent = selected ? studentAnswer : "未作答";
+      chosen.append(chosenStrong);
+      const correct = document.createElement("span");
+      correct.append("正确答案：");
+      const correctStrong = document.createElement("strong");
+      correctStrong.textContent = correctAnswer;
+      correct.append(correctStrong);
+      answerLine.append(chosen, correct);
+
+      const options = document.createElement("details");
+      options.className = "detail-options";
+      const optionsSummary = document.createElement("summary");
+      optionsSummary.textContent = "查看全部选项";
+      const list = document.createElement("ol");
+      list.setAttribute("type", "A");
+      for (const option of question.options) {
+        const optionItem = document.createElement("li");
+        optionItem.textContent = option.text;
+        list.append(optionItem);
+      }
+      options.append(optionsSummary, list);
+      item.append(heading, answerLine, options);
+      elements.detailList.append(item);
+    });
+
+    elements.detailModal.hidden = false;
+    elements.detailClose.focus();
+  }
+
+  function optionSummary(question, answer) {
+    if (!answer) return "未作答";
+    const option = question.options.find((item) => item.key === answer);
+    return `${answer}. ${option?.text || ""}`;
+  }
+
+  function closeDetail() {
+    elements.detailModal.hidden = true;
+    state.detailRecord = null;
+  }
+
+  function exportDetailCsv() {
+    const record = state.detailRecord;
+    if (!record) return;
+
+    const rows = [
+      ["序号", "题目", "学生答案", "正确答案", "是否正确"],
+      ...(record.question_ids || []).map((questionId, index) => {
+        const question = state.bankQuestions.get(Number(questionId));
+        if (!question) return [index + 1, "题目数据缺失", "", "", ""];
+        const selected = String(record.answers?.[questionId] || "").toUpperCase();
+        return [
+          index + 1,
+          question.prompt,
+          optionSummary(question, selected),
+          optionSummary(question, question.answer),
+          selected === question.answer ? "正确" : "错误",
+        ];
+      }),
+    ];
+    downloadCsv(
+      rows,
+      `逐题明细-${record.student_id}-${formatFileDate(new Date())}.csv`
+    );
+  }
+
+  function fromBase64(value) {
+    const binary = atob(value);
+    return Uint8Array.from(binary, (character) => character.charCodeAt(0));
   }
 
   async function resetRecord(record) {
@@ -424,6 +622,24 @@
     link.remove();
     URL.revokeObjectURL(url);
     showToast(`已导出 ${records.length} 条成绩`);
+  }
+
+  function downloadCsv(rows, filename) {
+    const csv = `\uFEFF${rows
+      .map((row) =>
+        row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",")
+      )
+      .join("\r\n")}`;
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    showToast("逐题明细已导出");
   }
 
   function logout() {

@@ -178,6 +178,27 @@
       </section>
     </main>
 
+    <div class="detail-backdrop" id="detail-modal" hidden="hidden">
+      <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <div class="detail-header">
+          <div>
+            <p class="kicker">ANSWER REVIEW</p>
+            <h2 id="detail-title">逐题明细</h2>
+            <p id="detail-summary"></p>
+          </div>
+          <button class="detail-close" id="detail-close" type="button" aria-label="关闭">
+            ×
+          </button>
+        </div>
+        <div class="detail-list" id="detail-list"></div>
+        <div class="detail-footer">
+          <button class="outline-button" type="button" id="export-detail-button">
+            导出逐题明细
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div class="teacher-toast" id="teacher-toast" role="status" aria-live="polite"></div>
     <script src="./vendor/qrcode.js"></script>
     <script src="./supabase-config.js"></script>

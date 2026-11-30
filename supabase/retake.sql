@@ -232,3 +232,27 @@ grant execute on function public.exam_retake_status(text) to anon, authenticated
 grant execute on function public.exam_gate_check(
   text, double precision, double precision, double precision
 ) to anon, authenticated;
+
+create or replace function public.teacher_get_bank_key()
+returns text
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_key text;
+begin
+  if not public.is_exam_teacher() then
+    raise exception 'not_authorized';
+  end if;
+  select bank_key into v_key from public.exam_gate where id = 1;
+  if v_key is null or v_key = '' then
+    raise exception 'bank_key_not_configured';
+  end if;
+  return v_key;
+end;
+$$;
+
+revoke all on function public.teacher_get_bank_key() from public;
+grant execute on function public.teacher_get_bank_key() to authenticated;

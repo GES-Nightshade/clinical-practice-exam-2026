@@ -77,12 +77,12 @@
               </span>
             </div>
 
-            <div class="resume-notice" id="resume-notice" hidden>
+            <div class="resume-notice" id="resume-notice" hidden="hidden">
               <strong>检测到未完成试卷</strong>
               <span>输入访问码可继续作答，倒计时不会暂停。</span>
             </div>
 
-            <form id="entry-form" novalidate>
+            <form id="entry-form" novalidate="novalidate">
               <label class="field">
                 <span>访问码</span>
                 <input
@@ -95,7 +95,7 @@
                   spellcheck="false"
                   maxlength="32"
                   placeholder="请输入授课教师提供的访问码"
-                  required
+                  required="required"
                 />
               </label>
 
@@ -110,7 +110,7 @@
                       autocomplete="name"
                       maxlength="24"
                       placeholder="请输入姓名"
-                      required
+                      required="required"
                     />
                   </label>
                   <label class="field">
@@ -123,7 +123,7 @@
                       inputmode="text"
                       maxlength="30"
                       placeholder="请输入学号"
-                      required
+                      required="required"
                     />
                   </label>
                 </div>
@@ -136,13 +136,13 @@
                     autocomplete="organization"
                     maxlength="32"
                     placeholder="请输入学院名称"
-                    required
+                    required="required"
                   />
                 </label>
               </div>
 
               <label class="consent-row" id="consent-row">
-                <input id="consent" type="checkbox" required />
+                <input id="consent" type="checkbox" required="required" />
                 <span class="custom-checkbox" aria-hidden="true"></span>
                 <span>
                   我已阅读考试规则，并承诺独立完成。知晓切换页面、应用或窗口将导致本次问卷立即作废。
@@ -168,7 +168,7 @@
           </div>
         </section>
 
-        <section class="view exam-view" id="exam-view" hidden>
+        <section class="view exam-view" id="exam-view" hidden="hidden">
           <div class="exam-topbar">
             <div class="exam-title-block">
               <p class="section-kicker">IN PROGRESS</p>
@@ -245,7 +245,7 @@
           </div>
         </section>
 
-        <section class="view result-view" id="result-view" hidden>
+        <section class="view result-view" id="result-view" hidden="hidden">
           <div class="result-card" id="result-card">
             <div class="result-icon" id="result-icon" aria-hidden="true"></div>
             <p class="section-kicker" id="result-kicker">SUBMISSION COMPLETE</p>
@@ -277,7 +277,7 @@
           </div>
         </section>
 
-        <section class="view locked-view" id="locked-view" hidden>
+        <section class="view locked-view" id="locked-view" hidden="hidden">
           <div class="locked-card">
             <span class="locked-mark" aria-hidden="true">×</span>
             <p class="section-kicker">DEVICE LOCKED</p>
@@ -293,7 +293,7 @@
       </footer>
     </div>
 
-    <div class="dialog-backdrop" id="submit-dialog" hidden>
+    <div class="dialog-backdrop" id="submit-dialog" hidden="hidden">
       <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
         <span class="dialog-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -313,7 +313,7 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <div class="loading-overlay" id="loading-overlay" hidden>
+    <div class="loading-overlay" id="loading-overlay" hidden="hidden">
       <span class="spinner" aria-hidden="true"></span>
       <p>正在验证访问码…</p>
     </div>

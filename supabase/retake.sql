@@ -14,6 +14,9 @@ create table if not exists public.exam_retake_permissions (
   used_at timestamptz
 );
 
+alter table public.exam_gate
+  add column if not exists bank_key text not null default 'CPM-7K3Q-9M2X';
+
 alter table public.exam_attempt_history enable row level security;
 alter table public.exam_retake_permissions enable row level security;
 revoke all on table public.exam_attempt_history from anon, authenticated;
@@ -116,7 +119,7 @@ set search_path = public, pg_temp
 as $$
 declare
   g public.exam_gate%rowtype;
-  d double precision;
+  d numeric;
   t uuid;
 begin
   select * into g from public.exam_gate where id = 1;
@@ -168,11 +171,11 @@ begin
     );
   end if;
 
-  d := 2 * 6371000 * asin(sqrt(
+  d := (2 * 6371000 * asin(sqrt(
     power(sin(radians(p_latitude - g.latitude) / 2), 2) +
     cos(radians(g.latitude)) * cos(radians(p_latitude)) *
     power(sin(radians(p_longitude - g.longitude) / 2), 2)
-  ));
+  )))::numeric;
 
   if d > g.radius_m then
     return jsonb_build_object(
@@ -210,6 +213,7 @@ begin
   return jsonb_build_object(
     'ok', true,
     'ticket', t,
+    'bank_key', g.bank_key,
     'distance_m', round(d, 1),
     'accuracy_m', round(p_accuracy::numeric, 1),
     'radius_m', g.radius_m

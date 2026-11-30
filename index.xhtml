@@ -79,26 +79,10 @@
 
             <div class="resume-notice" id="resume-notice" hidden="hidden">
               <strong>检测到未完成试卷</strong>
-              <span>输入访问码可继续作答，倒计时不会暂停。</span>
+              <span>继续作答前需要重新通过当前考场的定位校验，倒计时不会暂停。</span>
             </div>
 
             <form id="entry-form" novalidate="novalidate">
-              <label class="field">
-                <span>访问码</span>
-                <input
-                  id="access-code"
-                  name="access-code"
-                  type="text"
-                  inputmode="text"
-                  autocomplete="off"
-                  autocapitalize="characters"
-                  spellcheck="false"
-                  maxlength="32"
-                  placeholder="请输入授课教师提供的访问码"
-                  required="required"
-                />
-              </label>
-
               <div id="identity-fields">
                 <div class="identity-grid">
                   <label class="field">
@@ -337,7 +321,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="loading-overlay" id="loading-overlay" hidden="hidden">
       <span class="spinner" aria-hidden="true"></span>
-      <p>正在验证访问码…</p>
+      <p>正在定位并校验考场权限…</p>
     </div>
 
     <script src="./supabase-config.js"></script>

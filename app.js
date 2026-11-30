@@ -30,7 +30,6 @@
     lockedMessage: document.querySelector("#locked-view p:last-child"),
     entryForm: document.querySelector("#entry-form"),
     entryTitle: document.querySelector("#entry-title"),
-    accessCode: document.querySelector("#access-code"),
     identityFields: document.querySelector("#identity-fields"),
     consentRow: document.querySelector("#consent-row"),
     consent: document.querySelector("#consent"),
@@ -118,8 +117,8 @@
       elements.entryTitle.textContent = "继续考试";
       elements.identityFields.hidden = true;
       elements.consentRow.hidden = true;
-      elements.enterButton.querySelector("span").textContent = "验证并继续";
-      elements.accessCode.focus();
+      elements.enterButton.querySelector("span").textContent = "定位并继续";
+      elements.enterButton.focus();
       return;
     }
 
@@ -191,13 +190,6 @@
     event.preventDefault();
     clearMessage();
 
-    const code = elements.accessCode.value.trim().toUpperCase();
-    if (!code) {
-      showMessage("请输入访问码。");
-      elements.accessCode.focus();
-      return;
-    }
-
     const isResume = state.attempt?.status === "active";
     let identity = null;
 
@@ -205,11 +197,22 @@
       identity = readIdentity();
       if (!identity) return;
     }
+    const studentId = isResume ? state.attempt.studentId : identity.studentId;
 
     setEntryLoading(true);
 
     try {
-      const bank = await decryptBank(code);
+      const gate = await checkExamGate(studentId);
+      if (!gate.ok) {
+        showMessage(gate.message || "定位校验未通过，不能开始考试。");
+        return;
+      }
+      if (!gate.bank_key) {
+        showMessage("定位门禁服务尚未升级，请联系授课教师。");
+        return;
+      }
+
+      const bank = await decryptBank(gate.bank_key);
       state.questions = bank.questions;
       state.questionMap = new Map(bank.questions.map((question) => [question.id, question]));
 
@@ -222,12 +225,12 @@
 
       if (lockedAttempt?.status === "active") {
         state.attempt = lockedAttempt;
+        state.attempt.gateTicket = gate.ticket;
+        state.attempt.gateDistanceM = gate.distance_m ?? null;
+        state.attempt.gateAccuracyM = gate.accuracy_m ?? null;
+        state.attempt.updatedAt = Date.now();
+        await writeAttempt(state.attempt);
       } else {
-        const gate = await checkExamGate(identity.studentId);
-        if (!gate.ok) {
-          showMessage(gate.message || "定位校验未通过，不能开始考试。");
-          return;
-        }
         state.attempt = await createAttemptSafely(identity, gate);
         if (!state.attempt) {
           showTabConflict();
@@ -248,12 +251,7 @@
       renderExam();
     } catch (error) {
       console.error(error);
-      showMessage(
-        error?.name === "OperationError"
-          ? "访问码不正确，请核对后重试。"
-          : "考试数据加载失败，请刷新页面后重试。"
-      );
-      elements.accessCode.select();
+      showMessage("考试数据加载失败，请刷新页面后重试。");
     } finally {
       setEntryLoading(false);
     }
@@ -947,7 +945,12 @@
   }
 
   async function checkExamGate(studentId) {
-    if (!cloudConfigured()) return { ok: true };
+    if (!cloudConfigured()) {
+      return {
+        ok: false,
+        message: "考试服务尚未配置，请联系授课教师。",
+      };
+    }
     if (!navigator.geolocation) {
       return {
         ok: false,
@@ -1255,7 +1258,6 @@
   function setEntryLoading(isLoading) {
     elements.loadingOverlay.hidden = !isLoading;
     elements.enterButton.disabled = isLoading;
-    elements.accessCode.disabled = isLoading;
   }
 
   function showMessage(message) {

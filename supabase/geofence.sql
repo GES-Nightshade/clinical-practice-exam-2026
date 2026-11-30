@@ -12,6 +12,7 @@ create table if not exists public.exam_gate (
   longitude double precision,
   radius_m integer not null default 300 check (radius_m between 20 and 5000),
   max_accuracy_m integer not null default 150 check (max_accuracy_m between 20 and 2000),
+  bank_key text not null default 'CPM-7K3Q-9M2X',
   open_at timestamptz,
   close_at timestamptz,
   updated_at timestamptz not null default now()
@@ -20,6 +21,9 @@ create table if not exists public.exam_gate (
 insert into public.exam_gate (id)
 values (1)
 on conflict (id) do nothing;
+
+alter table public.exam_gate
+  add column if not exists bank_key text not null default 'CPM-7K3Q-9M2X';
 
 create table if not exists public.exam_gate_tickets (
   id uuid primary key default gen_random_uuid(),
@@ -49,7 +53,7 @@ set search_path = public, pg_temp
 as $$
 declare
   g public.exam_gate%rowtype;
-  d double precision;
+  d numeric;
   t uuid;
 begin
   select * into g from public.exam_gate where id = 1;
@@ -101,11 +105,11 @@ begin
     );
   end if;
 
-  d := 2 * 6371000 * asin(sqrt(
+  d := (2 * 6371000 * asin(sqrt(
     power(sin(radians(p_latitude - g.latitude) / 2), 2) +
     cos(radians(g.latitude)) * cos(radians(p_latitude)) *
     power(sin(radians(p_longitude - g.longitude) / 2), 2)
-  ));
+  )))::numeric;
 
   if d > g.radius_m then
     return jsonb_build_object(
@@ -135,6 +139,7 @@ begin
   return jsonb_build_object(
     'ok', true,
     'ticket', t,
+    'bank_key', g.bank_key,
     'distance_m', round(d, 1),
     'accuracy_m', round(p_accuracy::numeric, 1),
     'radius_m', g.radius_m

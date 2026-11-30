@@ -1,4 +1,4 @@
 window.__EXAM_SUPABASE__ = {
-  url: "",
-  anonKey: "",
+  url: "https://egablgoofmmyvxuywiek.supabase.co",
+  anonKey: "sb_publishable_udNO42viGd4l5d8dc3usFg_tFUrwEi5",
 };

@@ -17,6 +17,7 @@
     email: document.querySelector("#teacher-email"),
     password: document.querySelector("#teacher-password"),
     loginButton: document.querySelector("#login-button"),
+    signupButton: document.querySelector("#signup-button"),
     loginMessage: document.querySelector("#login-message"),
     sessionBadge: document.querySelector("#session-badge"),
     lastUpdated: document.querySelector("#last-updated"),
@@ -58,6 +59,7 @@
 
   function bindEvents() {
     elements.loginForm.addEventListener("submit", handleLogin);
+    elements.signupButton.addEventListener("click", handleSignup);
     elements.refreshButton.addEventListener("click", loadRecords);
     elements.exportButton.addEventListener("click", exportCsv);
     elements.logoutButton.addEventListener("click", logout);
@@ -116,6 +118,53 @@
     } finally {
       elements.loginButton.disabled = false;
       elements.loginButton.textContent = "登录后台";
+    }
+  }
+
+  async function handleSignup() {
+    showLoginMessage("");
+    const email = elements.email.value.trim();
+    const password = elements.password.value;
+    if (!email || password.length < 6) {
+      showLoginMessage("请先填写邮箱和至少 6 位密码。");
+      return;
+    }
+
+    elements.signupButton.disabled = true;
+    elements.signupButton.textContent = "正在创建…";
+    try {
+      const response = await fetch(`${baseUrl()}/auth/v1/signup`, {
+        method: "POST",
+        headers: {
+          apikey: config.anonKey,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.msg || data.error_description || "创建账号失败");
+      }
+
+      if (data.access_token) {
+        state.session = {
+          access_token: data.access_token,
+          refresh_token: data.refresh_token,
+          expires_at: Date.now() + Number(data.expires_in || 3600) * 1000,
+          email: data.user?.email || email,
+        };
+        sessionStorage.setItem(sessionKey, JSON.stringify(state.session));
+        elements.password.value = "";
+        showDashboard();
+        await loadRecords();
+      } else {
+        showLoginMessage("账号已创建。请先点击邮件里的确认链接，再回来登录。");
+      }
+    } catch (error) {
+      showLoginMessage(error.message || "创建账号失败");
+    } finally {
+      elements.signupButton.disabled = false;
+      elements.signupButton.textContent = "首次使用：创建教师账号";
     }
   }
 

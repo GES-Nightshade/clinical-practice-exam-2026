@@ -1175,6 +1175,41 @@ main {
   font-size: 10px;
 }
 
+.retake-panel {
+  margin-top: 15px;
+  padding: 13px 14px;
+  color: var(--muted);
+  border: 1px solid #e2e7e3;
+  border-radius: 11px;
+  background: #fafbf9;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.retake-panel p {
+  margin: 0;
+}
+
+.retake-button {
+  min-height: 34px;
+  margin-top: 9px;
+  padding: 0 12px;
+  color: var(--teal-700);
+  border: 1px solid #cadbd4;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.retake-panel.is-allowed {
+  color: var(--success);
+  border-color: #cfe6da;
+  background: var(--success-soft);
+}
+
 .receipt-note {
   margin: 18px 0 0;
   color: #8b9691;

@@ -71,6 +71,9 @@
     cloudStatus: document.querySelector("#cloud-status"),
     cloudStatusText: document.querySelector("#cloud-status-text"),
     retryUploadButton: document.querySelector("#retry-upload-button"),
+    retakePanel: document.querySelector("#retake-panel"),
+    retakeMessage: document.querySelector("#retake-message"),
+    retakeCheckButton: document.querySelector("#retake-check-button"),
     toast: document.querySelector("#toast"),
   };
 
@@ -88,6 +91,8 @@
     dbPromise: null,
     tabId: getOrCreateTabId(),
     toastTimer: null,
+    retakeAllowed: false,
+    retakeChecking: false,
   };
 
   init();
@@ -135,6 +140,7 @@
     elements.retryUploadButton.addEventListener("click", () => {
       if (state.attempt) uploadAttempt(state.attempt);
     });
+    elements.retakeCheckButton.addEventListener("click", handleRetakeButton);
 
     document.addEventListener("visibilitychange", () => {
       if (
@@ -630,6 +636,15 @@
       elements.receipt.append(row);
     }
     updateCloudStatus(attempt);
+    elements.retakePanel.hidden = !cloudConfigured();
+    if (cloudConfigured()) {
+      state.retakeAllowed = false;
+      elements.retakePanel.classList.remove("is-allowed");
+      elements.retakeMessage.textContent = "如需重考，请联系授课教师授权。";
+      elements.retakeCheckButton.textContent = "检查重考权限";
+      elements.retakeCheckButton.disabled = false;
+      window.setTimeout(() => checkRetakePermission(attempt), 300);
+    }
   }
 
   async function copyReceipt() {
@@ -833,9 +848,14 @@
         attempt.cloudMessage || "该学号已有记录，本次未重复上传";
     } else if (attempt.cloudStatus === "failed") {
       elements.cloudStatus.classList.add("is-failed");
-      elements.cloudStatusText.textContent =
-        "成绩暂未上传，请联网后重试一次";
-      elements.retryUploadButton.hidden = false;
+      if (String(attempt.cloudMessage || "").includes("定位门禁凭证")) {
+        elements.cloudStatusText.textContent =
+          "这条旧答题记录缺少定位凭证，请联系教师授权重考后重新作答。";
+      } else {
+        elements.cloudStatusText.textContent =
+          `成绩暂未上传：${attempt.cloudMessage || "请联网后重试一次"}`;
+        elements.retryUploadButton.hidden = false;
+      }
     } else if (attempt.cloudStatus === "syncing") {
       elements.cloudStatusText.textContent = "正在上传成绩…";
     } else {
@@ -981,6 +1001,84 @@
     }
   }
 
+  async function checkRetakePermission(attempt) {
+    if (!cloudConfigured() || !attempt || state.retakeChecking) return false;
+    state.retakeChecking = true;
+    try {
+      const config = window.__EXAM_SUPABASE__;
+      const response = await fetch(
+        `${String(config.url).replace(/\/+$/, "")}/rest/v1/rpc/exam_retake_status`,
+        {
+          method: "POST",
+          headers: {
+            apikey: config.anonKey,
+            Authorization: `Bearer ${config.anonKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ p_student_id: attempt.studentId }),
+        }
+      );
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
+      state.retakeAllowed = Boolean(data.allowed);
+      elements.retakePanel.classList.toggle("is-allowed", state.retakeAllowed);
+      elements.retakeMessage.textContent = state.retakeAllowed
+        ? "授课教师已允许你重考一次。点击下方按钮清除本机记录后重新开始。"
+        : "教师尚未开放重考权限。如需重考，请先联系授课教师。";
+      elements.retakeCheckButton.textContent = state.retakeAllowed
+        ? "清除本机记录并重新开始"
+        : "重新检查重考权限";
+      return state.retakeAllowed;
+    } catch (error) {
+      console.error("Retake permission check failed", error);
+      elements.retakeMessage.textContent = "暂时无法检查重考权限，请稍后重试。";
+      return false;
+    } finally {
+      state.retakeChecking = false;
+      elements.retakeCheckButton.disabled = false;
+    }
+  }
+
+  async function handleRetakeButton() {
+    const attempt = state.attempt;
+    if (!attempt) return;
+
+    if (!state.retakeAllowed) {
+      elements.retakeCheckButton.disabled = true;
+      elements.retakeCheckButton.textContent = "正在检查…";
+      await checkRetakePermission(attempt);
+      return;
+    }
+
+    const confirmed = window.confirm("教师已授权一次重考。确认清除本机当前成绩并重新开始吗？");
+    if (!confirmed) return;
+
+    elements.retakeCheckButton.disabled = true;
+    elements.retakeCheckButton.textContent = "正在重置…";
+    await clearLocalAttempt();
+    window.location.replace(window.location.pathname);
+  }
+
+  async function clearLocalAttempt() {
+    try {
+      localStorage.removeItem(CONFIG.storageKey);
+    } catch (error) {
+      console.warn(error);
+    }
+    try {
+      sessionStorage.removeItem(CONFIG.storageKey);
+    } catch (error) {
+      console.warn(error);
+    }
+    document.cookie = `${CONFIG.storageKey}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Strict`;
+    try {
+      const db = await getAttemptDb();
+      await dbDelete(db, "attempts", "current");
+    } catch (error) {
+      console.warn(error);
+    }
+  }
+
   function ensureDeviceId() {
     let id = localStorage.getItem(CONFIG.deviceKey);
     if (!id) id = readCookie(CONFIG.deviceKey);
@@ -1030,6 +1128,15 @@
       const request = transaction.objectStore(storeName).get(key);
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
+    });
+  }
+
+  function dbDelete(db, storeName, key) {
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(storeName, "readwrite");
+      transaction.objectStore(storeName).delete(key);
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error);
     });
   }
 

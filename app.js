@@ -258,19 +258,6 @@
   }
 
   function readIdentity() {
-    if (window.__EXAM_IDENTITY_OPTIONAL__) {
-      if (!elements.consent.checked) {
-        showMessage("请先阅读并勾选考试承诺。");
-        elements.consent.focus();
-        return null;
-      }
-      return {
-        name: "匿名考生",
-        studentId: `ANON-${ensureDeviceId()}`,
-        college: "未填写",
-      };
-    }
-
     const identity = {
       name: elements.studentName.value.trim(),
       studentId: elements.studentId.value.trim(),

@@ -68,6 +68,9 @@
     receipt: document.querySelector("#receipt"),
     copyReceiptButton: document.querySelector("#copy-receipt-button"),
     copyStatus: document.querySelector("#copy-status"),
+    cloudStatus: document.querySelector("#cloud-status"),
+    cloudStatusText: document.querySelector("#cloud-status-text"),
+    retryUploadButton: document.querySelector("#retry-upload-button"),
     toast: document.querySelector("#toast"),
   };
 
@@ -95,6 +98,7 @@
 
     if (state.attempt?.status === "completed" || state.attempt?.status === "invalidated") {
       renderResult(state.attempt);
+      maybeRetryCloudUpload(state.attempt);
       return;
     }
 
@@ -128,6 +132,9 @@
       submitAttempt("manual");
     });
     elements.copyReceiptButton.addEventListener("click", copyReceipt);
+    elements.retryUploadButton.addEventListener("click", () => {
+      if (state.attempt) uploadAttempt(state.attempt);
+    });
 
     document.addEventListener("visibilitychange", () => {
       if (
@@ -153,6 +160,10 @@
 
     window.addEventListener("pagehide", () => {
       if (state.attempt?.status === "active") stopTabHeartbeat();
+    });
+
+    window.addEventListener("online", () => {
+      if (state.attempt?.cloudStatus === "failed") uploadAttempt(state.attempt);
     });
 
     window.addEventListener("keydown", (event) => {
@@ -520,6 +531,7 @@
     stopExamActivity();
     writeAttempt(attempt);
     renderResult(attempt);
+    uploadAttempt(attempt);
   }
 
   function invalidateAttempt(reason) {
@@ -535,6 +547,7 @@
     stopExamActivity();
     writeAttempt(attempt);
     renderResult(attempt);
+    uploadAttempt(attempt);
   }
 
   function stopExamActivity() {
@@ -608,6 +621,7 @@
       row.append(term, detail);
       elements.receipt.append(row);
     }
+    updateCloudStatus(attempt);
   }
 
   async function copyReceipt() {
@@ -624,6 +638,7 @@
       `得分：${isInvalid ? 0 : formatScore(attempt.score)} / 100`,
       `答对：${attempt.correctCount} / ${CONFIG.questionCount}`,
       `提交时间：${formatDateTime(attempt.completedAt)}`,
+      cloudConfigured() ? `服务器同步：${cloudStatusLabel(attempt)}` : "",
       isInvalid ? `作废原因：${attempt.submitReason}` : "",
       "",
       "请将此凭证交授课教师留存。",
@@ -762,7 +777,138 @@
       score: attempt.score,
       correctCount: attempt.correctCount,
       submitReason: attempt.submitReason,
+      cloudStatus: attempt.cloudStatus,
+      cloudMessage: attempt.cloudMessage,
     };
+  }
+
+  function cloudConfigured() {
+    const config = window.__EXAM_SUPABASE__;
+    return Boolean(config?.url && config?.anonKey);
+  }
+
+  function cloudStatusLabel(attempt) {
+    switch (attempt.cloudStatus) {
+      case "synced":
+        return "已上传";
+      case "duplicate":
+        return "服务器已有该学号记录";
+      case "failed":
+        return "上传失败";
+      case "syncing":
+        return "上传中";
+      default:
+        return "等待上传";
+    }
+  }
+
+  function updateCloudStatus(attempt) {
+    if (!elements.cloudStatus) return;
+    if (!cloudConfigured()) {
+      elements.cloudStatus.hidden = true;
+      return;
+    }
+
+    elements.cloudStatus.hidden = false;
+    elements.cloudStatus.classList.remove("is-synced", "is-failed", "is-duplicate");
+    elements.retryUploadButton.hidden = true;
+
+    if (attempt.cloudStatus === "synced") {
+      elements.cloudStatus.classList.add("is-synced");
+      elements.cloudStatusText.textContent = "成绩已安全上传到教师端";
+    } else if (attempt.cloudStatus === "duplicate") {
+      elements.cloudStatus.classList.add("is-duplicate");
+      elements.cloudStatusText.textContent =
+        attempt.cloudMessage || "该学号已有记录，本次未重复上传";
+    } else if (attempt.cloudStatus === "failed") {
+      elements.cloudStatus.classList.add("is-failed");
+      elements.cloudStatusText.textContent =
+        "成绩暂未上传，请联网后重试一次";
+      elements.retryUploadButton.hidden = false;
+    } else if (attempt.cloudStatus === "syncing") {
+      elements.cloudStatusText.textContent = "正在上传成绩…";
+    } else {
+      elements.cloudStatusText.textContent = "等待上传成绩";
+      elements.retryUploadButton.hidden = false;
+    }
+  }
+
+  function maybeRetryCloudUpload(attempt) {
+    if (
+      cloudConfigured() &&
+      ["pending", "failed", null, undefined].includes(attempt.cloudStatus)
+    ) {
+      window.setTimeout(() => uploadAttempt(attempt), 250);
+    }
+  }
+
+  async function uploadAttempt(attempt) {
+    if (!cloudConfigured() || !attempt) return;
+    if (["synced", "duplicate", "syncing"].includes(attempt.cloudStatus)) return;
+
+    attempt.cloudStatus = "syncing";
+    attempt.updatedAt = Date.now();
+    await writeAttempt(attempt);
+    updateCloudStatus(attempt);
+
+    const config = window.__EXAM_SUPABASE__;
+    const endpoint = `${String(config.url).replace(/\/+$/, "")}/rest/v1/rpc/exam_submit`;
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          apikey: config.anonKey,
+          Authorization: `Bearer ${config.anonKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          p_attempt_id: attempt.attemptId,
+          p_name: attempt.name,
+          p_student_id: attempt.studentId,
+          p_college: attempt.college,
+          p_question_ids: attempt.questionIds,
+          p_answers: attempt.answers,
+          p_status: attempt.status,
+          p_submit_reason: attempt.submitReason || "",
+          p_started_at: new Date(attempt.startedAt).toISOString(),
+        }),
+      });
+      const raw = await response.text();
+      let result = null;
+      try {
+        result = raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        console.error("Invalid Supabase response", raw);
+      }
+
+      if (!response.ok) {
+        throw new Error(result?.message || `HTTP ${response.status}`);
+      }
+
+      if (result?.ok) {
+        attempt.cloudStatus = "synced";
+        attempt.cloudMessage = "";
+        attempt.correctCount = Number(result.correct_count);
+        attempt.score = Number(result.score);
+      } else if (result?.error === "already_submitted") {
+        attempt.cloudStatus = "duplicate";
+        attempt.cloudMessage = result.message || "该学号已有考试记录";
+      } else {
+        throw new Error(result?.message || "Supabase did not accept the result");
+      }
+    } catch (error) {
+      console.error("Score upload failed", error);
+      attempt.cloudStatus = "failed";
+      attempt.cloudMessage = error instanceof Error ? error.message : String(error);
+    }
+
+    attempt.updatedAt = Date.now();
+    await writeAttempt(attempt);
+    if (state.attempt?.attemptId === attempt.attemptId) {
+      state.attempt = attempt;
+      renderResult(attempt);
+    }
   }
 
   function ensureDeviceId() {

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    />
+    <title>考试成绩后台｜临床实践方法学</title>
+    <link rel="stylesheet" href="./teacher.css" />
+  </head>
+  <body>
+    <header class="teacher-header">
+      <a class="teacher-brand" href="./index.xhtml">
+        <span class="teacher-mark">CPM</span>
+        <span>
+          <strong>临床实践方法学</strong>
+          <small>TEACHER CONSOLE</small>
+        </span>
+      </a>
+      <span class="session-badge" id="session-badge">未登录</span>
+    </header>
+
+    <main>
+      <section class="login-view" id="login-view">
+        <div class="login-copy">
+          <p class="kicker">INSTRUCTOR ACCESS</p>
+          <h1>考试成绩后台</h1>
+          <p>使用已在 Supabase 中创建并加入教师白名单的邮箱登录。</p>
+        </div>
+        <form class="login-card" id="login-form">
+          <h2>教师登录</h2>
+          <label>
+            <span>邮箱</span>
+            <input id="teacher-email" type="email" autocomplete="username" required="required" />
+          </label>
+          <label>
+            <span>密码</span>
+            <input
+              id="teacher-password"
+              type="password"
+              autocomplete="current-password"
+              required="required"
+            />
+          </label>
+          <button type="submit" id="login-button">登录后台</button>
+          <p class="form-error" id="login-message" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="dashboard-view" id="dashboard-view" hidden="hidden">
+        <div class="dashboard-heading">
+          <div>
+            <p class="kicker">LIVE RESULTS</p>
+            <h1>考试结果</h1>
+            <p class="dashboard-subtitle" id="last-updated">等待加载</p>
+          </div>
+          <div class="dashboard-actions">
+            <button type="button" class="outline-button" id="refresh-button">刷新</button>
+            <button type="button" class="primary-button" id="export-button">导出 CSV</button>
+            <button type="button" class="quiet-button" id="logout-button">退出</button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <article>
+            <span>已收卷</span>
+            <strong id="stat-count">0</strong>
+          </article>
+          <article>
+            <span>平均分</span>
+            <strong id="stat-average">—</strong>
+          </article>
+          <article>
+            <span>最高分</span>
+            <strong id="stat-highest">—</strong>
+          </article>
+          <article>
+            <span>作废</span>
+            <strong id="stat-invalidated">0</strong>
+          </article>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <input id="search-input" type="search" placeholder="搜索姓名、学号或学院" />
+            <select id="status-filter">
+              <option value="all">全部状态</option>
+              <option value="completed">正常提交</option>
+              <option value="invalidated">问卷作废</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>姓名</th>
+                  <th>学号</th>
+                  <th>学院</th>
+                  <th>得分</th>
+                  <th>答对</th>
+                  <th>状态</th>
+                  <th>提交时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="empty-state" hidden="hidden">暂无符合条件的考试记录。</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="teacher-toast" id="teacher-toast" role="status" aria-live="polite"></div>
+    <script src="./supabase-config.js"></script>
+    <script src="./teacher.js"></script>
+  </body>
+</html>

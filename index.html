@@ -7,7 +7,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
     />
     <meta name="theme-color" content="#123c3a" />
     <title>临床实践方法学期末考试</title>
@@ -257,6 +257,13 @@
               <small>/ 100</small>
             </div>
 
+            <div class="cloud-status" id="cloud-status" role="status" aria-live="polite" hidden>
+              <span id="cloud-status-text"></span>
+              <button class="cloud-retry" id="retry-upload-button" type="button" hidden>
+                重试上传
+              </button>
+            </div>
+
             <dl class="receipt" id="receipt"></dl>
 
             <div class="result-actions">
@@ -317,6 +324,7 @@
       <p>正在验证访问码…</p>
     </div>
 
+    <script src="./supabase-config.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

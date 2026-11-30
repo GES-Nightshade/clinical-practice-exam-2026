@@ -264,6 +264,19 @@
       college: elements.college.value.trim(),
     };
 
+    if (window.__EXAM_IDENTITY_OPTIONAL__) {
+      if (!elements.consent.checked) {
+        showMessage("请先阅读并勾选考试承诺。");
+        elements.consent.focus();
+        return null;
+      }
+      return {
+        name: identity.name || "匿名考生",
+        studentId: identity.studentId || `ANON-${ensureDeviceId()}`,
+        college: identity.college || "未填写",
+      };
+    }
+
     if (identity.name.length < 2) {
       showMessage("请填写真实姓名。");
       elements.studentName.focus();

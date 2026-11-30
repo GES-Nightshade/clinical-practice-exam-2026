@@ -36,6 +36,7 @@
     closeGateButton: document.querySelector("#close-gate-button"),
     examQr: document.querySelector("#exam-qr"),
     studentLink: document.querySelector("#student-link"),
+    examModeSelect: document.querySelector("#exam-mode-select"),
     manualStudentId: document.querySelector("#manual-student-id"),
     manualRetakeButton: document.querySelector("#manual-retake-button"),
     statCount: document.querySelector("#stat-count"),
@@ -75,6 +76,7 @@
     elements.logoutButton.addEventListener("click", logout);
     elements.openGateButton.addEventListener("click", openExamGate);
     elements.closeGateButton.addEventListener("click", closeExamGate);
+    elements.examModeSelect.addEventListener("change", renderQrCode);
     elements.manualRetakeButton.addEventListener("click", () => {
       const studentId = elements.manualStudentId.value.trim();
       if (!studentId) {
@@ -543,17 +545,19 @@
   }
 
   function renderQrCode() {
-    const studentUrl = new URL("./index.xhtml", location.href).href;
+    const studentUrl = new URL(elements.examModeSelect.value, location.href).href;
     elements.studentLink.href = studentUrl;
     elements.studentLink.textContent = "打开学生考试入口";
-    if (!window.qrcode || elements.examQr.dataset.rendered === "true") return;
+    if (!window.qrcode) {
+      elements.examQr.textContent = "二维码生成失败";
+      return;
+    }
 
     try {
       const qr = window.qrcode(0, "M");
       qr.addData(studentUrl);
       qr.make();
       elements.examQr.innerHTML = qr.createImgTag(5, 12, "考试入口二维码");
-      elements.examQr.dataset.rendered = "true";
     } catch (error) {
       elements.examQr.textContent = "二维码生成失败";
     }

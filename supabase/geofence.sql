@@ -215,12 +215,19 @@ begin
   if coalesce((result ->> 'ok')::boolean, false) then
     update public.exam_attempts
     set gate_distance_m = t.distance_m,
-        gate_accuracy_m = t.accuracy_m
+        gate_accuracy_m = t.accuracy_m,
+        score = correct_count
     where attempt_id = p_attempt_id;
 
     update public.exam_gate_tickets
     set used_at = now()
     where id = p_gate_ticket;
+
+    result := jsonb_set(
+      result,
+      '{score}',
+      to_jsonb((result ->> 'correct_count')::numeric)
+    );
   end if;
 
   return result;

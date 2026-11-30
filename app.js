@@ -5,7 +5,7 @@
     version: 1,
     bankUrl: window.__EXAM_BANK_URL__ || "./bank.enc.json",
     questionCount: 30,
-    durationMs: 20 * 60 * 1000,
+    durationMs: 25 * 60 * 1000,
     storageKey: "cpm_exam_attempt_v1",
     deviceKey: "cpm_exam_device_v1",
     lockKey: "cpm_exam_active_tab_v1",
@@ -531,7 +531,7 @@
 
     attempt.status = "completed";
     attempt.correctCount = correctCount;
-    attempt.score = Math.round((correctCount / CONFIG.questionCount) * 1000) / 10;
+    attempt.score = correctCount;
     attempt.submitReason = reason;
     attempt.completedAt = Date.now();
     attempt.updatedAt = attempt.completedAt;
@@ -643,7 +643,7 @@
       `学院：${attempt.college}`,
       `考试编号：${attempt.attemptId}`,
       `状态：${isInvalid ? "问卷作废（0分）" : "已提交"}`,
-      `得分：${isInvalid ? 0 : formatScore(attempt.score)} / 100`,
+      `得分：${isInvalid ? 0 : formatScore(attempt.score)} / 30`,
       `答对：${attempt.correctCount} / ${CONFIG.questionCount}`,
       `提交时间：${formatDateTime(attempt.completedAt)}`,
       cloudConfigured() ? `服务器同步：${cloudStatusLabel(attempt)}` : "",

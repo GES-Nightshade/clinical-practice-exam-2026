@@ -216,7 +216,7 @@ begin
     where upper(a.value) = k.answer
       and k.question_id = any(p_question_ids);
 
-    v_score := round(v_correct::numeric * 100.0 / 30.0, 1);
+    v_score := v_correct;
   end if;
 
   insert into public.exam_attempts (

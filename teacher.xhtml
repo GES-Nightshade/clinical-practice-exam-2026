@@ -69,6 +69,50 @@
           </div>
         </div>
 
+        <section class="gate-card">
+          <div class="gate-overview">
+            <div>
+              <p class="kicker">CLASSROOM GATE</p>
+              <h2>考场定位门禁</h2>
+              <p class="gate-status-text" id="gate-status-text">正在读取考场状态…</p>
+            </div>
+            <span class="gate-state" id="gate-state">读取中</span>
+          </div>
+          <div class="gate-controls">
+            <label>
+              <span>允许半径</span>
+              <input id="radius-input" type="number" min="20" max="5000" value="300" />
+              <em>米</em>
+            </label>
+            <label>
+              <span>开放时长</span>
+              <input id="duration-input" type="number" min="5" max="240" value="30" />
+              <em>分钟</em>
+            </label>
+            <button class="primary-button" type="button" id="open-gate-button">
+              使用我的当前位置开启
+            </button>
+            <button class="outline-button" type="button" id="close-gate-button">
+              关闭门禁
+            </button>
+          </div>
+          <p class="gate-help">
+            请在教室内点击开启。系统只保存学生的距离和定位精度，不保存学生的精确坐标。
+          </p>
+        </section>
+
+        <section class="qr-card">
+          <div>
+            <p class="kicker">SCAN TO ENTER</p>
+            <h2>考试入口二维码</h2>
+            <p>投影此二维码供到场学生扫码。二维码本身不是门禁，学生仍必须通过定位校验。</p>
+            <a id="student-link" href="./index.xhtml" target="_blank" rel="noopener">
+              打开学生考试入口
+            </a>
+          </div>
+          <div class="qr-code" id="exam-qr" aria-label="考试入口二维码"></div>
+        </section>
+
         <div class="stat-grid">
           <article>
             <span>已收卷</span>
@@ -121,6 +165,7 @@
     </main>
 
     <div class="teacher-toast" id="teacher-toast" role="status" aria-live="polite"></div>
+    <script src="./vendor/qrcode.js"></script>
     <script src="./supabase-config.js"></script>
     <script src="./teacher.js"></script>
   </body>

@@ -549,6 +549,12 @@ main {
   line-height: 1.65;
 }
 
+.location-note {
+  margin-top: -2px;
+  padding-top: 9px;
+  border-top: 0;
+}
+
 .site-footer {
   display: flex;
   width: min(1180px, calc(100% - 48px));

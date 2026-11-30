@@ -24,13 +24,16 @@
 ## Supabase 成绩汇总
 
 1. 在 Supabase SQL Editor 中执行 `supabase/schema.sql`。
-2. 在 Supabase Authentication 中创建教师邮箱/密码账号。
-3. 将教师邮箱加入 `exam_teachers` 白名单。
-4. 把项目 URL 和公开 `anon` key 填入 `supabase-config.js`。
-5. 学生通过 `index.xhtml` 考试，教师通过 `teacher.xhtml` 登录查看成绩。
+2. 再执行 `supabase/geofence.sql`，启用考场定位门禁。
+3. 在 Supabase Authentication 中创建教师邮箱/密码账号。
+4. 将教师邮箱加入 `exam_teachers` 白名单。
+5. 把项目 URL 和公开 `anon` key 填入 `supabase-config.js`。
+6. 学生通过 `index.xhtml` 考试，教师通过 `teacher.xhtml` 登录查看成绩。
 
 答案核对与计分都在数据库函数中完成，学生前端修改本地分数不会改变服务器成绩。
 
 ## 防作弊边界
 
-本地设备锁依赖浏览器 Cookie、localStorage 和 IndexedDB，清除站点数据、更换浏览器或使用无痕窗口可以绕过本地锁。启用 Supabase 后，服务器会按学号拒绝重复成绩，但学号本身仍由学生填写。若要达到严格身份核验，需要增加学校统一身份认证或一人一码。
+本地设备锁依赖浏览器 Cookie、localStorage 和 IndexedDB，清除站点数据、更换浏览器或使用无痕窗口可以绕过本地锁。启用 Supabase 后，服务器会按学号拒绝重复成绩，并通过短时有效的定位凭证检查学生是否位于教师设定的考场半径内。
+
+浏览器定位仍可能被开发工具或虚拟定位软件伪造。若需要更强的现场核验，应增加教师现场扫码签到、一人一码或学校统一身份认证。

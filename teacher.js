@@ -28,6 +28,14 @@
     statusFilter: document.querySelector("#status-filter"),
     resultsBody: document.querySelector("#results-body"),
     emptyState: document.querySelector("#empty-state"),
+    gateStatusText: document.querySelector("#gate-status-text"),
+    gateState: document.querySelector("#gate-state"),
+    radiusInput: document.querySelector("#radius-input"),
+    durationInput: document.querySelector("#duration-input"),
+    openGateButton: document.querySelector("#open-gate-button"),
+    closeGateButton: document.querySelector("#close-gate-button"),
+    examQr: document.querySelector("#exam-qr"),
+    studentLink: document.querySelector("#student-link"),
     statCount: document.querySelector("#stat-count"),
     statAverage: document.querySelector("#stat-average"),
     statHighest: document.querySelector("#stat-highest"),
@@ -63,6 +71,8 @@
     elements.refreshButton.addEventListener("click", loadRecords);
     elements.exportButton.addEventListener("click", exportCsv);
     elements.logoutButton.addEventListener("click", logout);
+    elements.openGateButton.addEventListener("click", openExamGate);
+    elements.closeGateButton.addEventListener("click", closeExamGate);
     elements.searchInput.addEventListener("input", () => {
       state.filter = elements.searchInput.value.trim().toLowerCase();
       renderTable();
@@ -235,6 +245,7 @@
       state.records = Array.isArray(data) ? data : [];
       renderDashboard();
       elements.lastUpdated.textContent = `最后更新：${formatDateTime(new Date().toISOString())}`;
+      await loadGate();
     } catch (error) {
       if (String(error.message).includes("JWT")) {
         clearSession();
@@ -251,6 +262,7 @@
     elements.loginView.hidden = true;
     elements.dashboardView.hidden = false;
     elements.sessionBadge.textContent = state.session?.email || "教师账号";
+    renderQrCode();
   }
 
   function showLogin() {
@@ -387,6 +399,133 @@
     clearSession();
     showLogin();
     showLoginMessage("");
+  }
+
+  async function loadGate() {
+    try {
+      const response = await fetch(
+        `${baseUrl()}/rest/v1/rpc/teacher_get_exam_gate`,
+        {
+          method: "POST",
+          headers: authHeaders(),
+          body: "{}",
+        }
+      );
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
+      renderGate(data);
+    } catch (error) {
+      elements.gateState.textContent = "读取失败";
+      elements.gateState.classList.remove("is-open");
+      elements.gateStatusText.textContent = error.message;
+    }
+  }
+
+  function renderGate(data) {
+    const open = Boolean(data?.open);
+    elements.gateState.textContent = open ? "开放中" : data?.enabled ? "已关闭" : "未开启";
+    elements.gateState.classList.toggle("is-open", open);
+    elements.closeGateButton.disabled = !data?.enabled;
+
+    if (open) {
+      elements.gateStatusText.textContent =
+        `允许半径 ${data.radius_m} 米，定位精度须优于 ${data.max_accuracy_m} 米；` +
+        `${formatDateTime(data.close_at)} 自动关闭。`;
+    } else if (data?.enabled) {
+      elements.gateStatusText.textContent = "门禁已开启但当前不在有效时段，学生暂时不能开始考试。";
+    } else {
+      elements.gateStatusText.textContent = "门禁未开启，学生目前不能开始考试。";
+    }
+  }
+
+  async function openExamGate() {
+    if (!navigator.geolocation) {
+      showToast("当前浏览器不支持定位");
+      return;
+    }
+
+    elements.openGateButton.disabled = true;
+    elements.openGateButton.textContent = "正在定位…";
+    try {
+      const position = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 0,
+        });
+      });
+      const radius = Math.max(
+        20,
+        Math.min(5000, Number(elements.radiusInput.value) || 300)
+      );
+      const duration = Math.max(
+        5,
+        Math.min(240, Number(elements.durationInput.value) || 30)
+      );
+      const response = await fetch(
+        `${baseUrl()}/rest/v1/rpc/teacher_open_exam_gate`,
+        {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({
+            p_latitude: position.coords.latitude,
+            p_longitude: position.coords.longitude,
+            p_radius_m: radius,
+            p_duration_minutes: duration,
+          }),
+        }
+      );
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
+      showToast("考场门禁已开启");
+      await loadGate();
+    } catch (error) {
+      showToast(
+        error?.code === 1
+          ? "定位权限被拒绝，无法开启考场"
+          : `开启失败：${error.message || error}`
+      );
+    } finally {
+      elements.openGateButton.disabled = false;
+      elements.openGateButton.textContent = "使用我的当前位置开启";
+    }
+  }
+
+  async function closeExamGate() {
+    elements.closeGateButton.disabled = true;
+    try {
+      const response = await fetch(
+        `${baseUrl()}/rest/v1/rpc/teacher_close_exam_gate`,
+        {
+          method: "POST",
+          headers: authHeaders(),
+          body: "{}",
+        }
+      );
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
+      showToast("考场门禁已关闭");
+      await loadGate();
+    } catch (error) {
+      showToast(`关闭失败：${error.message}`);
+    }
+  }
+
+  function renderQrCode() {
+    const studentUrl = new URL("./index.xhtml", location.href).href;
+    elements.studentLink.href = studentUrl;
+    elements.studentLink.textContent = "打开学生考试入口";
+    if (!window.qrcode || elements.examQr.dataset.rendered === "true") return;
+
+    try {
+      const qr = window.qrcode(0, "M");
+      qr.addData(studentUrl);
+      qr.make();
+      elements.examQr.innerHTML = qr.createImgTag(5, 12, "考试入口二维码");
+      elements.examQr.dataset.rendered = "true";
+    } catch (error) {
+      elements.examQr.textContent = "二维码生成失败";
+    }
   }
 
   function clearSession() {

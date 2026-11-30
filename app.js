@@ -217,7 +217,12 @@
       if (lockedAttempt?.status === "active") {
         state.attempt = lockedAttempt;
       } else {
-        state.attempt = await createAttemptSafely(identity);
+        const gate = await checkExamGate(identity.studentId);
+        if (!gate.ok) {
+          showMessage(gate.message || "定位校验未通过，不能开始考试。");
+          return;
+        }
+        state.attempt = await createAttemptSafely(identity, gate);
         if (!state.attempt) {
           showTabConflict();
           return;
@@ -278,7 +283,7 @@
     return identity;
   }
 
-  async function createAttemptSafely(identity) {
+  async function createAttemptSafely(identity, gate) {
     return withCrossTabLock(async () => {
       const existing = await readStoredAttempt();
       if (existing) {
@@ -290,6 +295,9 @@
         version: CONFIG.version,
         attemptId: createAttemptId(now),
         deviceId: ensureDeviceId(),
+        gateTicket: gate?.ticket || null,
+        gateDistanceM: gate?.distance_m ?? null,
+        gateAccuracyM: gate?.accuracy_m ?? null,
         status: "active",
         name: identity.name,
         studentId: identity.studentId,
@@ -764,6 +772,9 @@
       version: attempt.version,
       attemptId: attempt.attemptId,
       deviceId: attempt.deviceId,
+      gateTicket: attempt.gateTicket,
+      gateDistanceM: attempt.gateDistanceM,
+      gateAccuracyM: attempt.gateAccuracyM,
       status: attempt.status,
       name: attempt.name,
       studentId: attempt.studentId,
@@ -852,9 +863,12 @@
     updateCloudStatus(attempt);
 
     const config = window.__EXAM_SUPABASE__;
-    const endpoint = `${String(config.url).replace(/\/+$/, "")}/rest/v1/rpc/exam_submit`;
+    const endpoint = `${String(config.url).replace(/\/+$/, "")}/rest/v1/rpc/exam_submit_v2`;
 
     try {
+      if (!attempt.gateTicket) {
+        throw new Error("本次考试缺少定位门禁凭证，请返回考试首页重新开始。");
+      }
       const response = await fetch(endpoint, {
         method: "POST",
         headers: {
@@ -872,6 +886,7 @@
           p_status: attempt.status,
           p_submit_reason: attempt.submitReason || "",
           p_started_at: new Date(attempt.startedAt).toISOString(),
+          p_gate_ticket: attempt.gateTicket,
         }),
       });
       const raw = await response.text();
@@ -908,6 +923,61 @@
     if (state.attempt?.attemptId === attempt.attemptId) {
       state.attempt = attempt;
       renderResult(attempt);
+    }
+  }
+
+  async function checkExamGate(studentId) {
+    if (!cloudConfigured()) return { ok: true };
+    if (!navigator.geolocation) {
+      return {
+        ok: false,
+        message: "当前浏览器不支持定位，不能开始受定位保护的考试。",
+      };
+    }
+
+    try {
+      const position = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 0,
+        });
+      });
+      const config = window.__EXAM_SUPABASE__;
+      const response = await fetch(
+        `${String(config.url).replace(/\/+$/, "")}/rest/v1/rpc/exam_gate_check`,
+        {
+          method: "POST",
+          headers: {
+            apikey: config.anonKey,
+            Authorization: `Bearer ${config.anonKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            p_student_id: studentId,
+            p_latitude: position.coords.latitude,
+            p_longitude: position.coords.longitude,
+            p_accuracy: position.coords.accuracy,
+          }),
+        }
+      );
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || `HTTP ${response.status}`);
+      }
+      return data;
+    } catch (error) {
+      let message = "定位校验失败，请确认已开启定位权限并重试。";
+      if (error?.code === 1) {
+        message = "你拒绝了定位权限。必须允许定位后才能参加本次考试。";
+      } else if (error?.code === 2) {
+        message = "无法获取当前位置，请到信号较好的位置重试。";
+      } else if (error?.code === 3) {
+        message = "定位超时，请重新开始并允许精确定位。";
+      } else if (error?.message) {
+        message = error.message;
+      }
+      return { ok: false, message };
     }
   }
 

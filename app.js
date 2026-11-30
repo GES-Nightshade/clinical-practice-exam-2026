@@ -3,7 +3,7 @@
 
   const CONFIG = Object.freeze({
     version: 1,
-    bankUrl: "./bank.enc.json",
+    bankUrl: window.__EXAM_BANK_URL__ || "./bank.enc.json",
     questionCount: 30,
     durationMs: 20 * 60 * 1000,
     storageKey: "cpm_exam_attempt_v1",
@@ -81,7 +81,7 @@
     saveTimer: null,
     guardArmedAt: 0,
     submitting: false,
-    encryptedPayload: null,
+    encryptedPayload: window.__EXAM_ENCRYPTED_BANK__ || null,
     dbPromise: null,
     tabId: getOrCreateTabId(),
     toastTimer: null,

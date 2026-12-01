@@ -26,10 +26,11 @@
 1. 在 Supabase SQL Editor 中执行 `supabase/schema.sql`。
 2. 再执行 `supabase/geofence.sql`，启用考场定位门禁。
 3. 再执行 `supabase/retake.sql`，启用教师手动授权重考。
-4. 在 Supabase Authentication 中创建教师邮箱/密码账号。
-5. 将教师邮箱加入 `exam_teachers` 白名单。
-6. 把项目 URL 和公开 `anon` key 填入 `supabase-config.js`。
-7. 学生通过 `index.xhtml` 考试，教师通过 `teacher.xhtml` 登录查看成绩。
+4. 再执行 `supabase/teacher-details.sql` 和 `supabase/presence.sql`。
+5. 在 Supabase Authentication 中创建教师邮箱/密码账号。
+6. 将教师邮箱加入 `exam_teachers` 白名单。
+7. 把项目 URL 和公开 `anon` key 填入 `supabase-config.js`。
+8. 学生通过 `index.xhtml` 考试，教师通过 `teacher.xhtml` 登录查看成绩。
 
 答案核对与计分都在数据库函数中完成，学生前端修改本地分数不会改变服务器成绩。
 

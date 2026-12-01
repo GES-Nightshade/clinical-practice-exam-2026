@@ -41,6 +41,8 @@
     studentLink: document.querySelector("#student-link"),
     manualStudentId: document.querySelector("#manual-student-id"),
     manualRetakeButton: document.querySelector("#manual-retake-button"),
+    presenceStudentId: document.querySelector("#presence-student-id"),
+    presenceAllowButton: document.querySelector("#presence-allow-button"),
     statCount: document.querySelector("#stat-count"),
     statAverage: document.querySelector("#stat-average"),
     statHighest: document.querySelector("#stat-highest"),
@@ -97,6 +99,7 @@
           elements.manualRetakeButton.disabled = false;
         });
     });
+    elements.presenceAllowButton.addEventListener("click", allowOnsitePresence);
     elements.detailClose.addEventListener("click", closeDetail);
     elements.detailModal.addEventListener("click", (event) => {
       if (event.target === elements.detailModal) closeDetail();
@@ -588,6 +591,42 @@
       await loadRecords();
     }
     return data;
+  }
+
+  async function allowOnsitePresence() {
+    const studentId = elements.presenceStudentId.value.trim();
+    if (!studentId) {
+      showToast("请先输入现场学生学号");
+      return;
+    }
+
+    elements.presenceAllowButton.disabled = true;
+    elements.presenceAllowButton.textContent = "正在放行…";
+    try {
+      const response = await fetch(
+        `${baseUrl()}/rest/v1/rpc/teacher_allow_presence`,
+        {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ p_student_id: studentId }),
+        }
+      );
+      const data = await response.json();
+      if (!response.ok || !data?.ok) {
+        throw new Error(
+          data.message === "exam_gate_not_open"
+            ? "请先开启考场门禁"
+            : data.message || `HTTP ${response.status}`
+        );
+      }
+      elements.presenceStudentId.value = "";
+      showToast(`已现场确认放行学号 ${studentId}，仅可进入一次`);
+    } catch (error) {
+      showToast(`放行失败：${error.message}`);
+    } finally {
+      elements.presenceAllowButton.disabled = false;
+      elements.presenceAllowButton.textContent = "现场确认放行";
+    }
   }
 
   function exportCsv() {

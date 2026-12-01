@@ -276,7 +276,8 @@ main {
 
 .gate-card,
 .qr-card,
-.retake-auth-card {
+.retake-auth-card,
+.presence-auth-card {
   margin-bottom: 18px;
   padding: 21px;
   border: 1px solid var(--line);
@@ -294,7 +295,8 @@ main {
 
 .gate-overview h2,
 .qr-card h2,
-.retake-auth-card h2 {
+.retake-auth-card h2,
+.presence-auth-card h2 {
   margin: 0;
   font-family: var(--serif);
   font-size: 22px;
@@ -302,7 +304,8 @@ main {
 
 .gate-status-text,
 .qr-card p,
-.retake-auth-card p {
+.retake-auth-card p,
+.presence-auth-card p {
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 11px;
@@ -412,6 +415,13 @@ main {
 }
 
 .retake-auth-card {
+  display: grid;
+  align-items: center;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+}
+
+.presence-auth-card {
   display: grid;
   align-items: center;
   gap: 20px;
@@ -791,6 +801,10 @@ tbody tr:last-child td {
   }
 
   .retake-auth-card {
+    grid-template-columns: 1fr;
+  }
+
+  .presence-auth-card {
     grid-template-columns: 1fr;
   }
 

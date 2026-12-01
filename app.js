@@ -959,6 +959,23 @@
     }
 
     try {
+      const config = window.__EXAM_SUPABASE__;
+      const presenceResponse = await fetch(
+        `${String(config.url).replace(/\/+$/, "")}/rest/v1/rpc/exam_presence_check`,
+        {
+          method: "POST",
+          headers: {
+            apikey: config.anonKey,
+            Authorization: `Bearer ${config.anonKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ p_student_id: studentId }),
+        }
+      );
+      const presence = await presenceResponse.json();
+      if (presenceResponse.ok && presence?.ok) return presence;
+      if (presence?.error === "gate_closed") return presence;
+
       const position = await new Promise((resolve, reject) => {
         navigator.geolocation.getCurrentPosition(resolve, reject, {
           enableHighAccuracy: true,
@@ -966,7 +983,6 @@
           maximumAge: 0,
         });
       });
-      const config = window.__EXAM_SUPABASE__;
       const response = await fetch(
         `${String(config.url).replace(/\/+$/, "")}/rest/v1/rpc/exam_gate_check`,
         {
@@ -992,11 +1008,11 @@
     } catch (error) {
       let message = "定位校验失败，请确认已开启定位权限并重试。";
       if (error?.code === 1) {
-        message = "你拒绝了定位权限。必须允许定位后才能参加本次考试。";
+        message = "你拒绝了定位权限。请允许定位后重试，或联系教师现场确认放行。";
       } else if (error?.code === 2) {
-        message = "无法获取当前位置，请到信号较好的位置重试。";
+        message = "无法获取当前位置，请到信号较好的位置重试，或联系教师现场确认放行。";
       } else if (error?.code === 3) {
-        message = "定位超时，请重新开始并允许精确定位。";
+        message = "定位超时，请重新点击开始考试，或联系教师现场确认放行。";
       } else if (error?.message) {
         message = error.message;
       }

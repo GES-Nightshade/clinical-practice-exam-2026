@@ -54,6 +54,8 @@
     progressBar: document.querySelector("#progress-bar"),
     submitButton: document.querySelector("#submit-button"),
     submitDialog: document.querySelector("#submit-dialog"),
+    switchWarningDialog: document.querySelector("#switch-warning-dialog"),
+    switchWarningConfirm: document.querySelector("#switch-warning-confirm"),
     dialogMessage: document.querySelector("#dialog-message"),
     cancelSubmitButton: document.querySelector("#cancel-submit-button"),
     confirmSubmitButton: document.querySelector("#confirm-submit-button"),
@@ -92,6 +94,7 @@
     toastTimer: null,
     retakeAllowed: false,
     retakeChecking: false,
+    screenSwitchCycleOpen: false,
   };
 
   init();
@@ -131,6 +134,9 @@
     elements.nextButton.addEventListener("click", () => moveQuestion(1));
     elements.submitButton.addEventListener("click", openSubmitDialog);
     elements.cancelSubmitButton.addEventListener("click", closeSubmitDialog);
+    elements.switchWarningConfirm.addEventListener("click", () => {
+      elements.switchWarningDialog.hidden = true;
+    });
     elements.confirmSubmitButton.addEventListener("click", () => {
       closeSubmitDialog();
       submitAttempt("manual");
@@ -142,19 +148,26 @@
     elements.retakeCheckButton.addEventListener("click", handleRetakeButton);
 
     document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        state.screenSwitchCycleOpen = false;
+      }
       if (
         document.hidden &&
         isExamActive() &&
         Date.now() >= state.guardArmedAt
       ) {
-        invalidateAttempt("检测到切换页面或应用");
+        handleScreenSwitch("页面或应用切换");
       }
     });
 
     window.addEventListener("blur", () => {
       if (isExamActive() && Date.now() >= state.guardArmedAt) {
-        invalidateAttempt("检测到窗口失焦或切换应用");
+        handleScreenSwitch("窗口失焦或应用切换");
       }
+    });
+
+    window.addEventListener("focus", () => {
+      state.screenSwitchCycleOpen = false;
     });
 
     window.addEventListener("beforeunload", (event) => {
@@ -302,6 +315,7 @@
         gateTicket: gate?.ticket || null,
         gateDistanceM: gate?.distance_m ?? null,
         gateAccuracyM: gate?.accuracy_m ?? null,
+        screenSwitchCount: 0,
         status: "active",
         name: identity.name,
         studentId: identity.studentId,
@@ -562,6 +576,27 @@
     uploadAttempt(attempt);
   }
 
+  function handleScreenSwitch(reason) {
+    if (!isExamActive() || state.submitting) return;
+    if (state.screenSwitchCycleOpen) return;
+    state.screenSwitchCycleOpen = true;
+    const now = Date.now();
+
+    const attempt = state.attempt;
+    attempt.screenSwitchCount = Number(attempt.screenSwitchCount || 0) + 1;
+    attempt.updatedAt = now;
+    writeAttempt(attempt);
+
+    if (attempt.screenSwitchCount === 1) {
+      elements.switchWarningDialog.hidden = false;
+      elements.switchWarningConfirm.focus();
+      return;
+    }
+
+    elements.switchWarningDialog.hidden = true;
+    submitAttempt("screen_switch");
+  }
+
   function stopExamActivity() {
     window.clearInterval(state.timerInterval);
     window.clearTimeout(state.saveTimer);
@@ -572,6 +607,7 @@
     stopTabHeartbeat();
     document.body.classList.remove("exam-active");
     document.title = "临床实践方法学期末考试";
+    elements.switchWarningDialog.hidden = true;
   }
 
   function renderResult(attempt) {
@@ -600,6 +636,8 @@
       elements.resultMessage.textContent =
         attempt.submitReason === "timeout"
           ? "考试时间已结束，系统已自动提交当前答案。"
+          : attempt.submitReason === "screen_switch"
+            ? "检测到第二次切屏，系统已自动提交当前答案并结束考试。"
           : "答案已保存，本设备本次考试已经结束。";
       elements.scoreValue.textContent = formatScore(attempt.score);
     }
@@ -788,6 +826,7 @@
       gateTicket: attempt.gateTicket,
       gateDistanceM: attempt.gateDistanceM,
       gateAccuracyM: attempt.gateAccuracyM,
+      screenSwitchCount: attempt.screenSwitchCount,
       status: attempt.status,
       name: attempt.name,
       studentId: attempt.studentId,

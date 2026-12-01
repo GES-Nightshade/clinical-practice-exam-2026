@@ -41,7 +41,7 @@
             <p class="eyebrow">CLINICAL PRACTICE METHODOLOGY</p>
             <h1>临床实践方法学期末考试</h1>
             <p class="hero-description">
-              请独立完成，考试期间切屏视为作弊行为，请诚信考试，每台设备仅允许一次作答。
+              请独立完成，第一次切屏将弹窗警告，第二次切屏系统将自动交卷，每台设备仅允许一次作答。
             </p>
 
             <div class="rule-grid" aria-label="考试规则">
@@ -129,7 +129,7 @@
                 <input id="consent" type="checkbox" required="required" />
                 <span class="custom-checkbox" aria-hidden="true"></span>
                 <span>
-                  我已阅读考试规则，并承诺独立完成。知晓切换页面、应用或窗口将导致本次问卷立即作废。
+                  我已阅读考试规则，并承诺独立完成。知晓第一次切屏会收到警告，第二次切屏将自动交卷。
                 </span>
               </label>
 
@@ -182,7 +182,7 @@
             <span class="pulse-dot" aria-hidden="true"></span>
             <span>防作弊监控已开启</span>
             <span class="guard-divider"></span>
-            <span>切换页面、应用或窗口将立即交卷并作废</span>
+            <span>第一次切屏警告，第二次切屏自动交卷</span>
           </div>
 
           <div class="exam-layout">
@@ -313,6 +313,26 @@
           <button class="text-button" id="cancel-submit-button" type="button">继续检查</button>
           <button class="primary-button compact" id="confirm-submit-button" type="button">
             确认提交
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-backdrop" id="switch-warning-dialog" hidden="hidden">
+      <div class="dialog-card" role="alertdialog" aria-modal="true" aria-labelledby="switch-warning-title">
+        <span class="dialog-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 8v5M12 16.5v.1" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+        </span>
+        <h2 id="switch-warning-title">切屏警告</h2>
+        <p>
+          检测到你切换了页面或应用。若再次切屏，系统将自动提交当前答案并结束考试，请保持考试页面在前台。
+        </p>
+        <div class="dialog-actions">
+          <button class="primary-button compact" id="switch-warning-confirm" type="button">
+            我知道了，继续考试
           </button>
         </div>
       </div>

@@ -22,6 +22,7 @@
     loginButton: document.querySelector("#login-button"),
     signupButton: document.querySelector("#signup-button"),
     resendButton: document.querySelector("#resend-button"),
+    passwordResetButton: document.querySelector("#password-reset-button"),
     loginMessage: document.querySelector("#login-message"),
     sessionBadge: document.querySelector("#session-badge"),
     lastUpdated: document.querySelector("#last-updated"),
@@ -63,6 +64,7 @@
       elements.loginButton.disabled = true;
       elements.signupButton.disabled = true;
       elements.resendButton.disabled = true;
+      elements.passwordResetButton.disabled = true;
       return;
     }
 
@@ -82,6 +84,7 @@
     elements.loginForm.addEventListener("submit", handleLogin);
     elements.signupButton.addEventListener("click", handleSignup);
     elements.resendButton.addEventListener("click", handleResend);
+    elements.passwordResetButton.addEventListener("click", handlePasswordReset);
     elements.refreshButton.addEventListener("click", loadRecords);
     elements.exportButton.addEventListener("click", exportCsv);
     elements.logoutButton.addEventListener("click", logout);
@@ -150,7 +153,9 @@
           throw new Error("邮箱尚未验证，请先点击邮件中的确认链接，再回来登录。");
         }
         if (/invalid login credentials/i.test(rawMessage)) {
-          throw new Error("邮箱或密码不正确；如刚注册，请先完成邮箱验证。");
+          throw new Error(
+            "账号未注册或密码不正确。请先创建账号，或点击下方“发送密码重置邮件”。",
+          );
         }
         throw new Error(rawMessage || "邮箱或密码不正确");
       }
@@ -250,6 +255,41 @@
     } finally {
       elements.resendButton.disabled = false;
       elements.resendButton.textContent = "没有收到验证邮件？重新发送";
+    }
+  }
+
+  async function handlePasswordReset() {
+    showLoginMessage("");
+    const email = elements.email.value.trim();
+    if (!email) {
+      showLoginMessage("请先填写教师邮箱，再发送密码重置邮件。");
+      elements.email.focus();
+      return;
+    }
+
+    elements.passwordResetButton.disabled = true;
+    elements.passwordResetButton.textContent = "正在发送…";
+    try {
+      const response = await fetch(`${baseUrl()}/auth/v1/recover`, {
+        method: "POST",
+        headers: {
+          apikey: config.anonKey,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.msg || data.error_description || `HTTP ${response.status}`);
+      }
+      showLoginMessage(
+        "如果该邮箱已注册，密码重置邮件已经发送。请点击邮件链接设置新密码后再登录。",
+      );
+    } catch (error) {
+      showLoginMessage(`发送失败：${error.message || "请稍后重试"}`);
+    } finally {
+      elements.passwordResetButton.disabled = false;
+      elements.passwordResetButton.textContent = "忘记密码？发送密码重置邮件";
     }
   }
 

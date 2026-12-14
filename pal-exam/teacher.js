@@ -21,6 +21,7 @@
     password: document.querySelector("#teacher-password"),
     loginButton: document.querySelector("#login-button"),
     signupButton: document.querySelector("#signup-button"),
+    resendButton: document.querySelector("#resend-button"),
     loginMessage: document.querySelector("#login-message"),
     sessionBadge: document.querySelector("#session-badge"),
     lastUpdated: document.querySelector("#last-updated"),
@@ -61,6 +62,7 @@
       showLoginMessage("云端汇总尚未配置；本地考试可直接使用学生端。");
       elements.loginButton.disabled = true;
       elements.signupButton.disabled = true;
+      elements.resendButton.disabled = true;
       return;
     }
 
@@ -79,6 +81,7 @@
   function bindEvents() {
     elements.loginForm.addEventListener("submit", handleLogin);
     elements.signupButton.addEventListener("click", handleSignup);
+    elements.resendButton.addEventListener("click", handleResend);
     elements.refreshButton.addEventListener("click", loadRecords);
     elements.exportButton.addEventListener("click", exportCsv);
     elements.logoutButton.addEventListener("click", logout);
@@ -142,7 +145,14 @@
       );
       const data = await response.json();
       if (!response.ok) {
-        throw new Error(data.msg || data.error_description || "邮箱或密码不正确");
+        const rawMessage = data.msg || data.error_description || "";
+        if (/email not confirmed/i.test(rawMessage)) {
+          throw new Error("邮箱尚未验证，请先点击邮件中的确认链接，再回来登录。");
+        }
+        if (/invalid login credentials/i.test(rawMessage)) {
+          throw new Error("邮箱或密码不正确；如刚注册，请先完成邮箱验证。");
+        }
+        throw new Error(rawMessage || "邮箱或密码不正确");
       }
 
       state.session = {
@@ -207,6 +217,39 @@
     } finally {
       elements.signupButton.disabled = false;
       elements.signupButton.textContent = "首次使用：创建教师账号";
+    }
+  }
+
+  async function handleResend() {
+    showLoginMessage("");
+    const email = elements.email.value.trim();
+    if (!email) {
+      showLoginMessage("请先填写教师邮箱，再重新发送验证邮件。");
+      elements.email.focus();
+      return;
+    }
+
+    elements.resendButton.disabled = true;
+    elements.resendButton.textContent = "正在重新发送…";
+    try {
+      const response = await fetch(`${baseUrl()}/auth/v1/resend`, {
+        method: "POST",
+        headers: {
+          apikey: config.anonKey,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ type: "signup", email }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.msg || data.error_description || `HTTP ${response.status}`);
+      }
+      showLoginMessage("验证邮件已重新发送。请点击邮件中的确认链接后再登录。");
+    } catch (error) {
+      showLoginMessage(`发送失败：${error.message || "请稍后重试"}`);
+    } finally {
+      elements.resendButton.disabled = false;
+      elements.resendButton.textContent = "没有收到验证邮件？重新发送";
     }
   }
 

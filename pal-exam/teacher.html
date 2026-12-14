@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    />
+    <title>考试成绩后台｜全国籼米统一招生考试</title>
+    <link rel="stylesheet" href="./teacher.css" />
+  </head>
+  <body>
+    <header class="teacher-header">
+      <a class="teacher-brand" href="./index.html">
+        <span class="teacher-mark">XJ</span>
+        <span>
+          <strong>全国籼米统一招生考试</strong>
+          <small>TEACHER CONSOLE</small>
+        </span>
+      </a>
+      <span class="session-badge" id="session-badge">未登录</span>
+    </header>
+
+    <main>
+      <section class="login-view" id="login-view">
+        <div class="login-copy">
+          <p class="kicker">INSTRUCTOR ACCESS</p>
+          <h1>考试成绩后台</h1>
+          <p>使用已在 Supabase 中创建并加入教师白名单的邮箱登录。</p>
+        </div>
+        <form class="login-card" id="login-form">
+          <h2>教师登录</h2>
+          <label>
+            <span>邮箱</span>
+            <input id="teacher-email" type="email" autocomplete="username" required="required" />
+          </label>
+          <label>
+            <span>密码</span>
+            <input
+              id="teacher-password"
+              type="password"
+              autocomplete="current-password"
+              required="required"
+            />
+          </label>
+          <button type="submit" id="login-button">登录后台</button>
+          <button type="button" class="signup-button" id="signup-button">
+            首次使用：创建教师账号
+          </button>
+          <p class="form-error" id="login-message" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="dashboard-view" id="dashboard-view" hidden="hidden">
+        <div class="dashboard-heading">
+          <div>
+            <p class="kicker">LIVE RESULTS</p>
+            <h1>考试结果</h1>
+            <p class="dashboard-subtitle" id="last-updated">等待加载</p>
+          </div>
+          <div class="dashboard-actions">
+            <button type="button" class="outline-button" id="refresh-button">刷新</button>
+            <button type="button" class="primary-button" id="export-button">导出 CSV</button>
+            <button type="button" class="quiet-button" id="logout-button">退出</button>
+          </div>
+        </div>
+
+        <section class="gate-card">
+          <div class="gate-overview">
+            <div>
+              <p class="kicker">EXAM ACCESS</p>
+              <h2>考试开放控制</h2>
+              <p class="gate-status-text" id="gate-status-text">正在读取考场状态…</p>
+            </div>
+            <span class="gate-state" id="gate-state">读取中</span>
+          </div>
+          <div class="gate-controls">
+            <label>
+              <span>开放时长</span>
+              <input id="duration-input" type="number" min="5" max="240" value="120" />
+              <em>分钟</em>
+            </label>
+            <button class="primary-button" type="button" id="open-gate-button">
+              开放考试
+            </button>
+            <button class="outline-button" type="button" id="close-gate-button">
+              关闭考试
+            </button>
+          </div>
+          <p class="gate-help">
+            开放期间学生可凭昵称进入考试。本系统不采集、不校验、也不保存位置。
+          </p>
+        </section>
+
+        <section class="qr-card">
+          <div>
+            <p class="kicker">SCAN TO ENTER</p>
+            <h2>考试入口二维码</h2>
+            <p>投影此二维码供学生扫码。云端模式下，教师开放考试后学生方可进入。</p>
+            <a id="student-link" href="./index.html" target="_blank" rel="noopener">
+              打开学生考试入口
+            </a>
+          </div>
+          <div class="qr-code" id="exam-qr" aria-label="考试入口二维码"></div>
+        </section>
+
+        <section class="retake-auth-card">
+          <div>
+            <p class="kicker">RETAKE CONTROL</p>
+            <h2>手动授权重考</h2>
+            <p>输入指定昵称。该昵称可重新开始一次，原记录会归档保留。</p>
+          </div>
+          <div class="retake-auth-controls">
+            <input id="manual-nickname" type="text" placeholder="输入考试昵称" />
+            <button class="primary-button" type="button" id="manual-retake-button">
+              允许重考
+            </button>
+          </div>
+        </section>
+
+        <div class="stat-grid">
+          <article>
+            <span>已收卷</span>
+            <strong id="stat-count">0</strong>
+          </article>
+          <article>
+            <span>平均分</span>
+            <strong id="stat-average">—</strong>
+          </article>
+          <article>
+            <span>最高分</span>
+            <strong id="stat-highest">—</strong>
+          </article>
+          <article>
+            <span>作废</span>
+            <strong id="stat-invalidated">0</strong>
+          </article>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <input id="search-input" type="search" placeholder="搜索昵称" />
+            <select id="status-filter">
+              <option value="all">全部状态</option>
+              <option value="completed">正常提交</option>
+              <option value="invalidated">问卷作废</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>昵称</th>
+                  <th>得分</th>
+                  <th>答对</th>
+                  <th>状态</th>
+                  <th>提交时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="empty-state" hidden="hidden">暂无符合条件的考试记录。</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="detail-backdrop" id="detail-modal" hidden="hidden">
+      <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <div class="detail-header">
+          <div>
+            <p class="kicker">ANSWER REVIEW</p>
+            <h2 id="detail-title">逐题明细</h2>
+            <p id="detail-summary"></p>
+          </div>
+          <button class="detail-close" id="detail-close" type="button" aria-label="关闭">
+            ×
+          </button>
+        </div>
+        <div class="detail-list" id="detail-list"></div>
+        <div class="detail-footer">
+          <button class="outline-button" type="button" id="export-detail-button">
+            导出逐题明细
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-toast" id="teacher-toast" role="status" aria-live="polite"></div>
+    <script src="./vendor/qrcode.js"></script>
+    <script src="./exam-config.js"></script>
+    <script src="./teacher.js"></script>
+  </body>
+</html>

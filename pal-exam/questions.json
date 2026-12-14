@@ -1,0 +1,3109 @@
+{
+  "version": 2,
+  "title": "全国籼米统一招生考试",
+  "questionCount": 100,
+  "hardCount": 40,
+  "easyCount": 60,
+  "questions": [
+    {
+      "id": 1,
+      "sourceSerial": 11,
+      "sourceSheet": "仙剑一",
+      "prompt": "在客栈外，修十里坡山下围篱且李逍遥也曾跟其学习过手艺的师傅姓什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "林",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "孙",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "赵",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "李",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "阿冷",
+      "difficulty": "易"
+    },
+    {
+      "id": 2,
+      "sourceSerial": 12,
+      "sourceSheet": "仙剑一",
+      "prompt": "李逍遥的爹在江湖上被称为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "东盗侠",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "西盗侠",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "南盗侠",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "北盗侠",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "阿冷",
+      "difficulty": "易"
+    },
+    {
+      "id": 3,
+      "sourceSerial": 13,
+      "sourceSheet": "仙剑一",
+      "prompt": "王小虎提及自己喜欢吃李大娘做的什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "包子",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "粽子",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "饺子",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "馒头",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "阿冷",
+      "difficulty": "难"
+    },
+    {
+      "id": 4,
+      "sourceSerial": 14,
+      "sourceSheet": "仙剑一",
+      "prompt": "破除仙灵岛前迷阵后，隐藏的道路开关在哪一块砖上？",
+      "options": [
+        {
+          "key": "A",
+          "text": "左下",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "右下",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "左上",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "右上",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "阿冷",
+      "difficulty": "难"
+    },
+    {
+      "id": 5,
+      "sourceSerial": 15,
+      "sourceSheet": "仙剑一",
+      "prompt": "酒剑仙说客栈中掺了水的桂花酒是什么味道？",
+      "options": [
+        {
+          "key": "A",
+          "text": "酸",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "甜",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "苦",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "辣",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "阿冷",
+      "difficulty": "易"
+    },
+    {
+      "id": 6,
+      "sourceSerial": 16,
+      "sourceSheet": "仙剑一",
+      "prompt": "苏州城内，在大街上表演的杂技是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "高椅倒立",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "胸口碎大石",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "蹬大缸",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "口中吞剑",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "阿冷",
+      "difficulty": "难"
+    },
+    {
+      "id": 7,
+      "sourceSerial": 17,
+      "sourceSheet": "仙剑一",
+      "prompt": "林家已经办了几次招亲？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "5",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "6",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "阿冷",
+      "difficulty": "易"
+    },
+    {
+      "id": 8,
+      "sourceSerial": 18,
+      "sourceSheet": "仙剑一",
+      "prompt": "隐龙窟内洞府中，下列不是被狐妖提及的被拐少女名字的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "慧儿",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "珠儿",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "湘儿",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "雪儿",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "阿冷",
+      "difficulty": "难"
+    },
+    {
+      "id": 9,
+      "sourceSerial": 19,
+      "sourceSheet": "仙剑一",
+      "prompt": "在水月宫内，有一个宝箱，第一次打开获得观音符*3，之后反复调查宝箱，可以获得？",
+      "options": [
+        {
+          "key": "A",
+          "text": "苗刀",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "藤甲",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "布靴",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "披风",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "夏侯瑾轩",
+      "difficulty": "易"
+    },
+    {
+      "id": 10,
+      "sourceSerial": 20,
+      "sourceSheet": "仙剑一",
+      "prompt": "能够装备玉女剑的角色是?",
+      "options": [
+        {
+          "key": "A",
+          "text": "赵灵儿",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "林月如",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "阿奴",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "赵灵儿和林月如",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 11,
+      "sourceSerial": 21,
+      "sourceSheet": "仙剑二",
+      "prompt": "仙剑二主题曲《余情幽梦》还有一个名字叫什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "云谷鹤峰",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "水龙吟",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "朝曦煦风",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "君莫悲",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "夏侯瑾轩",
+      "difficulty": "易"
+    },
+    {
+      "id": 12,
+      "sourceSerial": 22,
+      "sourceSheet": "仙剑二",
+      "prompt": "以下哪样物品不属于仙剑二中的七大毒蛊？",
+      "options": [
+        {
+          "key": "A",
+          "text": "三尸蛊",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "血海棠",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "断肠草",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "无影毒",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 13,
+      "sourceSerial": 23,
+      "sourceSheet": "仙剑二",
+      "prompt": "李忆如的技能中不包括？",
+      "options": [
+        {
+          "key": "A",
+          "text": "五气朝元",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "金蝉脱壳",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "赎魂",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "乾坤一掷",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 14,
+      "sourceSerial": 24,
+      "sourceSheet": "仙剑二",
+      "prompt": "李逍遥是仙剑派第几代掌门？",
+      "options": [
+        {
+          "key": "A",
+          "text": "25",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "26",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "27",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "28",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 15,
+      "sourceSerial": 25,
+      "sourceSheet": "仙剑二",
+      "prompt": "以下哪个不属于三魔器？",
+      "options": [
+        {
+          "key": "A",
+          "text": "五劫辟魔锥",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "七宝琉璃花",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "九转还魂珠",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "九转回魂珠",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 16,
+      "sourceSerial": 26,
+      "sourceSheet": "仙剑二",
+      "prompt": "喻南松的父亲叫什么名字？",
+      "options": [
+        {
+          "key": "A",
+          "text": "喻承宗",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "喻承远",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "喻宗衡",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "喻衡远",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 17,
+      "sourceSerial": 27,
+      "sourceSheet": "仙剑二",
+      "prompt": "沈青锋的儿子叫什么名字？",
+      "options": [
+        {
+          "key": "A",
+          "text": "沈齐",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "沈欺霜",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "沈七七",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "沈霁",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 18,
+      "sourceSerial": 28,
+      "sourceSheet": "仙剑二",
+      "prompt": "仙剑二中最多可获得几只御灵？",
+      "options": [
+        {
+          "key": "A",
+          "text": "5",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "6",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "7",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "8",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 19,
+      "sourceSerial": 29,
+      "sourceSheet": "仙剑二",
+      "prompt": "仙剑二中可通过主线剧情获得几只御灵？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "5",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "6",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 20,
+      "sourceSerial": 30,
+      "sourceSheet": "仙剑二",
+      "prompt": "灵心珠在战斗中的作用是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "每回合恢复少量精",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "不受异常状态影响",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "提升全属性抗性",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "死亡时自动复活一次",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 21,
+      "sourceSerial": 31,
+      "sourceSheet": "仙剑三",
+      "prompt": "以下哪个不是雪见的武器？",
+      "options": [
+        {
+          "key": "A",
+          "text": "护手钺",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "双龙绝命针",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "蟠龙爪",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "望月",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "波波",
+      "difficulty": "易"
+    },
+    {
+      "id": 22,
+      "sourceSerial": 32,
+      "sourceSheet": "仙剑三",
+      "prompt": "雪见如何学会“绿波红露斩”？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在德阳给墙上画饼的小女孩买烧饼",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "在渝州城完成喂鸡老婆婆和小乞丐支线",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "在古藤林打完罗如烈后精精传授",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "在德阳将天香续命露给老人后找海棠精",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "波波",
+      "difficulty": "难"
+    },
+    {
+      "id": 23,
+      "sourceSerial": 33,
+      "sourceSheet": "仙剑三",
+      "prompt": "以下哪个是魔剑终极技？",
+      "options": [
+        {
+          "key": "A",
+          "text": "剑气逆乾坤",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "天地元灵斩",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "旋光吞日月",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "万灵还神光",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "波波",
+      "difficulty": "难"
+    },
+    {
+      "id": 24,
+      "sourceSerial": 34,
+      "sourceSheet": "仙剑三",
+      "prompt": "仙剑奇侠传三发行于哪一年？",
+      "options": [
+        {
+          "key": "A",
+          "text": "2001",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "2002",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "2003",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "2004",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 25,
+      "sourceSerial": 35,
+      "sourceSheet": "仙剑三",
+      "prompt": "魔剑一共有几种技能？",
+      "options": [
+        {
+          "key": "A",
+          "text": "12",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "18",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "24",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "26",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 26,
+      "sourceSerial": 36,
+      "sourceSheet": "仙剑三",
+      "prompt": "游戏中徐长卿的主题曲是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "降妖谱",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "众生平等",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "此生不换",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "没有主题曲",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 27,
+      "sourceSerial": 37,
+      "sourceSheet": "仙剑三",
+      "prompt": "姜国是什么时期的国家？",
+      "options": [
+        {
+          "key": "A",
+          "text": "春秋",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "战国",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "汉朝",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "唐朝",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 28,
+      "sourceSerial": 38,
+      "sourceSheet": "仙剑三",
+      "prompt": "龙葵母亲未完成的刺绣是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "千里江山图",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "江山社稷图",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "山川社稷图",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "富春山居图",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 29,
+      "sourceSerial": 39,
+      "sourceSheet": "仙剑三",
+      "prompt": "游戏初期的古董鉴定小游戏中，以下哪一条鉴定判断是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "兽面纹爵：杯口有缺口的为真品",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "玉蝉出牙环：表面光滑无痕的为真品",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "青瓷薰炉：底部有裂痕的为真品",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "白釉烛台：底部颜色更亮的为真品",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 30,
+      "sourceSerial": 40,
+      "sourceSheet": "仙剑三",
+      "prompt": "仙剑三中以下哪样古董无法获得？",
+      "options": [
+        {
+          "key": "A",
+          "text": "三彩骆驼",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "王维真迹",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "兽首玛瑙杯",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "翠玉白菜",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 31,
+      "sourceSerial": 41,
+      "sourceSheet": "仙剑三外",
+      "prompt": "以下哪个人物提出过抓妖怪吃的想法？",
+      "options": [
+        {
+          "key": "A",
+          "text": "南宫煌",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "温慧",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "王蓬絮",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "燎日",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "上阳",
+      "difficulty": "易"
+    },
+    {
+      "id": 32,
+      "sourceSerial": 42,
+      "sourceSheet": "仙剑三外",
+      "prompt": "根据仙剑三外的地图，三阴经应当为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "少阴、太阴、厥阴",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "太阴、少阴、至阴",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "厥阴、真阴、元阴",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "太阴、厥阴、至阴",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 33,
+      "sourceSerial": 43,
+      "sourceSheet": "仙剑三外",
+      "prompt": "根据仙剑三外的地图，三阳经应当为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "少阳、太阳、阳明",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "太阳、少阳、至阳",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "阳明、真阳、元阳",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "太阳、阳明、至阳",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 34,
+      "sourceSerial": 44,
+      "sourceSheet": "仙剑三外",
+      "prompt": "星璇的姓氏本应为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "南宫",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "周",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "温",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "徐",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 35,
+      "sourceSerial": 45,
+      "sourceSheet": "仙剑三外",
+      "prompt": "称号“拚命三郎”的获取条件是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在捉鬼小游戏中全部过关",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "任一人使用物理攻击达到3000次",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "偷袭成功150次",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "被偷袭成功达到100次",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 36,
+      "sourceSerial": 46,
+      "sourceSheet": "仙剑三外",
+      "prompt": "需要赤雪流珠丹解毒的人是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "傀儡婆婆",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "林青儿",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "南宫煌",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "徐长卿",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 37,
+      "sourceSerial": 47,
+      "sourceSheet": "仙剑三外",
+      "prompt": "仙剑三外的在中国大陆发行时间为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "37839",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "37922",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "38205",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "38288",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 38,
+      "sourceSerial": 48,
+      "sourceSheet": "仙剑三外",
+      "prompt": "思堂在哪个结局中存活？",
+      "options": [
+        {
+          "key": "A",
+          "text": "温慧结局",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "蓬絮结局",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "完美结局",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "都没有存活",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 39,
+      "sourceSerial": 49,
+      "sourceSheet": "仙剑三外",
+      "prompt": "击败镇狱明王后获得的奖励是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "止血草",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "鼠儿果",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "玄天异果",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "天香续命露",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 40,
+      "sourceSerial": 50,
+      "sourceSheet": "仙剑三外",
+      "prompt": "里蜀山世界上最好吃的食物支线的npc叫",
+      "options": [
+        {
+          "key": "A",
+          "text": "菱枝褐玫",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "褐枝菱玫",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "菱褐枝枚",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "枝褐菱玫",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "AQ",
+      "difficulty": "难"
+    },
+    {
+      "id": 41,
+      "sourceSerial": 1,
+      "sourceSheet": "仙剑四",
+      "prompt": "在哪个地图剧情节点你只能操控韩菱纱？",
+      "options": [
+        {
+          "key": "A",
+          "text": "陈州",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "寿阳",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "鬼界",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "太平村",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "洛卿",
+      "difficulty": "难"
+    },
+    {
+      "id": 42,
+      "sourceSerial": 2,
+      "sourceSheet": "仙剑四",
+      "prompt": "仙剑四中以下哪样食物可以在战斗中食用？",
+      "options": [
+        {
+          "key": "A",
+          "text": "八公山豆腐",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "淮南鱼羹",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "炸馓子",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "以上均不可在战斗中使用",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "洛卿",
+      "difficulty": "易"
+    },
+    {
+      "id": 43,
+      "sourceSerial": 3,
+      "sourceSheet": "仙剑四",
+      "prompt": "以下哪个不属于琼华派的四大神兽？",
+      "options": [
+        {
+          "key": "A",
+          "text": "开明兽",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "离朱",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "陆吾",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "朱蛤",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "洛卿",
+      "difficulty": "易"
+    },
+    {
+      "id": 44,
+      "sourceSerial": 4,
+      "sourceSheet": "仙剑四",
+      "prompt": "仙剑4游戏中，射影寒砂的效果是",
+      "options": [
+        {
+          "key": "A",
+          "text": "敌方单体，水毒",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "敌方单体，雷毒",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "敌方全体，减精",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "敌方单体，减精",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "Friska",
+      "difficulty": "难"
+    },
+    {
+      "id": 45,
+      "sourceSerial": 5,
+      "sourceSheet": "仙剑四",
+      "prompt": "仙剑4游戏中，只有菱纱可以穿的装备有",
+      "options": [
+        {
+          "key": "A",
+          "text": "广袖流仙裙",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "天蚕月瞑衣",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "霓裳云衣",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "流萦醉花衣",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "Friska",
+      "difficulty": "难"
+    },
+    {
+      "id": 46,
+      "sourceSerial": 6,
+      "sourceSheet": "仙剑四",
+      "prompt": "仙剑4游戏中，只有梦璃可以穿的装备有",
+      "options": [
+        {
+          "key": "A",
+          "text": "蝶舞百褶裙",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "霁月锦绣服",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "沁雪白绫衫",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "癸鬼袍",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "Friska",
+      "difficulty": "易"
+    },
+    {
+      "id": 47,
+      "sourceSerial": 7,
+      "sourceSheet": "仙剑四",
+      "prompt": "仙剑4游戏中，云天河有（ ）个技能",
+      "options": [
+        {
+          "key": "A",
+          "text": "5",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "6",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "7",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "8",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "Friska",
+      "difficulty": "易"
+    },
+    {
+      "id": 48,
+      "sourceSerial": 8,
+      "sourceSheet": "仙剑四",
+      "prompt": "仙剑4游戏中，（ ）流派的仙术不能对敌方单体造成伤害",
+      "options": [
+        {
+          "key": "A",
+          "text": "雷",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "风",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "火",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "土",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "Friska",
+      "difficulty": "难"
+    },
+    {
+      "id": 49,
+      "sourceSerial": 9,
+      "sourceSheet": "仙剑四",
+      "prompt": "狐仙居最终BOSS的名字是",
+      "options": [
+        {
+          "key": "A",
+          "text": "狐三大爷",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "狐三太爷",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "狐四太爷",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "狐二大爷",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "Friska",
+      "difficulty": "易"
+    },
+    {
+      "id": 50,
+      "sourceSerial": 10,
+      "sourceSheet": "仙剑四",
+      "prompt": "在仙剑四中，除了韩菱纱叫过“小紫英”外，还有谁这么叫过？",
+      "options": [
+        {
+          "key": "A",
+          "text": "云天河",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "璇玑",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "夙莘",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "柳梦璃",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "夏侯瑾轩",
+      "difficulty": "易"
+    },
+    {
+      "id": 51,
+      "sourceSerial": 51,
+      "sourceSheet": "仙剑五",
+      "prompt": "以下哪两个是龙幽乌龟的名字",
+      "options": [
+        {
+          "key": "A",
+          "text": "旺财和小雅",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "旺财和膏迩弗",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "小雅和膏迩弗",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "大黄和小雅",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "AQ",
+      "difficulty": "易"
+    },
+    {
+      "id": 52,
+      "sourceSerial": 52,
+      "sourceSheet": "仙剑五",
+      "prompt": "在四大世家家主中，哪一位的胡子形状是连续不断的一圈胡子，把嘴完全包在里面的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "夏侯彰",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "欧阳英",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "皇甫一鸣",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "上官信",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "临霁",
+      "difficulty": "难"
+    },
+    {
+      "id": 53,
+      "sourceSerial": 53,
+      "sourceSheet": "仙剑五",
+      "prompt": "初到九黎祠，小蛮管魔翳叫什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "叔叔",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "伯伯",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "舅舅",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "爷爷",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "上阳",
+      "difficulty": "易"
+    },
+    {
+      "id": 54,
+      "sourceSerial": 54,
+      "sourceSheet": "仙剑五",
+      "prompt": "仙剑五中，“封印”技能是谁的专属技能？",
+      "options": [
+        {
+          "key": "A",
+          "text": "龙幽",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "小蛮",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "姜云凡",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "唐雨柔",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 55,
+      "sourceSerial": 55,
+      "sourceSheet": "仙剑五",
+      "prompt": "仙剑五中，发动合击技时，参战每个角色的“气”最低不能小于多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "25",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "50",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "75",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "100",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 56,
+      "sourceSerial": 56,
+      "sourceSheet": "仙剑五",
+      "prompt": "触发唐雨柔结局隐藏剧情需要的好感度为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "≥8",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "≥9",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "≥10",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "≥12",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 57,
+      "sourceSerial": 57,
+      "sourceSheet": "仙剑五",
+      "prompt": "仙剑五中，任一五灵仙术修为达到多少时，该系法术可全部习得？",
+      "options": [
+        {
+          "key": "A",
+          "text": "300",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "600",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "1000",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "1500",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 58,
+      "sourceSerial": 58,
+      "sourceSheet": "仙剑五",
+      "prompt": "触发龙幽结局隐藏剧情需要的好感度为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "≥6",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "≥8",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "≥10",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "≥12",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 59,
+      "sourceSerial": 59,
+      "sourceSheet": "仙剑五",
+      "prompt": "仙剑五中，唐雨柔的父亲唐海，在追随姜世离加入净天教时的称号是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "无天",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "枯木",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "血手",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "玄火",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 60,
+      "sourceSerial": 60,
+      "sourceSheet": "仙剑五",
+      "prompt": "以下哪个不是七圣弟子字号？",
+      "options": [
+        {
+          "key": "A",
+          "text": "锟",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "墨",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "宿",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "岐",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 61,
+      "sourceSerial": 61,
+      "sourceSheet": "仙剑五前",
+      "prompt": "在皇甫卓的举例中，哪种玉属于上品？",
+      "options": [
+        {
+          "key": "A",
+          "text": "南玉",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "蓝玉",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "玹玉",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "琇玉",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "上阳",
+      "difficulty": "难"
+    },
+    {
+      "id": 62,
+      "sourceSerial": 62,
+      "sourceSheet": "仙剑五前",
+      "prompt": "以瑾瑕兰闪现的位置为起点，走到千峰岭第几根石柱子时向左岔路走，才能到达厉岩的山寨？",
+      "options": [
+        {
+          "key": "A",
+          "text": "4",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "5",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "上阳",
+      "difficulty": "难"
+    },
+    {
+      "id": 63,
+      "sourceSerial": 63,
+      "sourceSheet": "仙剑五前",
+      "prompt": "在碧溪村老板的玩不起活动中，喝多少“百日醉”而不醉倒可以免食宿？",
+      "options": [
+        {
+          "key": "A",
+          "text": "一杯",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "一壶",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "一坛",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "一缸",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "上阳",
+      "difficulty": "难"
+    },
+    {
+      "id": 64,
+      "sourceSerial": 64,
+      "sourceSheet": "仙剑五前",
+      "prompt": "在哪次投宿时，暮菖兰和瑕住在一起，且只能睡一张床？",
+      "options": [
+        {
+          "key": "A",
+          "text": "第一次到碧溪村",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "第二次到碧溪村",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "第一次回夏侯府（上千峰岭找姜承、厉岩之前）",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "第一次到蜀山",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "上阳",
+      "difficulty": "难"
+    },
+    {
+      "id": 65,
+      "sourceSerial": 65,
+      "sourceSheet": "仙剑五前",
+      "prompt": "仙剑五前传中，发动一次合击，发动者需要消耗多少“气”？",
+      "options": [
+        {
+          "key": "A",
+          "text": "25",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "50",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "75",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "100",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 66,
+      "sourceSerial": 66,
+      "sourceSheet": "仙剑五前",
+      "prompt": "仙剑五前传中称号“五灵宗师”的获取条件是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "全队五人五系修为合计达到10000",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "我方单人雷、风、水、火、土五系修为第一次均达到2000",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "任意角色任意一系修为达到3000",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "完成全部五灵支线任务",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 67,
+      "sourceSerial": 67,
+      "sourceSheet": "仙剑五前",
+      "prompt": "仙剑五前传的故事发生在仙剑五主线时间的多少年前？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10年",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "15年",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "20年",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "25年",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 68,
+      "sourceSerial": 68,
+      "sourceSheet": "仙剑五前",
+      "prompt": "仙剑五前传中，合击技共有多少种人物组合？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6种",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "8种",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "11种",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "14种",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 69,
+      "sourceSerial": 69,
+      "sourceSheet": "仙剑五前",
+      "prompt": "仙剑五前的连携技中，橙色与蓝色分别对应什么操作？",
+      "options": [
+        {
+          "key": "A",
+          "text": "橙色为攻击、蓝色为防御",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "橙色为单体、蓝色为群体",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "橙色为左键、蓝色为右键",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "橙色为确认、蓝色为取消",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 70,
+      "sourceSerial": 70,
+      "sourceSheet": "仙剑五前",
+      "prompt": "仙剑五前中，神秘商店的开启依赖以下哪一项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "通关一次后自动开启",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "获得特定“兑换称号”后解锁对应商品",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "在任意城镇支付固定金钱",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "完成全部支线任务",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 71,
+      "sourceSerial": 71,
+      "sourceSheet": "仙剑六",
+      "prompt": "《仙剑奇侠传六》发行于哪一年？",
+      "options": [
+        {
+          "key": "A",
+          "text": "2013",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "2014",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "2015",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "2017",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 72,
+      "sourceSerial": 72,
+      "sourceSheet": "仙剑六",
+      "prompt": "闲卿的真实身份是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "犬妖",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "狼妖",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "蛇妖",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "狐妖",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 73,
+      "sourceSerial": 73,
+      "sourceSheet": "仙剑六",
+      "prompt": "葛清霏的身份是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "衡道众大统领",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "启魂圣宗教主",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "正武盟盟主",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "禺族女王",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 74,
+      "sourceSerial": 74,
+      "sourceSheet": "仙剑六",
+      "prompt": "答应要给绮里小媛编99只草蝴蝶的人是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "越今朝",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "葛清霏",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "居十方",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "？",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 75,
+      "sourceSerial": 75,
+      "sourceSheet": "仙剑六",
+      "prompt": "以下不是九泉泉守的人是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "嬴旭危",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "洛埋名",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "明绣",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "柷敔",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 76,
+      "sourceSerial": 76,
+      "sourceSheet": "仙剑六",
+      "prompt": "以下不属于场景技能的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "气息感知",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "凌空飞剑",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "闪虚御步",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "灵术火弹",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 77,
+      "sourceSerial": 77,
+      "sourceSheet": "仙剑六",
+      "prompt": "关于仙剑六的“武器幻化”，以下描述正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "幻化后武器属性会随外观一同改变",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "只能在同一角色之间交换武器",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "可将一把武器的外观幻化到另一把上，双方属性不变",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "幻化会消耗原武器",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 78,
+      "sourceSerial": 78,
+      "sourceSheet": "仙剑六",
+      "prompt": "仙剑六天晴彩泡小游戏中，触碰哪种颜色的水泡会直接导致游戏结束？",
+      "options": [
+        {
+          "key": "A",
+          "text": "白色",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "蓝色",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "红色",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "紫色",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 79,
+      "sourceSerial": 79,
+      "sourceSheet": "仙剑六",
+      "prompt": "以下哪位主角在游戏里没被扇过巴掌？",
+      "options": [
+        {
+          "key": "A",
+          "text": "越今朝",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "居十方",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "洛昭言",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "越祈",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 80,
+      "sourceSerial": 80,
+      "sourceSheet": "仙剑六",
+      "prompt": "明绣在游戏中共扇过几次巴掌？",
+      "options": [
+        {
+          "key": "A",
+          "text": "2",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "5",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "难"
+    },
+    {
+      "id": 81,
+      "sourceSerial": 81,
+      "sourceSheet": "仙剑七",
+      "prompt": "以下哪首是仙剑七中的音乐？",
+      "options": [
+        {
+          "key": "A",
+          "text": "清波水鉴",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "清露沉烟",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "清平乐",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "清和风",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "盼",
+      "difficulty": "易"
+    },
+    {
+      "id": 82,
+      "sourceSerial": 82,
+      "sourceSheet": "仙剑七",
+      "prompt": "仙剑奇侠传七中没有描述神农九泉中的哪一泉？",
+      "options": [
+        {
+          "key": "A",
+          "text": "毒瘴",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "炎波",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "照胆",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "热海",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "挖挖",
+      "difficulty": "易"
+    },
+    {
+      "id": 83,
+      "sourceSerial": 83,
+      "sourceSheet": "仙剑七",
+      "prompt": "《挥剑问苍天》的演唱者是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "周深",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "李佳薇",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "李常超",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "萧忆情",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "龙影随风、猫猫头、挖挖",
+      "difficulty": "易"
+    },
+    {
+      "id": 84,
+      "sourceSerial": 84,
+      "sourceSheet": "仙剑七",
+      "prompt": "月清疏和修吾在天师门追查时，长老们准备到哪座塔开启水上通路？",
+      "options": [
+        {
+          "key": "A",
+          "text": "神垣塔",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "神临塔",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "锁妖塔",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "神庭塔",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "龙影随风、猫猫头、挖挖",
+      "difficulty": "难"
+    },
+    {
+      "id": 85,
+      "sourceSerial": 85,
+      "sourceSheet": "仙剑七",
+      "prompt": "按泉隐村的规矩，桑游擅自离村要受什么罚？",
+      "options": [
+        {
+          "key": "A",
+          "text": "废除所学蛊术，从此不得再用",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "被逐出泉隐村，终身不得回村",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "服下蛊毒，终身不得离开泉隐村",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "被关在村中，等下一任泉守决定是否放行",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "龙影随风、猫猫头、挖挖",
+      "difficulty": "易"
+    },
+    {
+      "id": 86,
+      "sourceSerial": 86,
+      "sourceSheet": "仙剑七",
+      "prompt": "蕴儿取得流程中，主线第二十章要进行哪只御灵的试炼？",
+      "options": [
+        {
+          "key": "A",
+          "text": "巧翎",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "哈占",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "古柏",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "小柒",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "龙影随风、猫猫头、挖挖",
+      "difficulty": "难"
+    },
+    {
+      "id": 87,
+      "sourceSerial": 87,
+      "sourceSheet": "仙剑七",
+      "prompt": "月寒山爱做三蒸仙宝，按月清疏的说法，是图什么方便？",
+      "options": [
+        {
+          "key": "A",
+          "text": "不用生火",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "能久放不坏",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "能边走边吃",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "可以少刷盘子",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "龙影随风、猫猫头、挖挖",
+      "difficulty": "难"
+    },
+    {
+      "id": 88,
+      "sourceSerial": 88,
+      "sourceSheet": "仙剑七",
+      "prompt": "明庶门初代掌门叫什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "月东临",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "月寒山",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "月无云",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "月西楼",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "龙影随风、猫猫头、挖挖",
+      "difficulty": "易"
+    },
+    {
+      "id": 89,
+      "sourceSerial": 89,
+      "sourceSheet": "仙剑七",
+      "prompt": "余霞真人的故人的回信为什么没有直接飞回仙霞派？",
+      "options": [
+        {
+          "key": "A",
+          "text": "被月清疏等人截停在山道上",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "被白茉晴不小心看到了信的内容",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "余霞真人的信未写完",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "故人并不精通仙霞派的纸鹤传书之术",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "龙影随风、猫猫头、挖挖",
+      "difficulty": "易"
+    },
+    {
+      "id": 90,
+      "sourceSerial": 90,
+      "sourceSheet": "仙剑七",
+      "prompt": "在故事结尾救活重伤的月清疏的是谁？",
+      "options": [
+        {
+          "key": "A",
+          "text": "九天玄女",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "修吾",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "重楼",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "沈欺霜",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "龙影随风、猫猫头、挖挖",
+      "difficulty": "易"
+    },
+    {
+      "id": 91,
+      "sourceSerial": 91,
+      "sourceSheet": "跨代题目",
+      "prompt": "以下哪个主角在主线剧情中，没有被雷劈过",
+      "options": [
+        {
+          "key": "A",
+          "text": "李逍遥",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "王小虎",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "景天",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "云天河",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "盼",
+      "difficulty": "难"
+    },
+    {
+      "id": 92,
+      "sourceSerial": 92,
+      "sourceSheet": "跨代题目",
+      "prompt": "按辈分从大到小排序，下列角色的正确顺序是",
+      "options": [
+        {
+          "key": "A",
+          "text": "景桓、景阳、景逸、景天、景小楼",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "景逸、景阳、景桓、景天、景小楼",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "景阳、景逸、景桓、景天、景小楼",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "景逸、景桓、景阳、景天、景小楼",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "盼",
+      "difficulty": "易"
+    },
+    {
+      "id": 93,
+      "sourceSerial": 93,
+      "sourceSheet": "跨代题目",
+      "prompt": "以下哪个主角正式出场时，不在室内",
+      "options": [
+        {
+          "key": "A",
+          "text": "夏侯瑾轩",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "云天河",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "越今朝",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "景天",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "盼",
+      "difficulty": "难"
+    },
+    {
+      "id": 94,
+      "sourceSerial": 94,
+      "sourceSheet": "跨代题目",
+      "prompt": "以下哪部作品，没有进入过回魂仙梦",
+      "options": [
+        {
+          "key": "A",
+          "text": "仙剑一",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "仙剑二",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "仙剑三",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "仙剑四",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "小狮子",
+      "difficulty": "易"
+    },
+    {
+      "id": 95,
+      "sourceSerial": 95,
+      "sourceSheet": "跨代题目",
+      "prompt": "以下哪个人物没有拿到过水灵珠？",
+      "options": [
+        {
+          "key": "A",
+          "text": "紫萱",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "南宫煌",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "柳梦璃",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "李逍遥",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "上阳",
+      "difficulty": "难"
+    },
+    {
+      "id": 96,
+      "sourceSerial": 96,
+      "sourceSheet": "跨代题目",
+      "prompt": "以下哪部作品在战斗中不能偷东西",
+      "options": [
+        {
+          "key": "A",
+          "text": "仙剑四",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "仙剑五",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "仙剑六",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "仙剑七",
+          "correct": true
+        }
+      ],
+      "answer": "D",
+      "setter": "小狮子",
+      "difficulty": "易"
+    },
+    {
+      "id": 97,
+      "sourceSerial": 97,
+      "sourceSheet": "跨代题目",
+      "prompt": "以下哪一代游戏中未出现乾坤一掷？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仙剑一",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "仙剑二",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "仙剑三",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "仙剑四",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 98,
+      "sourceSerial": 98,
+      "sourceSheet": "跨代题目",
+      "prompt": "李逍遥没有在哪一代游戏中出现？",
+      "options": [
+        {
+          "key": "A",
+          "text": "仙剑一",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "仙剑二",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "仙剑三",
+          "correct": true
+        },
+        {
+          "key": "D",
+          "text": "仙剑五",
+          "correct": false
+        }
+      ],
+      "answer": "C",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 99,
+      "sourceSerial": 99,
+      "sourceSheet": "跨代题目",
+      "prompt": "以下哪样道具在两部及以上游戏中提及？",
+      "options": [
+        {
+          "key": "A",
+          "text": "射影寒砂",
+          "correct": false
+        },
+        {
+          "key": "B",
+          "text": "赤雪流珠丹",
+          "correct": true
+        },
+        {
+          "key": "C",
+          "text": "九转还魂珠",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "七宝琉璃花",
+          "correct": false
+        }
+      ],
+      "answer": "B",
+      "setter": "葵羽",
+      "difficulty": "易"
+    },
+    {
+      "id": 100,
+      "sourceSerial": 100,
+      "sourceSheet": "跨代题目",
+      "prompt": "以下哪两位角色没有血缘关系？",
+      "options": [
+        {
+          "key": "A",
+          "text": "韩北旷和韩仲晰",
+          "correct": true
+        },
+        {
+          "key": "B",
+          "text": "姜承和姜云凡",
+          "correct": false
+        },
+        {
+          "key": "C",
+          "text": "李逍遥和李忆如",
+          "correct": false
+        },
+        {
+          "key": "D",
+          "text": "林天南和林月如",
+          "correct": false
+        }
+      ],
+      "answer": "A",
+      "setter": "紫青灵",
+      "difficulty": "易"
+    }
+  ]
+}

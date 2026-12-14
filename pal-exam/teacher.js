@@ -68,16 +68,14 @@
       return;
     }
 
-    state.session = readSession();
-    if (state.session?.access_token) {
-      const valid = await ensureFreshSession();
-      if (valid) {
-        showDashboard();
-        await loadRecords();
-        return;
-      }
-    }
-    showLogin();
+    state.session = {
+      access_token: config.anonKey,
+      refresh_token: null,
+      expires_at: Date.now() + 365 * 24 * 60 * 60 * 1000,
+      email: "公开教师端",
+    };
+    showDashboard();
+    await loadRecords();
   }
 
   function bindEvents() {
@@ -336,22 +334,13 @@
     elements.refreshButton.disabled = true;
     elements.refreshButton.textContent = "刷新中…";
     try {
-      const fields = [
-        "id",
-        "attempt_id",
-        "nickname",
-        "score",
-        "correct_count",
-        "status",
-        "submit_reason",
-        "started_at",
-        "completed_at",
-        "question_ids",
-        "answers",
-      ].join(",");
       const response = await fetch(
-        `${baseUrl()}/rest/v1/exam_attempts?select=${fields}&order=completed_at.desc`,
-        { headers: authHeaders() }
+        `${baseUrl()}/rest/v1/rpc/teacher_list_exam_attempts`,
+        {
+          method: "POST",
+          headers: authHeaders(),
+          body: "{}",
+        }
       );
       const data = await response.json();
       if (!response.ok) {
@@ -381,7 +370,7 @@
   function showDashboard() {
     elements.loginView.hidden = true;
     elements.dashboardView.hidden = false;
-    elements.sessionBadge.textContent = state.session?.email || "教师账号";
+    elements.sessionBadge.textContent = "无需登录";
     renderQrCode();
   }
 
@@ -707,9 +696,7 @@
   }
 
   function logout() {
-    clearSession();
-    showLogin();
-    showLoginMessage("");
+    window.location.reload();
   }
 
   async function loadGate() {

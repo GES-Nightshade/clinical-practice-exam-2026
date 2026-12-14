@@ -1344,41 +1344,13 @@
   }
 
   async function unlockBank(nickname) {
-    if (!cloudConfigured()) {
-      if (!CONFIG.accessCode) {
-        return {
-          ok: false,
-          message: "考试配置文件缺少 accessCode，请联系发布人。",
-        };
-      }
-      return { ok: true, bank_key: CONFIG.accessCode };
-    }
-
-    try {
-      const config = window.__EXAM_SUPABASE__;
-      const response = await fetch(
-        `${String(config.url).replace(/\/+$/, "")}/rest/v1/rpc/exam_gate_check`,
-        {
-          method: "POST",
-          headers: {
-            apikey: config.anonKey,
-            Authorization: `Bearer ${config.anonKey}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ p_nickname: nickname }),
-        }
-      );
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.message || `HTTP ${response.status}`);
-      }
-      return data;
-    } catch (error) {
+    if (!CONFIG.accessCode) {
       return {
         ok: false,
-        message: error?.message || "无法连接考试服务，请稍后重试。",
+        message: "考试配置文件缺少 accessCode，请联系发布人。",
       };
     }
+    return { ok: true, bank_key: CONFIG.accessCode };
   }
 
   async function checkRetakePermission(attempt) {

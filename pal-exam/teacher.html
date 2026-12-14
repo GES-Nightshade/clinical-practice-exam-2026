@@ -30,7 +30,7 @@
         <div class="login-copy">
           <p class="kicker">INSTRUCTOR ACCESS</p>
           <h1>考试成绩后台</h1>
-          <p>使用已在 Supabase 中创建并加入教师白名单的邮箱登录。</p>
+          <p>请先创建教师账号、完成邮箱验证，并在 Supabase 中将该邮箱加入教师白名单。</p>
         </div>
         <form class="login-card" id="login-form">
           <h2>教师登录</h2>
@@ -50,6 +50,9 @@
           <button type="submit" id="login-button">登录后台</button>
           <button type="button" class="signup-button" id="signup-button">
             首次使用：创建教师账号
+          </button>
+          <button type="button" class="signup-button" id="resend-button">
+            没有收到验证邮件？重新发送
           </button>
           <p class="form-error" id="login-message" role="alert" aria-live="polite"></p>
         </form>

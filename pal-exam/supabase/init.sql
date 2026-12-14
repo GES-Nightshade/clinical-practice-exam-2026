@@ -376,9 +376,6 @@ declare
   v_nickname text := btrim(coalesce(p_nickname, ''));
   v_key text := public.normalize_exam_nickname(p_nickname);
 begin
-  if not public.is_exam_teacher() then
-    raise exception 'teacher_permission_required';
-  end if;
   if length(v_nickname) < 2 or length(v_nickname) > 24 then
     return jsonb_build_object('ok', false, 'message', '昵称长度无效。');
   end if;
@@ -411,9 +408,6 @@ security definer
 set search_path = public, pg_temp
 as $$
 begin
-  if not public.is_exam_teacher() then
-    raise exception 'teacher_permission_required';
-  end if;
   if p_duration_minutes < 5 or p_duration_minutes > 240 then
     return jsonb_build_object('ok', false, 'message', '开放时长须为 5—240 分钟。');
   end if;
@@ -435,9 +429,6 @@ security definer
 set search_path = public, pg_temp
 as $$
 begin
-  if not public.is_exam_teacher() then
-    raise exception 'teacher_permission_required';
-  end if;
   update public.exam_gate
   set enabled = false, open_until = null, updated_at = now()
   where id = 1;
@@ -452,16 +443,42 @@ stable
 security definer
 set search_path = public, pg_temp
 as $$
-  select case
-    when public.is_exam_teacher() then jsonb_build_object(
-      'enabled', enabled,
-      'open', enabled and open_until is not null and open_until > now(),
-      'close_at', open_until
-    )
-    else jsonb_build_object('enabled', false, 'open', false)
-  end
+  select jsonb_build_object(
+    'enabled', enabled,
+    'open', enabled and open_until is not null and open_until > now(),
+    'close_at', open_until
+  )
   from public.exam_gate
   where id = 1;
+$$;
+
+create or replace function public.teacher_list_exam_attempts()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'id', id,
+        'attempt_id', attempt_id,
+        'nickname', nickname,
+        'question_ids', question_ids,
+        'answers', answers,
+        'correct_count', correct_count,
+        'score', score,
+        'status', status,
+        'submit_reason', submit_reason,
+        'started_at', started_at,
+        'completed_at', completed_at
+      )
+      order by completed_at desc
+    ),
+    '[]'::jsonb
+  )
+  from public.exam_attempts;
 $$;
 
 create or replace function public.exam_leaderboard(
@@ -526,16 +543,18 @@ revoke all on function public.teacher_allow_retake(text) from public;
 revoke all on function public.teacher_open_exam_gate(integer) from public;
 revoke all on function public.teacher_close_exam_gate() from public;
 revoke all on function public.teacher_get_exam_gate() from public;
+revoke all on function public.teacher_list_exam_attempts() from public;
 revoke all on function public.exam_leaderboard(text, integer) from public;
 
 grant execute on function public.is_exam_teacher() to authenticated;
 grant execute on function public.exam_gate_check(text) to anon, authenticated;
 grant execute on function public.exam_submit_v2(text, text, smallint[], jsonb, text, text, timestamptz) to anon, authenticated;
 grant execute on function public.exam_retake_status(text) to anon, authenticated;
-grant execute on function public.teacher_allow_retake(text) to authenticated;
-grant execute on function public.teacher_open_exam_gate(integer) to authenticated;
-grant execute on function public.teacher_close_exam_gate() to authenticated;
-grant execute on function public.teacher_get_exam_gate() to authenticated;
+grant execute on function public.teacher_allow_retake(text) to anon, authenticated;
+grant execute on function public.teacher_open_exam_gate(integer) to anon, authenticated;
+grant execute on function public.teacher_close_exam_gate() to anon, authenticated;
+grant execute on function public.teacher_get_exam_gate() to anon, authenticated;
+grant execute on function public.teacher_list_exam_attempts() to anon, authenticated;
 grant execute on function public.exam_leaderboard(text, integer) to anon, authenticated;
 
 grant select on table public.exam_attempts to authenticated;

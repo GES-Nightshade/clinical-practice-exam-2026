@@ -23,6 +23,6 @@ window.__EXAM_SETTINGS__ = Object.freeze({
 });
 
 window.__EXAM_SUPABASE__ = Object.freeze({
-  url: "",
-  anonKey: "",
+  url: "https://xcrnbcwvopfzahlzloeg.supabase.co",
+  anonKey: "sb_publishable_aOQ9p4sfQv4zFsWQRZBvJQ_hWmVWHIj",
 });

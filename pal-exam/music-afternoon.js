@@ -184,7 +184,19 @@
         },
         { once: true },
       );
-      await trackAudio.play();
+      await Promise.race([
+        trackAudio.play(),
+        new Promise((resolve, reject) => {
+          window.setTimeout(() => {
+            if (mode === "track") {
+              resolve();
+              return;
+            }
+            trackAudio?.pause();
+            reject(new Error("Track startup timed out"));
+          }, 6000);
+        }),
+      ]);
       mode = "track";
       currentTrack = musicUrl;
       return true;

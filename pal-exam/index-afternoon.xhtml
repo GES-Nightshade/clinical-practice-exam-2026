@@ -12,7 +12,7 @@
     />
     <meta name="theme-color" content="#17352d" />
     <title>全国籼米统一招生考试</title>
-    <link rel="stylesheet" href="./styles-release-6.css" />
+    <link rel="stylesheet" href="./styles-release-7.css" />
   </head>
   <body>
     <div class="site-shell">
@@ -275,6 +275,18 @@
               </button>
               <button
                 class="result-tab"
+                id="result-tab-volunteer"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="volunteer-panel"
+                data-result-tab="volunteer"
+                tabindex="-1"
+              >
+                志愿填报
+              </button>
+              <button
+                class="result-tab"
                 id="result-tab-answer"
                 type="button"
                 role="tab"
@@ -384,6 +396,63 @@
                 本设备已完成本次考试，不能再次开始。请妥善保存成绩凭证。
               </p>
             </div>
+
+            <section
+              class="volunteer-panel result-tab-panel"
+              id="volunteer-panel"
+              role="tabpanel"
+              aria-labelledby="result-tab-volunteer"
+              data-result-tab-panel="volunteer"
+              hidden="hidden"
+            >
+              <div class="volunteer-heading">
+                <div>
+                  <p class="section-kicker">ADMISSION APPLICATION</p>
+                  <h2>志愿填报</h2>
+                  <p>根据本次成绩，可填报所有分数线不高于你的门派。</p>
+                </div>
+                <div class="volunteer-score-badge">
+                  <span>本次成绩</span>
+                  <strong id="volunteer-score">--</strong>
+                  <small>分 · 可填报 <em id="volunteer-eligible-count">0</em> 所</small>
+                </div>
+              </div>
+
+              <div class="volunteer-form-section" id="volunteer-form-section">
+                <div class="volunteer-school-list" id="volunteer-school-list"></div>
+                <div class="volunteer-submit-row">
+                  <p id="volunteer-selection-text">请选择一所门派。</p>
+                  <button id="volunteer-confirm-button" type="button" disabled="disabled">
+                    确认填报志愿
+                  </button>
+                  <span id="volunteer-status" role="status" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="admission-notice" id="admission-notice" hidden="hidden">
+                <p class="section-kicker">ADMISSION NOTICE</p>
+                <h3 id="admission-greeting"></h3>
+                <div class="admission-school-summary">
+                  <strong id="admission-school-name"></strong>
+                  <p id="admission-school-tenet"></p>
+                  <p id="admission-school-slogan"></p>
+                </div>
+              </div>
+
+              <section class="school-rankings" aria-labelledby="school-rankings-title">
+                <div class="school-rankings-heading">
+                  <div>
+                    <p class="section-kicker">FACTION RANKING</p>
+                    <h3 id="school-rankings-title">各门派势力榜</h3>
+                  </div>
+                  <span id="school-rankings-total">已录取 0 人</span>
+                </div>
+                <p class="school-rankings-status" id="school-rankings-status">
+                  录取人数每 10 秒自动刷新
+                </p>
+                <div class="school-rankings-list" id="school-rankings-list"></div>
+              </section>
+            </section>
 
             <section
               class="answer-review result-tab-panel"
@@ -609,6 +678,7 @@
 
     <script src="./exam-config-afternoon.js"></script>
     <script src="./music-afternoon.js"></script>
-    <script src="./app-release-5.js"></script>
+    <script src="./admissions-release-1.js"></script>
+    <script src="./app-release-6.js"></script>
   </body>
 </html>

@@ -40,26 +40,26 @@
       "id": 2,
       "sourceSerial": 12,
       "sourceSheet": "仙剑一",
-      "prompt": "李逍遥的爹在江湖上被称为？",
+      "prompt": "集市包子铺上，下列并不在提及贩卖的种类是？",
       "options": [
         {
           "key": "A",
-          "text": "东盗侠",
+          "text": "肉包",
           "correct": false
         },
         {
           "key": "B",
-          "text": "西盗侠",
+          "text": "叉烧包",
           "correct": false
         },
         {
           "key": "C",
-          "text": "南盗侠",
+          "text": "三鲜包",
           "correct": true
         },
         {
           "key": "D",
-          "text": "北盗侠",
+          "text": "菜包",
           "correct": false
         }
       ],

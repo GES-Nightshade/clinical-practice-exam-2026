@@ -2930,6 +2930,201 @@ body::after {
   text-align: center;
 }
 
+.field select {
+  width: 100%;
+  height: 50px;
+  padding: 0 40px 0 14px;
+  color: #2e2118;
+  border: 1px solid rgba(112, 82, 49, 0.36);
+  border-radius: 11px;
+  background:
+    linear-gradient(45deg, transparent 50%, #765d43 50%) calc(100% - 19px) 21px / 6px 6px no-repeat,
+    linear-gradient(135deg, #765d43 50%, transparent 50%) calc(100% - 13px) 21px / 6px 6px no-repeat,
+    rgba(255, 251, 234, 0.76);
+  box-shadow: inset 0 1px 5px rgba(74, 50, 27, 0.08);
+  appearance: none;
+  font: inherit;
+}
+
+.field select:focus {
+  border-color: var(--teal-600);
+  outline: 3px solid rgba(47, 129, 120, 0.18);
+}
+
+.province-hint {
+  margin: -5px 0 13px;
+  color: #806b54;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.special-thanks {
+  margin-top: 13px;
+  padding: 12px 14px;
+  color: #4a3829;
+  border: 1px solid rgba(133, 91, 48, 0.25);
+  border-radius: 10px;
+  background: rgba(255, 248, 223, 0.46);
+  font-family: var(--font-serif);
+}
+
+.special-thanks strong {
+  margin-right: 8px;
+  color: #8e3028;
+  letter-spacing: 0.08em;
+}
+
+.special-thanks span {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.special-thanks small {
+  display: block;
+  margin-top: 5px;
+  color: #7c674f;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.exam-disclaimer {
+  margin: 13px 0 0;
+  padding: 10px 12px;
+  color: #6d4e3d;
+  border-left: 3px solid #b18b54;
+  background: rgba(154, 57, 45, 0.06);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.province-stats-panel,
+.feedback-panel {
+  margin: 0 0 22px;
+  padding: 18px;
+  border: 1px solid #c2a879;
+  border-radius: 15px;
+  background: rgba(249, 239, 211, 0.9);
+  text-align: left;
+}
+
+.province-stats-panel h2,
+.feedback-panel h2 {
+  margin: 0;
+  color: #2d211a;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+
+.province-stats-list {
+  display: grid;
+  max-height: 380px;
+  overflow-y: auto;
+  gap: 7px;
+  scrollbar-color: #b89a68 transparent;
+  scrollbar-width: thin;
+}
+
+.province-stat-row {
+  display: grid;
+  min-height: 46px;
+  padding: 8px 12px;
+  align-items: center;
+  color: #4f3d2f;
+  border: 1px solid #d0bc93;
+  border-radius: 9px;
+  background: rgba(255, 251, 237, 0.78);
+  gap: 10px;
+  grid-template-columns: 34px minmax(90px, 1fr) 70px 74px 74px;
+}
+
+.province-stat-row.is-me {
+  color: #63241f;
+  border-color: #b46a5e;
+  background: #f6dfd7;
+  box-shadow: inset 4px 0 0 #9d382f;
+}
+
+.province-stat-rank {
+  color: #8a3028;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  text-align: center;
+}
+
+.province-stat-name {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.province-stat-metric {
+  color: #6c5945;
+  font-size: 11px;
+  text-align: right;
+}
+
+.province-stat-metric strong {
+  color: #713029;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+}
+
+.feedback-panel > p:not(.section-kicker) {
+  margin: 8px 0 12px;
+  color: #7a6550;
+  font-size: 11px;
+}
+
+.feedback-panel textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  color: #392a20;
+  border: 1px solid #c4ae82;
+  border-radius: 10px;
+  background: rgba(255, 252, 240, 0.86);
+  font: inherit;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.feedback-panel textarea:focus {
+  border-color: #9d382f;
+  outline: 3px solid rgba(157, 56, 47, 0.12);
+}
+
+.feedback-actions {
+  display: flex;
+  margin-top: 10px;
+  align-items: center;
+  gap: 12px;
+}
+
+.feedback-actions button {
+  min-height: 38px;
+  padding: 0 16px;
+  color: #fff0ce;
+  border: 1px solid #8d3028;
+  border-radius: 9px;
+  background: #9d382f;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.feedback-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.feedback-actions span {
+  color: #6d5843;
+  font-size: 11px;
+}
+
 @media (max-width: 640px) {
   .leaderboard-heading {
     align-items: flex-start;
@@ -2940,6 +3135,19 @@ body::after {
   .leaderboard-row {
     gap: 8px;
     grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+
+  .province-stat-row {
+    grid-template-columns: 28px minmax(72px, 1fr) 52px 58px;
+  }
+
+  .province-stat-row .province-stat-metric:last-child {
+    display: none;
+  }
+
+  .feedback-actions {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 

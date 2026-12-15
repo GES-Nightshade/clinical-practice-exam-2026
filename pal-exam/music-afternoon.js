@@ -19,6 +19,7 @@
   let mode = "idle";
   let enabling = null;
   let lastPreference = readPreference() || "on";
+  const blobPlaylist = new Map();
 
   const scale = [293.66, 349.23, 392, 440, 523.25, 587.33, 698.46, 783.99];
   const melody = [
@@ -129,11 +130,29 @@
     timer = window.setInterval(scheduleSynth, 260);
   }
 
+  function dataUrlToBlobUrl(dataUrl) {
+    if (blobPlaylist.has(dataUrl)) return blobPlaylist.get(dataUrl);
+    const comma = dataUrl.indexOf(",");
+    if (comma < 0) return dataUrl;
+    const mimeMatch = dataUrl.slice(0, comma).match(/^data:([^;,]+)/i);
+    const binary = atob(dataUrl.slice(comma + 1));
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    const blobUrl = URL.createObjectURL(
+      new Blob([bytes], { type: mimeMatch?.[1] || "audio/mpeg" }),
+    );
+    blobPlaylist.set(dataUrl, blobUrl);
+    return blobUrl;
+  }
+
   function configuredPlaylist() {
     if (Array.isArray(window.__PAL_MUSIC_DATA__) && window.__PAL_MUSIC_DATA__.length) {
       return window.__PAL_MUSIC_DATA__
         .map((track) => track?.url)
-        .filter((url) => typeof url === "string" && url);
+        .filter((url) => typeof url === "string" && url)
+        .map((url) => (url.startsWith("data:") ? dataUrlToBlobUrl(url) : url));
     }
     const candidates = [];
     if (typeof settings.musicUrl === "string" && settings.musicUrl.trim()) {
@@ -238,7 +257,10 @@
   button?.addEventListener("click", toggle);
 
   if (lastPreference === "on") {
-    const startAfterInteraction = () => enable({ persist: false });
+    const startAfterInteraction = (event) => {
+      if (event.target instanceof Element && event.target.closest("#music-toggle")) return;
+      enable({ persist: false });
+    };
     window.addEventListener("pointerdown", startAfterInteraction, { once: true, passive: true });
     window.addEventListener("keydown", startAfterInteraction, { once: true });
   }

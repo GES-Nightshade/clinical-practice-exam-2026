@@ -46,6 +46,7 @@
     statAverage: document.querySelector("#stat-average"),
     statHighest: document.querySelector("#stat-highest"),
     statInvalidated: document.querySelector("#stat-invalidated"),
+    feedbackList: document.querySelector("#teacher-feedback-list"),
     detailModal: document.querySelector("#detail-modal"),
     detailTitle: document.querySelector("#detail-title"),
     detailSummary: document.querySelector("#detail-summary"),
@@ -349,6 +350,7 @@
       state.records = Array.isArray(data) ? data : [];
       renderDashboard();
       elements.lastUpdated.textContent = `最后更新：${formatDateTime(new Date().toISOString())}`;
+      await loadFeedback();
       await loadGate();
       try {
         await ensureExamBank();
@@ -397,7 +399,7 @@
   function filteredRecords() {
     return state.records.filter((record) => {
       const statusMatch = state.status === "all" || record.status === state.status;
-      const text = String(record.nickname || "").toLowerCase();
+      const text = `${record.nickname || ""} ${record.province || ""}`.toLowerCase();
       return statusMatch && (!state.filter || text.includes(state.filter));
     });
   }
@@ -412,6 +414,7 @@
 
       row.append(
         cell(record.nickname),
+        cell(record.province || "散修"),
         cell(formatScore(record.score), "score-cell"),
         cell(`${record.correct_count} / 100`)
       );
@@ -505,6 +508,7 @@
     const invalid = record.status === "invalidated";
     elements.detailTitle.textContent = `${record.nickname} · 逐题明细`;
     elements.detailSummary.textContent =
+      `${record.province || "散修"}｜` +
       `${invalid ? "问卷作废（计 0 分）" : `得分 ${formatScore(record.score)} / 100`}｜` +
       `答对 ${record.correct_count} / 100`;
     elements.detailList.replaceChildren();
@@ -648,9 +652,10 @@
   function exportCsv() {
     const records = filteredRecords();
     const rows = [
-      ["昵称", "得分", "答对题数", "状态", "作废原因", "开始时间", "提交时间", "考试编号"],
+      ["昵称", "出身地", "得分", "答对题数", "状态", "作废原因", "开始时间", "提交时间", "考试编号"],
       ...records.map((record) => [
         record.nickname,
+        record.province || "散修",
         formatScore(record.score),
         `${record.correct_count}/100`,
         record.status === "invalidated" ? "问卷作废" : "正常提交",
@@ -693,6 +698,52 @@
     link.remove();
     URL.revokeObjectURL(url);
     showToast("逐题明细已导出");
+  }
+
+  async function loadFeedback() {
+    try {
+      const response = await fetch(
+        `${baseUrl()}/rest/v1/rpc/teacher_list_exam_feedback`,
+        {
+          method: "POST",
+          headers: authHeaders(),
+          body: "{}",
+        }
+      );
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || `HTTP ${response.status}`);
+      }
+      const records = Array.isArray(data) ? data : [];
+      elements.feedbackList.replaceChildren();
+      if (!records.length) {
+        const empty = document.createElement("p");
+        empty.className = "teacher-feedback-empty";
+        empty.textContent = "暂时没有考后反馈。";
+        elements.feedbackList.append(empty);
+        return;
+      }
+      for (const record of records) {
+        const item = document.createElement("article");
+        item.className = "teacher-feedback-item";
+        const header = document.createElement("header");
+        const author = document.createElement("strong");
+        author.textContent = `${record.nickname} · ${record.province || "散修"}`;
+        const time = document.createElement("span");
+        time.textContent = formatDateTime(record.updated_at || record.created_at);
+        header.append(author, time);
+        const content = document.createElement("p");
+        content.textContent = record.content;
+        item.append(header, content);
+        elements.feedbackList.append(item);
+      }
+    } catch (error) {
+      elements.feedbackList.replaceChildren();
+      const failed = document.createElement("p");
+      failed.className = "teacher-feedback-empty";
+      failed.textContent = `反馈读取失败：${error.message}`;
+      elements.feedbackList.append(failed);
+    }
   }
 
   function logout() {

@@ -128,6 +128,15 @@
           </div>
         </section>
 
+        <section class="retake-auth-card feedback-review-card">
+          <div>
+            <p class="kicker">PARTICIPANT FEEDBACK</p>
+            <h2>考后反馈</h2>
+            <p>集中查看学生提交的题目质量、考试体验和活动建议。</p>
+          </div>
+          <div class="teacher-feedback-list" id="teacher-feedback-list"></div>
+        </section>
+
         <div class="stat-grid">
           <article>
             <span>已收卷</span>
@@ -149,7 +158,7 @@
 
         <div class="table-card">
           <div class="table-toolbar">
-            <input id="search-input" type="search" placeholder="搜索昵称" />
+            <input id="search-input" type="search" placeholder="搜索昵称或出身地" />
             <select id="status-filter">
               <option value="all">全部状态</option>
               <option value="completed">正常提交</option>
@@ -162,6 +171,7 @@
               <thead>
                 <tr>
                   <th>昵称</th>
+                  <th>出身地</th>
                   <th>得分</th>
                   <th>答对</th>
                   <th>状态</th>

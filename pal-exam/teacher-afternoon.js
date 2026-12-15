@@ -659,7 +659,7 @@
   function exportCsv() {
     const records = filteredRecords();
     const rows = [
-      ["昵称", "所属势力", "得分", "答对题数", "状态", "作废原因", "开始时间", "提交时间", "考试编号"],
+      ["昵称", "所属地域", "得分", "答对题数", "状态", "作废原因", "开始时间", "提交时间", "考试编号"],
       ...records.map((record) => [
         record.nickname,
         record.province || "散修",

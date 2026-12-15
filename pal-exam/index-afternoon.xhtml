@@ -12,7 +12,7 @@
     />
     <meta name="theme-color" content="#17352d" />
     <title>全国籼米统一招生考试</title>
-    <link rel="stylesheet" href="./styles-final.css?v=20261215-3" />
+    <link rel="stylesheet" href="./styles-final.css?v=20261215-4" />
   </head>
   <body>
     <div class="site-shell">
@@ -260,88 +260,139 @@
             <h1 id="result-title">试卷已提交</h1>
             <p class="result-message" id="result-message"></p>
 
-            <div class="score-panel" id="score-panel">
-              <span>本次得分</span>
-              <strong id="score-value">0</strong>
-              <small>/ 100</small>
+            <div class="result-tabs" id="result-tabs" role="tablist" aria-label="考试结果详情">
+              <button
+                class="result-tab is-active"
+                id="result-tab-summary"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="result-panel-summary"
+                data-result-tab="summary"
+                tabindex="0"
+              >
+                成绩总览
+              </button>
+              <button
+                class="result-tab"
+                id="result-tab-answer"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="answer-review"
+                data-result-tab="answer"
+                tabindex="-1"
+              >
+                逐题回顾
+              </button>
+              <button
+                class="result-tab"
+                id="result-tab-leaderboard"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="leaderboard-panel"
+                data-result-tab="leaderboard"
+                tabindex="-1"
+              >
+                实时排名
+              </button>
+              <button
+                class="result-tab"
+                id="result-tab-province"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="province-stats-panel"
+                data-result-tab="province"
+                tabindex="-1"
+              >
+                省份比拼
+              </button>
+              <button
+                class="result-tab"
+                id="result-tab-feedback"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="feedback-panel"
+                data-result-tab="feedback"
+                tabindex="-1"
+              >
+                考后反馈
+              </button>
+              <button
+                class="result-tab result-tab-featured"
+                id="result-tab-join"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="join-group-panel"
+                data-result-tab="join"
+                tabindex="-1"
+              >
+                加入命题组
+              </button>
             </div>
 
-            <div class="section-score-panel" id="section-score-panel" hidden="hidden">
-              <h2>各作得分</h2>
-              <div class="section-score-grid" id="section-score-grid"></div>
-            </div>
-
-            <section class="leaderboard-panel" id="leaderboard-panel" hidden="hidden">
-              <div class="leaderboard-heading">
-                <div>
-                  <p class="section-kicker">LIVE RANKING</p>
-                  <h2>实时排行榜</h2>
-                </div>
-                <strong id="leaderboard-my-rank">正在获取名次…</strong>
+            <div
+              class="result-tab-panel result-summary-panel is-active"
+              id="result-panel-summary"
+              role="tabpanel"
+              aria-labelledby="result-tab-summary"
+              data-result-tab-panel="summary"
+            >
+              <div class="score-panel" id="score-panel">
+                <span>本次得分</span>
+                <strong id="score-value">0</strong>
+                <small>/ 100</small>
               </div>
-              <p class="leaderboard-status" id="leaderboard-status">
-                排行榜每 10 秒自动刷新
+
+              <div class="section-score-panel" id="section-score-panel" hidden="hidden">
+                <h2>各作得分</h2>
+                <div class="section-score-grid" id="section-score-grid"></div>
+              </div>
+
+              <div class="cloud-status" id="cloud-status" role="status" aria-live="polite" hidden="hidden">
+                <span id="cloud-status-text"></span>
+                <button class="cloud-retry" id="retry-upload-button" type="button" hidden="hidden">
+                  重试上传
+                </button>
+              </div>
+
+              <dl class="receipt" id="receipt"></dl>
+
+              <div class="result-actions">
+                <button class="primary-button" id="copy-receipt-button" type="button">
+                  <span>复制成绩凭证</span>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <rect x="7" y="7" width="9" height="10" rx="1.5" />
+                    <path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v8A1.5 1.5 0 0 0 4.5 14H7" />
+                  </svg>
+                </button>
+                <p class="copy-status" id="copy-status" role="status"></p>
+              </div>
+
+              <div class="retake-panel" id="retake-panel" hidden="hidden">
+                <p id="retake-message">如需重考，请联系授课教师授权。</p>
+                <button class="retake-button" id="retake-check-button" type="button">
+                  检查重考权限
+                </button>
+              </div>
+
+              <p class="receipt-note">
+                本设备已完成本次考试，不能再次开始。请妥善保存成绩凭证。
               </p>
-              <div class="leaderboard-list" id="leaderboard-list"></div>
-            </section>
-
-            <section class="province-stats-panel" id="province-stats-panel" hidden="hidden">
-              <div class="leaderboard-heading">
-                <div>
-                  <p class="section-kicker">PROVINCE BATTLE</p>
-                  <h2>省份比拼</h2>
-                </div>
-                <strong id="province-my-label"></strong>
-              </div>
-              <p class="leaderboard-status" id="province-stats-status">
-                按平均分从高到低展示各省份答题情况
-              </p>
-              <div class="province-stats-list" id="province-stats-list"></div>
-            </section>
-
-            <section class="feedback-panel" id="feedback-panel" hidden="hidden">
-              <p class="section-kicker">FEEDBACK</p>
-              <h2>考后反馈</h2>
-              <p>题目质量、考试体验或活动建议，都可以在这里留言。</p>
-              <textarea
-                id="feedback-input"
-                maxlength="1000"
-                placeholder="写下你的反馈意见（最多 1000 字）"
-              ></textarea>
-              <div class="feedback-actions">
-                <button type="button" id="feedback-submit-button">提交反馈</button>
-                <span id="feedback-status" role="status" aria-live="polite"></span>
-              </div>
-            </section>
-
-            <div class="cloud-status" id="cloud-status" role="status" aria-live="polite" hidden="hidden">
-              <span id="cloud-status-text"></span>
-              <button class="cloud-retry" id="retry-upload-button" type="button" hidden="hidden">
-                重试上传
-              </button>
             </div>
 
-            <dl class="receipt" id="receipt"></dl>
-
-            <div class="result-actions">
-              <button class="primary-button" id="copy-receipt-button" type="button">
-                <span>复制成绩凭证</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <rect x="7" y="7" width="9" height="10" rx="1.5" />
-                  <path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v8A1.5 1.5 0 0 0 4.5 14H7" />
-                </svg>
-              </button>
-              <p class="copy-status" id="copy-status" role="status"></p>
-            </div>
-
-            <div class="retake-panel" id="retake-panel" hidden="hidden">
-              <p id="retake-message">如需重考，请联系授课教师授权。</p>
-              <button class="retake-button" id="retake-check-button" type="button">
-                检查重考权限
-              </button>
-            </div>
-
-            <section class="answer-review" id="answer-review" hidden="hidden">
+            <section
+              class="answer-review result-tab-panel"
+              id="answer-review"
+              role="tabpanel"
+              aria-labelledby="result-tab-answer"
+              data-result-tab-panel="answer"
+              hidden="hidden"
+            >
               <div class="answer-review-heading">
                 <div>
                   <p class="section-kicker">ANSWER REVIEW</p>
@@ -363,9 +414,135 @@
               <div class="answer-review-list" id="answer-review-list"></div>
             </section>
 
-            <p class="receipt-note">
-              本设备已完成本次考试，不能再次开始。请妥善保存成绩凭证。
-            </p>
+            <section
+              class="leaderboard-panel result-tab-panel"
+              id="leaderboard-panel"
+              role="tabpanel"
+              aria-labelledby="result-tab-leaderboard"
+              data-result-tab-panel="leaderboard"
+              hidden="hidden"
+            >
+              <div class="leaderboard-heading">
+                <div>
+                  <p class="section-kicker">LIVE RANKING</p>
+                  <h2>实时排行榜</h2>
+                </div>
+                <strong id="leaderboard-my-rank">正在获取名次…</strong>
+              </div>
+              <p class="leaderboard-status" id="leaderboard-status">
+                排行榜每 10 秒自动刷新
+              </p>
+              <div class="leaderboard-list" id="leaderboard-list"></div>
+            </section>
+
+            <section
+              class="province-stats-panel result-tab-panel"
+              id="province-stats-panel"
+              role="tabpanel"
+              aria-labelledby="result-tab-province"
+              data-result-tab-panel="province"
+              hidden="hidden"
+            >
+              <div class="leaderboard-heading">
+                <div>
+                  <p class="section-kicker">PROVINCE BATTLE</p>
+                  <h2>省份比拼</h2>
+                </div>
+                <strong id="province-my-label"></strong>
+              </div>
+              <p class="leaderboard-status" id="province-stats-status">
+                按平均分从高到低展示各省份答题情况
+              </p>
+              <div class="province-stats-list" id="province-stats-list"></div>
+            </section>
+
+            <section
+              class="feedback-panel result-tab-panel"
+              id="feedback-panel"
+              role="tabpanel"
+              aria-labelledby="result-tab-feedback"
+              data-result-tab-panel="feedback"
+              hidden="hidden"
+            >
+              <p class="section-kicker">FEEDBACK</p>
+              <h2>考后反馈</h2>
+              <p>题目质量、考试体验或活动建议，都可以在这里留言。</p>
+              <textarea
+                id="feedback-input"
+                maxlength="1000"
+                placeholder="写下你的反馈意见（最多 1000 字）"
+              ></textarea>
+              <div class="feedback-actions">
+                <button type="button" id="feedback-submit-button">提交反馈</button>
+                <span id="feedback-status" role="status" aria-live="polite"></span>
+              </div>
+            </section>
+
+            <section
+              class="join-group-panel result-tab-panel"
+              id="join-group-panel"
+              role="tabpanel"
+              aria-labelledby="result-tab-join"
+              data-result-tab-panel="join"
+              hidden="hidden"
+            >
+              <div class="join-group-heading">
+                <div>
+                  <p class="section-kicker">JOIN THE QUESTION TEAM</p>
+                  <h2>加入命题组</h2>
+                </div>
+                <span>仙学考试院 · 命题招募</span>
+              </div>
+
+              <div class="join-group-content">
+                <a
+                  class="join-group-qr"
+                  href="https://wj.qq.com/s2/29040910/brpn/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="打开加入命题组问卷"
+                >
+                  <img
+                    src="./assets/proposal-group-qr.png"
+                    width="1536"
+                    height="1536"
+                    alt="加入命题组问卷二维码"
+                    loading="lazy"
+                  />
+                  <span>扫码填写问卷</span>
+                </a>
+
+                <div class="join-group-copy">
+                  <p class="join-group-lead">
+                    扫码或<a
+                      href="https://wj.qq.com/s2/29040910/brpn/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >点击链接</a
+                    >填写问卷，即可加入命题组，您的题目和昵称有机会在之后的考试中展示，快来发挥您的精彩创意吧！
+                  </p>
+                  <a
+                    class="join-group-url"
+                    href="https://wj.qq.com/s2/29040910/brpn/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    https://wj.qq.com/s2/29040910/brpn/
+                  </a>
+                  <a
+                    class="join-group-cta"
+                    href="https://wj.qq.com/s2/29040910/brpn/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    点击填写问卷，加入命题组
+                  </a>
+                  <p class="join-group-tip">
+                    友情提示：问题中请避免出现违法、引战、角色黑等言论，最终解释权由仙学考试院所有。
+                  </p>
+                </div>
+              </div>
+            </section>
           </div>
         </section>
 
@@ -432,6 +609,6 @@
 
     <script src="./exam-config-afternoon.js"></script>
     <script src="./music-afternoon.js"></script>
-    <script src="./app-afternoon.js"></script>
+    <script src="./app-afternoon.js?v=20261215-4"></script>
   </body>
 </html>

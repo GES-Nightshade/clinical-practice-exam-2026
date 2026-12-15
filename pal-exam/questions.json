@@ -1156,31 +1156,31 @@
       "id": 38,
       "sourceSerial": 48,
       "sourceSheet": "仙剑三外",
-      "prompt": "思堂在哪个结局中存活？",
+      "prompt": "在里蜀山南宫煌教王蓬絮写的字是什么？",
       "options": [
         {
           "key": "A",
-          "text": "温慧结局",
+          "text": "情",
           "correct": true
         },
         {
           "key": "B",
-          "text": "蓬絮结局",
+          "text": "爱",
           "correct": false
         },
         {
           "key": "C",
-          "text": "完美结局",
+          "text": "仙",
           "correct": false
         },
         {
           "key": "D",
-          "text": "都没有存活",
+          "text": "絮",
           "correct": false
         }
       ],
       "answer": "A",
-      "setter": "葵羽",
+      "setter": "盼",
       "difficulty": "易"
     },
     {

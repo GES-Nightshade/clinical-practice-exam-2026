@@ -2303,30 +2303,30 @@
       "id": 75,
       "sourceSerial": 75,
       "sourceSheet": "仙剑六",
-      "prompt": "以下不是九泉泉守的人是？",
+      "prompt": "居十方的机关兽叫什么名字？",
       "options": [
         {
           "key": "A",
-          "text": "嬴旭危",
+          "text": "千问",
           "correct": false
         },
         {
           "key": "B",
-          "text": "洛埋名",
+          "text": "元宝",
           "correct": false
         },
         {
           "key": "C",
-          "text": "明绣",
-          "correct": false
+          "text": "豆包",
+          "correct": true
         },
         {
           "key": "D",
-          "text": "柷敔",
-          "correct": true
+          "text": "Deepseek",
+          "correct": false
         }
       ],
-      "answer": "D",
+      "answer": "C",
       "setter": "葵羽",
       "difficulty": "易"
     },

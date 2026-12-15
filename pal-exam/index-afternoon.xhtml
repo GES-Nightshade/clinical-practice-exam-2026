@@ -12,7 +12,7 @@
     />
     <meta name="theme-color" content="#17352d" />
     <title>全国籼米统一招生考试</title>
-    <link rel="stylesheet" href="./styles-release-9.css" />
+    <link rel="stylesheet" href="./styles-release-10.css" />
   </head>
   <body>
     <div class="site-shell">
@@ -60,7 +60,6 @@
               <div class="special-thanks">
                 <strong>特别鸣谢</strong>
                 <span>仙剑奇侠传</span>
-                <small>（虽然仙剑的感谢名单上没有我们的名字，但是我们的感谢名单上有仙剑，格局高下立判哼哼）</small>
               </div>
               <blockquote class="hero-description">
                 请各位籼米独立作答，诚信考试。第一次切屏将弹窗警告，第二次切屏系统将自动交卷，每台设备仅允许一次作答。各题出题人拥有答案最终解释权。
@@ -104,9 +103,9 @@
                     />
                   </label>
                 <label class="field">
-                  <span>所属势力（省份）</span>
+                  <span>所属地域（省份）</span>
                   <select id="province" name="province" required="required">
-                    <option value="">请选择所属势力</option>
+                    <option value="">请选择所属地域</option>
                     <option value="散修">散修（不填写省份）</option>
                     <option value="北京">北京</option>
                     <option value="天津">天津</option>
@@ -145,7 +144,7 @@
                   </select>
                 </label>
                 <p class="province-hint">
-                  所属势力仅用于生成各省份答题情况，不用于其他用途。
+                  所属地域仅用于生成各省份答题情况，不用于其他用途。
                 </p>
                 </div>
 
@@ -172,6 +171,34 @@
                   <path d="M8.5 14.5h3" />
                 </svg>
                 <p>同一浏览器设备仅允许开始一次考试。开始后刷新页面可继续，计时不会重置。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view first-choice-view" id="first-choice-view" hidden="hidden">
+          <div class="first-choice-card">
+            <p class="section-kicker">FIRST CHOICE</p>
+            <h1>一志愿填报</h1>
+            <p class="first-choice-description" id="first-choice-description">
+              在答题开始前，提前选择一所心仪门派作为第一志愿。
+            </p>
+            <p class="first-choice-note">
+              一志愿阶段仅展示门派名称，不公布分数线、教学宗旨和招生口号。若最终成绩达到一志愿分数线，将自动录取；若未达到，则进入常规志愿填报。
+            </p>
+            <div class="first-choice-grid" id="first-choice-grid" aria-label="选择一志愿门派"></div>
+            <p class="first-choice-status" id="first-choice-status" role="status" aria-live="polite"></p>
+            <div class="first-choice-actions">
+              <button class="text-button first-choice-back" id="first-choice-back" type="button">
+                返回修改信息
+              </button>
+              <div class="first-choice-main-actions">
+                <button class="secondary-button" id="first-choice-skip" type="button">
+                  暂不填报，直接入场
+                </button>
+                <button class="primary-button" id="first-choice-confirm" type="button" disabled="disabled">
+                  确认一志愿并入场
+                </button>
               </div>
             </div>
           </div>
@@ -419,6 +446,8 @@
                 </div>
               </div>
 
+              <p class="first-choice-result-banner" id="first-choice-result-banner" hidden="hidden"></p>
+
               <div class="volunteer-form-section" id="volunteer-form-section">
                 <div class="volunteer-school-list" id="volunteer-school-list"></div>
                 <div class="volunteer-submit-row">
@@ -432,12 +461,19 @@
 
               <div class="admission-notice" id="admission-notice" hidden="hidden">
                 <p class="section-kicker">录取通知书</p>
+                <p class="admission-first-choice-badge" id="admission-first-choice-badge" hidden="hidden">
+                  一志愿上岸！
+                </p>
                 <h3 id="admission-greeting"></h3>
                 <div class="admission-school-summary">
                   <strong id="admission-school-name"></strong>
                   <p id="admission-school-tenet"></p>
                   <p id="admission-school-slogan"></p>
                 </div>
+                <button class="download-admission-button" id="download-admission-button" type="button">
+                  下载录取通知书图片
+                </button>
+                <p class="download-admission-status" id="download-admission-status" role="status" aria-live="polite"></p>
               </div>
 
               <section class="school-rankings" aria-labelledby="school-rankings-title">
@@ -680,6 +716,6 @@
     <script src="./exam-config-afternoon.js"></script>
     <script src="./music-afternoon.js"></script>
     <script src="./admissions-release-1.js"></script>
-    <script src="./app-release-8.js"></script>
+    <script src="./app-release-9.js"></script>
   </body>
 </html>

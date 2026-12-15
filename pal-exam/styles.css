@@ -2812,7 +2812,7 @@ body::after {
   inset: 0;
   z-index: 0;
   display: block;
-  background: url("./assets/cover.png") center center / cover no-repeat fixed;
+  background: url("./assets/cover.jpg") center center / cover no-repeat fixed;
   content: "";
   opacity: 0.86;
   filter: brightness(1.12) saturate(0.92) contrast(1.02);

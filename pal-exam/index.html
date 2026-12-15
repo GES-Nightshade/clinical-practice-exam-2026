@@ -56,9 +56,17 @@
                 </p>
                 <small>以上排名不分先后</small>
               </div>
+              <div class="special-thanks">
+                <strong>特别鸣谢</strong>
+                <span>仙剑奇侠传</span>
+                <small>（虽然仙剑的感谢名单上没有我们的名字，但是我们的感谢名单上有仙剑，格局高下立判哼哼）</small>
+              </div>
               <blockquote class="hero-description">
                 请各位籼米独立作答，诚信考试。第一次切屏将弹窗警告，第二次切屏系统将自动交卷，每台设备仅允许一次作答。各题出题人拥有答案最终解释权。
               </blockquote>
+              <p class="exam-disclaimer">
+                本次考试为籼米自发娱乐活动，并非官方活动，考试内容与结果仅做娱乐消遣，不必较真。
+              </p>
             </aside>
 
             <div class="entry-card">
@@ -94,6 +102,50 @@
                       required="required"
                     />
                   </label>
+                <label class="field">
+                  <span>出身地（省份）</span>
+                  <select id="province" name="province" required="required">
+                    <option value="">请选择出身地</option>
+                    <option value="散修">散修（不填写省份）</option>
+                    <option value="北京">北京</option>
+                    <option value="天津">天津</option>
+                    <option value="河北">河北</option>
+                    <option value="山西">山西</option>
+                    <option value="内蒙古">内蒙古</option>
+                    <option value="辽宁">辽宁</option>
+                    <option value="吉林">吉林</option>
+                    <option value="黑龙江">黑龙江</option>
+                    <option value="上海">上海</option>
+                    <option value="江苏">江苏</option>
+                    <option value="浙江">浙江</option>
+                    <option value="安徽">安徽</option>
+                    <option value="福建">福建</option>
+                    <option value="江西">江西</option>
+                    <option value="山东">山东</option>
+                    <option value="河南">河南</option>
+                    <option value="湖北">湖北</option>
+                    <option value="湖南">湖南</option>
+                    <option value="广东">广东</option>
+                    <option value="广西">广西</option>
+                    <option value="海南">海南</option>
+                    <option value="重庆">重庆</option>
+                    <option value="四川">四川</option>
+                    <option value="贵州">贵州</option>
+                    <option value="云南">云南</option>
+                    <option value="西藏">西藏</option>
+                    <option value="陕西">陕西</option>
+                    <option value="甘肃">甘肃</option>
+                    <option value="青海">青海</option>
+                    <option value="宁夏">宁夏</option>
+                    <option value="新疆">新疆</option>
+                    <option value="香港">香港</option>
+                    <option value="澳门">澳门</option>
+                    <option value="台湾">台湾</option>
+                  </select>
+                </label>
+                <p class="province-hint">
+                  出身地仅用于生成各省份答题情况，不用于其他用途。
+                </p>
                 </div>
 
                 <label class="consent-row" id="consent-row">
@@ -231,6 +283,35 @@
                 排行榜每 10 秒自动刷新
               </p>
               <div class="leaderboard-list" id="leaderboard-list"></div>
+            </section>
+
+            <section class="province-stats-panel" id="province-stats-panel" hidden="hidden">
+              <div class="leaderboard-heading">
+                <div>
+                  <p class="section-kicker">PROVINCE BATTLE</p>
+                  <h2>省份比拼</h2>
+                </div>
+                <strong id="province-my-label"></strong>
+              </div>
+              <p class="leaderboard-status" id="province-stats-status">
+                按平均分从高到低展示各省份答题情况
+              </p>
+              <div class="province-stats-list" id="province-stats-list"></div>
+            </section>
+
+            <section class="feedback-panel" id="feedback-panel" hidden="hidden">
+              <p class="section-kicker">FEEDBACK</p>
+              <h2>考后反馈</h2>
+              <p>题目质量、考试体验或活动建议，都可以在这里留言。</p>
+              <textarea
+                id="feedback-input"
+                maxlength="1000"
+                placeholder="写下你的反馈意见（最多 1000 字）"
+              ></textarea>
+              <div class="feedback-actions">
+                <button type="button" id="feedback-submit-button">提交反馈</button>
+                <span id="feedback-status" role="status" aria-live="polite"></span>
+              </div>
             </section>
 
             <div class="cloud-status" id="cloud-status" role="status" aria-live="polite" hidden="hidden">

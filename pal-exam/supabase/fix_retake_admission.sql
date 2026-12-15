@@ -72,3 +72,12 @@ $$;
 
 revoke all on function public.exam_consume_retake(text) from public;
 grant execute on function public.exam_consume_retake(text) to anon, authenticated;
+
+-- 清理此前重考遗留、已经不对应当前考试记录的旧志愿。
+delete from public.exam_admissions a
+where not exists (
+  select 1
+  from public.exam_attempts e
+  where e.attempt_id = a.attempt_id
+    and e.nickname_key = a.nickname_key
+);

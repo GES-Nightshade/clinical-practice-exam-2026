@@ -3,17 +3,17 @@
 
   const SETTINGS = window.__EXAM_SETTINGS__ || {};
   const CONFIG = Object.freeze({
-    version: 6,
+    version: 7,
     title: SETTINGS.title || "全国籼米统一招生考试",
     bankUrl: window.__EXAM_BANK_URL__ || "./questions.json",
     questionCount: Number(SETTINGS.questionCount) || 100,
     durationMs: (Number(SETTINGS.durationMinutes) || 60) * 60 * 1000,
     accessCode: SETTINGS.accessCode || "",
-    storageKey: "pal_exam_attempt_v6",
-    deviceKey: "pal_exam_device_v6",
-    lockKey: "pal_exam_active_tab_v6",
-    tabKey: "pal_exam_tab_id_v6",
-    dbName: "pal_exam_guard_v6",
+    storageKey: "pal_exam_attempt_v7",
+    deviceKey: "pal_exam_device_v7",
+    lockKey: "pal_exam_active_tab_v7",
+    tabKey: "pal_exam_tab_id_v7",
+    dbName: "pal_exam_guard_v7",
     guardDelayMs: 900,
     lockTtlMs: 8000,
   });
@@ -49,6 +49,7 @@
     consentRow: document.querySelector("#consent-row"),
     consent: document.querySelector("#consent"),
     nickname: document.querySelector("#nickname"),
+    province: document.querySelector("#province"),
     enterButton: document.querySelector("#enter-button"),
     formMessage: document.querySelector("#form-message"),
     resumeNotice: document.querySelector("#resume-notice"),
@@ -88,6 +89,14 @@
     leaderboardMyRank: document.querySelector("#leaderboard-my-rank"),
     leaderboardStatus: document.querySelector("#leaderboard-status"),
     leaderboardList: document.querySelector("#leaderboard-list"),
+    provinceStatsPanel: document.querySelector("#province-stats-panel"),
+    provinceMyLabel: document.querySelector("#province-my-label"),
+    provinceStatsStatus: document.querySelector("#province-stats-status"),
+    provinceStatsList: document.querySelector("#province-stats-list"),
+    feedbackPanel: document.querySelector("#feedback-panel"),
+    feedbackInput: document.querySelector("#feedback-input"),
+    feedbackSubmitButton: document.querySelector("#feedback-submit-button"),
+    feedbackStatus: document.querySelector("#feedback-status"),
     receipt: document.querySelector("#receipt"),
     copyReceiptButton: document.querySelector("#copy-receipt-button"),
     copyStatus: document.querySelector("#copy-status"),
@@ -184,6 +193,9 @@
         if (state.attempt) renderAnswerReview(state.attempt);
       });
     }
+    elements.feedbackSubmitButton.addEventListener("click", () => {
+      if (state.attempt) submitFeedback(state.attempt);
+    });
 
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
@@ -320,6 +332,7 @@
   function readIdentity() {
     const identity = {
       nickname: elements.nickname.value.trim(),
+      province: elements.province.value,
     };
 
     if (identity.nickname.length < 2) {
@@ -330,6 +343,11 @@
     if (identity.nickname.length > 24) {
       showMessage("昵称不能超过 24 个字符。");
       elements.nickname.focus();
+      return null;
+    }
+    if (!identity.province) {
+      showMessage("请选择出身地；如不想填写省份，可选择“散修”。");
+      elements.province.focus();
       return null;
     }
     if (!elements.consent.checked) {
@@ -356,6 +374,7 @@
         status: "active",
         nickname: identity.nickname,
         nicknameKey: normalizeNickname(identity.nickname),
+        province: identity.province,
         questionIds: state.questions
           .map((question) => question.id)
           .slice(0, CONFIG.questionCount),
@@ -784,6 +803,7 @@
     const answered = attempt.questionIds.filter((id) => attempt.answers[id]).length;
     const rows = [
       ["昵称", attempt.nickname],
+      ["出身地", provinceLabel(attempt.province)],
       ["考试编号", attempt.attemptId],
       ["作答情况", `${answered} / ${CONFIG.questionCount} 题`],
       ["提交时间", formatDateTime(attempt.completedAt)],
@@ -950,13 +970,21 @@
     stopLeaderboardRefresh();
     if (!cloudConfigured()) {
       elements.leaderboardPanel.hidden = true;
+      elements.provinceStatsPanel.hidden = true;
+      elements.feedbackPanel.hidden = true;
       return;
     }
 
     elements.leaderboardPanel.hidden = false;
+    elements.provinceStatsPanel.hidden = false;
+    elements.feedbackPanel.hidden = false;
     loadLeaderboard(attempt);
+    loadProvinceStats(attempt);
     state.leaderboardInterval = window.setInterval(() => {
-      if (!elements.resultView.hidden) loadLeaderboard(attempt);
+      if (!elements.resultView.hidden) {
+        loadLeaderboard(attempt);
+        loadProvinceStats(attempt);
+      }
     }, 10000);
   }
 
@@ -1039,6 +1067,132 @@
     }
   }
 
+  async function loadProvinceStats(attempt) {
+    if (!cloudConfigured() || !attempt?.province) return;
+    const config = window.__EXAM_SUPABASE__;
+    try {
+      const response = await fetch(
+        `${String(config.url).replace(/\/+$/, "")}/rest/v1/rpc/exam_province_stats`,
+        {
+          method: "POST",
+          headers: {
+            apikey: config.anonKey,
+            Authorization: `Bearer ${config.anonKey}`,
+            "Content-Type": "application/json",
+          },
+          body: "{}",
+        }
+      );
+      const data = await response.json();
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.message || `HTTP ${response.status}`);
+      }
+      renderProvinceStats(data, attempt);
+    } catch (error) {
+      elements.provinceMyLabel.textContent = "暂不可用";
+      elements.provinceStatsStatus.textContent =
+        `省份比拼尚未启用：${error?.message || "请稍后重试"}`;
+      elements.provinceStatsList.replaceChildren();
+    }
+  }
+
+  function renderProvinceStats(data, attempt) {
+    elements.provinceMyLabel.textContent =
+      `你的出身地：${provinceLabel(attempt.province)}`;
+    elements.provinceStatsStatus.textContent =
+      "按平均分从高到低展示各省份答题情况";
+    elements.provinceStatsList.replaceChildren();
+
+    const entries = Array.isArray(data.entries) ? data.entries : [];
+    if (!entries.length) {
+      const empty = document.createElement("p");
+      empty.className = "leaderboard-empty";
+      empty.textContent = "暂时还没有省份答题记录。";
+      elements.provinceStatsList.append(empty);
+      return;
+    }
+
+    entries.forEach((entry, index) => {
+      const row = document.createElement("div");
+      row.className = "province-stat-row";
+      if (entry.province === attempt.province) row.classList.add("is-me");
+
+      const rank = document.createElement("strong");
+      rank.className = "province-stat-rank";
+      rank.textContent = String(index + 1);
+      const name = document.createElement("span");
+      name.className = "province-stat-name";
+      name.textContent = provinceLabel(entry.province);
+      const participants = metricElement("答题人数", `${entry.participants} 人`);
+      const average = metricElement("平均分", formatScore(entry.average_score));
+      const highest = metricElement("最高分", formatScore(entry.highest_score));
+      row.append(rank, name, participants, average, highest);
+      elements.provinceStatsList.append(row);
+    });
+  }
+
+  function metricElement(label, value) {
+    const element = document.createElement("span");
+    element.className = "province-stat-metric";
+    element.append(`${label} `);
+    const strong = document.createElement("strong");
+    strong.textContent = value;
+    element.append(strong);
+    return element;
+  }
+
+  async function submitFeedback(attempt) {
+    if (!cloudConfigured() || !attempt) return;
+    const content = elements.feedbackInput.value.trim();
+    if (content.length < 2) {
+      elements.feedbackStatus.textContent = "请至少填写 2 个字符的反馈内容。";
+      elements.feedbackInput.focus();
+      return;
+    }
+
+    elements.feedbackSubmitButton.disabled = true;
+    elements.feedbackSubmitButton.textContent = "正在提交…";
+    elements.feedbackStatus.textContent = "";
+    const config = window.__EXAM_SUPABASE__;
+    try {
+      const response = await fetch(
+        `${String(config.url).replace(/\/+$/, "")}/rest/v1/rpc/exam_submit_feedback`,
+        {
+          method: "POST",
+          headers: {
+            apikey: config.anonKey,
+            Authorization: `Bearer ${config.anonKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            p_attempt_id: attempt.attemptId,
+            p_nickname: attempt.nickname,
+            p_province: attempt.province || "散修",
+            p_content: content,
+          }),
+        }
+      );
+      const data = await response.json();
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.message || `HTTP ${response.status}`);
+      }
+      elements.feedbackStatus.textContent = "反馈已提交，感谢你的建议。";
+      elements.feedbackInput.value = "";
+    } catch (error) {
+      elements.feedbackStatus.textContent =
+        `提交失败：${error?.message || "请稍后重试"}`;
+    } finally {
+      elements.feedbackSubmitButton.disabled = false;
+      elements.feedbackSubmitButton.textContent = "提交反馈";
+    }
+  }
+
+  function provinceLabel(province) {
+    return !province || province === "散修"
+      ? "散修（未填写省份）"
+      : String(province);
+  }
+
   async function copyReceipt() {
     const attempt = state.attempt;
     if (!attempt) return;
@@ -1051,6 +1205,7 @@
     const text = [
       `${CONFIG.title} · 成绩凭证`,
       `昵称：${attempt.nickname}`,
+      `出身地：${provinceLabel(attempt.province)}`,
       `考试编号：${attempt.attemptId}`,
       `状态：${isInvalid ? "问卷作废（0分）" : "已提交"}`,
       `得分：${isInvalid ? 0 : formatScore(attempt.score)} / ${CONFIG.questionCount}`,
@@ -1201,6 +1356,7 @@
       status: attempt.status,
       nickname: attempt.nickname,
       nicknameKey: attempt.nicknameKey,
+      province: attempt.province,
       questionIds: attempt.questionIds,
       answers: attempt.answers,
       startedAt: attempt.startedAt,
@@ -1299,6 +1455,7 @@
         body: JSON.stringify({
           p_attempt_id: attempt.attemptId,
           p_nickname: attempt.nickname,
+          p_province: attempt.province || "散修",
           p_question_ids: attempt.questionIds,
           p_answers: attempt.answers,
           p_status: attempt.status,
@@ -1574,7 +1731,7 @@
 
   async function withCrossTabLock(callback) {
     if (navigator.locks?.request) {
-      return navigator.locks.request("pal_exam_start_v6", callback);
+      return navigator.locks.request("pal_exam_start_v7", callback);
     }
     return callback();
   }

@@ -60,6 +60,7 @@
     timer: document.querySelector("#timer"),
     questionNumber: document.querySelector("#question-number"),
     questionTitle: document.querySelector("#question-title"),
+    questionPanel: document.querySelector(".question-panel"),
     options: document.querySelector("#options"),
     previousButton: document.querySelector("#previous-button"),
     nextButton: document.querySelector("#next-button"),
@@ -493,13 +494,13 @@
     state.guardArmedAt = Date.now() + CONFIG.guardDelayMs;
 
     startTabHeartbeat();
-    renderQuestion();
+    renderQuestion({ scrollToQuestion: true });
     syncTimer();
     state.timerInterval = window.setInterval(syncTimer, 250);
     elements.answeredCount.focus?.();
   }
 
-  function renderQuestion() {
+  function renderQuestion({ scrollToQuestion = false } = {}) {
     const attempt = state.attempt;
     if (!attempt) return;
 
@@ -539,7 +540,11 @@
     elements.previousButton.disabled = state.currentIndex === 0;
     elements.nextButton.disabled = state.currentIndex === attempt.questionIds.length - 1;
     renderAnswerSheet();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (scrollToQuestion) {
+      const panelTop =
+        elements.questionPanel.getBoundingClientRect().top + window.scrollY - 10;
+      window.scrollTo({ top: Math.max(0, panelTop), behavior: "auto" });
+    }
   }
 
   function selectAnswer(questionId, answer) {
@@ -565,7 +570,7 @@
     const count = state.attempt.questionIds.length;
     if (nextIndex < 0 || nextIndex >= count) return;
     state.currentIndex = nextIndex;
-    renderQuestion();
+    renderQuestion({ scrollToQuestion: true });
   }
 
   function renderAnswerSheet() {
@@ -595,7 +600,7 @@
       if (index === state.currentIndex) button.classList.add("is-current");
       button.addEventListener("click", () => {
         state.currentIndex = index;
-        renderQuestion();
+        renderQuestion({ scrollToQuestion: true });
       });
       elements.questionNav.append(button);
     });

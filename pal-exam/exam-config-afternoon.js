@@ -16,9 +16,9 @@ window.__EXAM_SETTINGS__ = Object.freeze({
   accessCode: "XJ-2026-NATIONAL-RICE-7K3Q-9M2X",
   musicUrl: "",
   musicUrls: [
-    "https://raw.githubusercontent.com/GES-Nightshade/clinical-practice-exam-2026/main/pal-exam/audio/yujian-jianghu.mp3",
-    "https://raw.githubusercontent.com/GES-Nightshade/clinical-practice-exam-2026/main/pal-exam/audio/huijian-wenqing.mp3",
-    "https://raw.githubusercontent.com/GES-Nightshade/clinical-practice-exam-2026/main/pal-exam/audio/huimeng-youxian.mp3",
+    "https://gcore.jsdelivr.net/gh/GES-Nightshade/clinical-practice-exam-2026@pal-exam-v6/pal-exam/audio/yujian-jianghu.mp3",
+    "https://gcore.jsdelivr.net/gh/GES-Nightshade/clinical-practice-exam-2026@pal-exam-v6/pal-exam/audio/huijian-wenqing.mp3",
+    "https://gcore.jsdelivr.net/gh/GES-Nightshade/clinical-practice-exam-2026@pal-exam-v6/pal-exam/audio/huimeng-youxian.mp3",
   ],
 });
 

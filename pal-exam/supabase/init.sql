@@ -117,6 +117,7 @@ create table if not exists public.exam_attempts (
   attempt_id text not null unique,
   nickname text not null,
   nickname_key text generated always as (lower(btrim(nickname))) stored unique,
+  province text not null default '散修',
   question_ids smallint[] not null,
   answers jsonb not null default '{}'::jsonb,
   correct_count smallint not null default 0 check (correct_count between 0 and 100),
@@ -131,12 +132,16 @@ create table if not exists public.exam_attempts (
 create index if not exists exam_attempts_completed_at_idx
   on public.exam_attempts (completed_at desc);
 
+alter table public.exam_attempts
+  add column if not exists province text not null default '散修';
+
 create table if not exists public.exam_attempt_history (
   history_id uuid primary key default gen_random_uuid(),
   id uuid not null,
   attempt_id text not null,
   nickname text not null,
   nickname_key text not null,
+  province text not null default '散修',
   question_ids smallint[] not null,
   answers jsonb not null,
   correct_count smallint not null,
@@ -173,12 +178,26 @@ create table if not exists public.exam_teachers (
   created_at timestamptz not null default now()
 );
 
+alter table public.exam_attempt_history
+  add column if not exists province text not null default '散修';
+
+create table if not exists public.exam_feedback (
+  id uuid primary key default gen_random_uuid(),
+  attempt_id text not null unique,
+  nickname text not null,
+  province text not null default '散修',
+  content text not null check (char_length(content) between 1 and 1000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
 alter table public.exam_answer_key enable row level security;
 alter table public.exam_attempts enable row level security;
 alter table public.exam_attempt_history enable row level security;
 alter table public.exam_retake_permissions enable row level security;
 alter table public.exam_gate enable row level security;
 alter table public.exam_teachers enable row level security;
+alter table public.exam_feedback enable row level security;
 
 revoke all on table public.exam_answer_key from anon, authenticated;
 revoke all on table public.exam_attempts from anon, authenticated;
@@ -186,6 +205,7 @@ revoke all on table public.exam_attempt_history from anon, authenticated;
 revoke all on table public.exam_retake_permissions from anon, authenticated;
 revoke all on table public.exam_gate from anon, authenticated;
 revoke all on table public.exam_teachers from anon, authenticated;
+revoke all on table public.exam_feedback from anon, authenticated;
 
 create or replace function public.normalize_exam_nickname(p_value text)
 returns text
@@ -247,9 +267,14 @@ begin
 end;
 $$;
 
+drop function if exists public.exam_submit_v2(
+  text, text, smallint[], jsonb, text, text, timestamptz
+);
+
 create or replace function public.exam_submit_v2(
   p_attempt_id text,
   p_nickname text,
+  p_province text,
   p_question_ids smallint[],
   p_answers jsonb,
   p_status text,
@@ -269,6 +294,7 @@ declare
 begin
   p_attempt_id := btrim(coalesce(p_attempt_id, ''));
   p_nickname := btrim(coalesce(p_nickname, ''));
+  p_province := btrim(coalesce(nullif(p_province, ''), '散修'));
   p_status := lower(btrim(coalesce(p_status, '')));
   p_submit_reason := left(btrim(coalesce(p_submit_reason, '')), 200);
 
@@ -277,6 +303,15 @@ begin
   end if;
   if length(p_nickname) < 2 or length(p_nickname) > 24 then
     raise exception 'invalid_nickname';
+  end if;
+  if p_province not in (
+    '散修', '北京', '天津', '河北', '山西', '内蒙古', '辽宁', '吉林',
+    '黑龙江', '上海', '江苏', '浙江', '安徽', '福建', '江西', '山东',
+    '河南', '湖北', '湖南', '广东', '广西', '海南', '重庆', '四川',
+    '贵州', '云南', '西藏', '陕西', '甘肃', '青海', '宁夏', '新疆',
+    '香港', '澳门', '台湾'
+  ) then
+    raise exception 'invalid_province';
   end if;
   if p_status not in ('completed', 'invalidated') then
     raise exception 'invalid_status';
@@ -312,11 +347,11 @@ begin
   end if;
 
   insert into public.exam_attempts (
-    attempt_id, nickname, question_ids, answers, correct_count, score,
+    attempt_id, nickname, province, question_ids, answers, correct_count, score,
     status, submit_reason, started_at, completed_at
   )
   values (
-    p_attempt_id, p_nickname, p_question_ids, coalesce(p_answers, '{}'::jsonb),
+    p_attempt_id, p_nickname, p_province, p_question_ids, coalesce(p_answers, '{}'::jsonb),
     v_correct, v_score, p_status, nullif(p_submit_reason, ''), p_started_at, now()
   )
   on conflict (nickname_key) do nothing
@@ -381,11 +416,11 @@ begin
   end if;
 
   insert into public.exam_attempt_history (
-    id, attempt_id, nickname, nickname_key, question_ids, answers,
+    id, attempt_id, nickname, nickname_key, province, question_ids, answers,
     correct_count, score, status, submit_reason, started_at, completed_at, created_at
   )
   select
-    id, attempt_id, nickname, nickname_key, question_ids, answers,
+    id, attempt_id, nickname, nickname_key, province, question_ids, answers,
     correct_count, score, status, submit_reason, started_at, completed_at, created_at
   from public.exam_attempts
   where nickname_key = v_key;
@@ -465,6 +500,7 @@ as $$
         'id', id,
         'attempt_id', attempt_id,
         'nickname', nickname,
+        'province', province,
         'question_ids', question_ids,
         'answers', answers,
         'correct_count', correct_count,
@@ -479,6 +515,31 @@ as $$
     '[]'::jsonb
   )
   from public.exam_attempts;
+$$;
+
+create or replace function public.teacher_list_exam_feedback()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'id', id,
+        'attempt_id', attempt_id,
+        'nickname', nickname,
+        'province', province,
+        'content', content,
+        'created_at', created_at,
+        'updated_at', updated_at
+      )
+      order by updated_at desc
+    ),
+    '[]'::jsonb
+  )
+  from public.exam_feedback;
 $$;
 
 create or replace function public.exam_leaderboard(
@@ -534,28 +595,116 @@ as $$
   );
 $$;
 
+create or replace function public.exam_province_stats()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  with grouped as (
+    select
+      province,
+      count(*)::integer as participants,
+      round(avg(score), 1) as average_score,
+      max(score) as highest_score
+    from public.exam_attempts
+    where status = 'completed'
+    group by province
+  )
+  select jsonb_build_object(
+    'ok', true,
+    'entries', coalesce(
+      jsonb_agg(
+        jsonb_build_object(
+          'province', province,
+          'participants', participants,
+          'average_score', average_score,
+          'highest_score', highest_score
+        )
+        order by average_score desc, participants desc, highest_score desc, province
+      ),
+      '[]'::jsonb
+    )
+  )
+  from grouped;
+$$;
+
+create or replace function public.exam_submit_feedback(
+  p_attempt_id text,
+  p_nickname text,
+  p_province text,
+  p_content text
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_nickname_key text := public.normalize_exam_nickname(p_nickname);
+  v_content text := left(btrim(coalesce(p_content, '')), 1000);
+begin
+  if length(v_content) < 1 then
+    return jsonb_build_object('ok', false, 'message', '反馈内容不能为空。');
+  end if;
+  if not exists (
+    select 1
+    from public.exam_attempts
+    where attempt_id = p_attempt_id
+      and nickname_key = v_nickname_key
+      and status = 'completed'
+  ) then
+    return jsonb_build_object('ok', false, 'message', '未找到对应的有效考试记录。');
+  end if;
+
+  insert into public.exam_feedback (
+    attempt_id, nickname, province, content
+  )
+  values (
+    p_attempt_id,
+    btrim(coalesce(p_nickname, '')),
+    btrim(coalesce(nullif(p_province, ''), '散修')),
+    v_content
+  )
+  on conflict (attempt_id) do update
+  set content = excluded.content,
+      nickname = excluded.nickname,
+      province = excluded.province,
+      updated_at = now();
+
+  return jsonb_build_object('ok', true, 'message', '反馈已提交。');
+end;
+$$;
+
 revoke all on function public.normalize_exam_nickname(text) from public;
 revoke all on function public.is_exam_teacher() from public;
 revoke all on function public.exam_gate_check(text) from public;
-revoke all on function public.exam_submit_v2(text, text, smallint[], jsonb, text, text, timestamptz) from public;
+revoke all on function public.exam_submit_v2(text, text, text, smallint[], jsonb, text, text, timestamptz) from public;
 revoke all on function public.exam_retake_status(text) from public;
 revoke all on function public.teacher_allow_retake(text) from public;
 revoke all on function public.teacher_open_exam_gate(integer) from public;
 revoke all on function public.teacher_close_exam_gate() from public;
 revoke all on function public.teacher_get_exam_gate() from public;
 revoke all on function public.teacher_list_exam_attempts() from public;
+revoke all on function public.teacher_list_exam_feedback() from public;
 revoke all on function public.exam_leaderboard(text, integer) from public;
+revoke all on function public.exam_province_stats() from public;
+revoke all on function public.exam_submit_feedback(text, text, text, text) from public;
 
 grant execute on function public.is_exam_teacher() to authenticated;
 grant execute on function public.exam_gate_check(text) to anon, authenticated;
-grant execute on function public.exam_submit_v2(text, text, smallint[], jsonb, text, text, timestamptz) to anon, authenticated;
+grant execute on function public.exam_submit_v2(text, text, text, smallint[], jsonb, text, text, timestamptz) to anon, authenticated;
 grant execute on function public.exam_retake_status(text) to anon, authenticated;
 grant execute on function public.teacher_allow_retake(text) to anon, authenticated;
 grant execute on function public.teacher_open_exam_gate(integer) to anon, authenticated;
 grant execute on function public.teacher_close_exam_gate() to anon, authenticated;
 grant execute on function public.teacher_get_exam_gate() to anon, authenticated;
 grant execute on function public.teacher_list_exam_attempts() to anon, authenticated;
+grant execute on function public.teacher_list_exam_feedback() to anon, authenticated;
 grant execute on function public.exam_leaderboard(text, integer) to anon, authenticated;
+grant execute on function public.exam_province_stats() to anon, authenticated;
+grant execute on function public.exam_submit_feedback(text, text, text, text) to anon, authenticated;
 
 grant select on table public.exam_attempts to authenticated;
 grant select on table public.exam_attempt_history to authenticated;

@@ -844,7 +844,7 @@
   }
 
   function renderQrCode() {
-    const studentUrl = new URL("./index.html", location.href).href;
+    const studentUrl = new URL("./index-afternoon.xhtml", location.href).href;
     elements.studentLink.href = studentUrl;
     elements.studentLink.textContent = "打开学生考试入口";
     if (!window.qrcode) {

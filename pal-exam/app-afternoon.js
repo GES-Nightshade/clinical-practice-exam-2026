@@ -273,7 +273,7 @@
       elements.enterButton.disabled = false;
       showMessage("试卷加载超时，请刷新页面后重试。");
     }, 12000);
-    window.PalMusic?.enableForExam?.().catch(() => {});
+    Promise.resolve(window.PalMusic?.enableForExam?.()).catch(() => {});
 
     try {
       const unlock = await unlockBank(nickname);

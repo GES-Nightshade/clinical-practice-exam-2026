@@ -1435,7 +1435,7 @@
       "id": 47,
       "sourceSerial": 7,
       "sourceSheet": "仙剑四",
-      "prompt": "仙剑4游戏中，云天河有（ ）个技能",
+      "prompt": "仙剑4战斗内外，云天河共有（ ）个技能",
       "options": [
         {
           "key": "A",

@@ -78,6 +78,9 @@
     resultKicker: document.querySelector("#result-kicker"),
     resultTitle: document.querySelector("#result-title"),
     resultMessage: document.querySelector("#result-message"),
+    resultTabs: document.querySelector("#result-tabs"),
+    resultTabButtons: [...document.querySelectorAll("[data-result-tab]")],
+    resultTabPanels: [...document.querySelectorAll("[data-result-tab-panel]")],
     scorePanel: document.querySelector("#score-panel"),
     scoreValue: document.querySelector("#score-value"),
     sectionScorePanel: document.querySelector("#section-score-panel"),
@@ -127,6 +130,7 @@
     retakeChecking: false,
     screenSwitchCycleOpen: false,
     reviewFilter: "all",
+    activeResultTab: "summary",
     leaderboardInterval: null,
   };
 
@@ -192,6 +196,12 @@
         state.reviewFilter = button.dataset.reviewFilter || "all";
         if (state.attempt) renderAnswerReview(state.attempt);
       });
+    }
+    for (const button of elements.resultTabButtons) {
+      button.addEventListener("click", () => {
+        setResultTab(button.dataset.resultTab || "summary");
+      });
+      button.addEventListener("keydown", handleResultTabKeydown);
     }
     elements.feedbackSubmitButton.addEventListener("click", () => {
       if (state.attempt) submitFeedback(state.attempt);
@@ -799,6 +809,8 @@
     renderSectionScores(attempt);
     renderAnswerReview(attempt);
     startLeaderboard(attempt);
+    state.activeResultTab = "summary";
+    setupResultTabs(attempt);
 
     const answered = attempt.questionIds.filter((id) => attempt.answers[id]).length;
     const rows = [
@@ -838,6 +850,65 @@
       elements.retakeCheckButton.disabled = false;
       window.setTimeout(() => checkRetakePermission(attempt), 300);
     }
+  }
+
+  function setupResultTabs(attempt) {
+    const available = new Set(["summary", "join"]);
+    if (Array.isArray(attempt.reviewItems) && attempt.reviewItems.length) {
+      available.add("answer");
+    }
+    if (cloudConfigured()) {
+      available.add("leaderboard");
+      available.add("province");
+      available.add("feedback");
+    }
+
+    for (const button of elements.resultTabButtons) {
+      const tabName = button.dataset.resultTab || "";
+      const isAvailable = available.has(tabName);
+      button.hidden = !isAvailable;
+      button.disabled = !isAvailable;
+    }
+
+    setResultTab(available.has(state.activeResultTab) ? state.activeResultTab : "summary");
+  }
+
+  function setResultTab(tabName, { focus = false } = {}) {
+    const targetButton = elements.resultTabButtons.find(
+      (button) => button.dataset.resultTab === tabName && !button.hidden,
+    );
+    const activeTab = targetButton?.dataset.resultTab || "summary";
+    state.activeResultTab = activeTab;
+
+    for (const button of elements.resultTabButtons) {
+      const isActive = button.dataset.resultTab === activeTab && !button.hidden;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-selected", String(isActive));
+      button.tabIndex = isActive ? 0 : -1;
+    }
+
+    for (const panel of elements.resultTabPanels) {
+      const isActive = panel.dataset.resultTabPanel === activeTab;
+      panel.hidden = !isActive;
+      panel.classList.toggle("is-active", isActive);
+    }
+
+    if (focus) targetButton?.focus();
+  }
+
+  function handleResultTabKeydown(event) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    const buttons = elements.resultTabButtons.filter((button) => !button.hidden);
+    if (!buttons.length) return;
+    const currentIndex = buttons.indexOf(event.currentTarget);
+    let nextIndex = currentIndex;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = buttons.length - 1;
+    if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+    if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % buttons.length;
+    event.preventDefault();
+    const nextButton = buttons[nextIndex];
+    setResultTab(nextButton.dataset.resultTab || "summary", { focus: true });
   }
 
   function renderSectionScores(attempt) {
@@ -968,16 +1039,8 @@
 
   function startLeaderboard(attempt) {
     stopLeaderboardRefresh();
-    if (!cloudConfigured()) {
-      elements.leaderboardPanel.hidden = true;
-      elements.provinceStatsPanel.hidden = true;
-      elements.feedbackPanel.hidden = true;
-      return;
-    }
+    if (!cloudConfigured()) return;
 
-    elements.leaderboardPanel.hidden = false;
-    elements.provinceStatsPanel.hidden = false;
-    elements.feedbackPanel.hidden = false;
     loadLeaderboard(attempt);
     loadProvinceStats(attempt);
     state.leaderboardInterval = window.setInterval(() => {

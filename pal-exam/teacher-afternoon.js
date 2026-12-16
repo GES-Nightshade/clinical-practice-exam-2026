@@ -28,6 +28,7 @@
     lastUpdated: document.querySelector("#last-updated"),
     refreshButton: document.querySelector("#refresh-button"),
     exportButton: document.querySelector("#export-button"),
+    exportQuestionStatsButton: document.querySelector("#export-question-stats-button"),
     logoutButton: document.querySelector("#logout-button"),
     searchInput: document.querySelector("#search-input"),
     statusFilter: document.querySelector("#status-filter"),
@@ -89,6 +90,7 @@
     elements.passwordResetButton.addEventListener("click", handlePasswordReset);
     elements.refreshButton.addEventListener("click", () => loadRecords(false));
     elements.exportButton.addEventListener("click", exportCsv);
+    elements.exportQuestionStatsButton.addEventListener("click", exportQuestionAccuracy);
     elements.logoutButton.addEventListener("click", logout);
     elements.openGateButton.addEventListener("click", openExamGate);
     elements.closeGateButton.addEventListener("click", closeExamGate);
@@ -406,7 +408,7 @@
   function filteredRecords() {
     return state.records.filter((record) => {
       const statusMatch = state.status === "all" || record.status === state.status;
-      const text = `${record.nickname || ""} ${record.province || ""}`.toLowerCase();
+      const text = `${record.nickname || ""} ${record.province || ""} ${record.first_choice_school_name || ""} ${record.admission_school_name || ""}`.toLowerCase();
       return statusMatch && (!state.filter || text.includes(state.filter));
     });
   }
@@ -422,6 +424,8 @@
       row.append(
         cell(record.nickname),
         cell(record.province || "散修"),
+        cell(record.first_choice_school_name || "未填报"),
+        cell(admissionResultLabel(record)),
         cell(formatScore(record.score), "score-cell"),
         cell(`${record.correct_count} / 100`)
       );
@@ -458,6 +462,19 @@
     element.textContent = text || "—";
     if (className) element.className = className;
     return element;
+  }
+
+  function admissionResultLabel(record) {
+    if (record.status === "invalidated") return "问卷作废";
+    if (record.first_choice_admitted && record.admission_school_name) {
+      return `一志愿上岸：${record.admission_school_name}`;
+    }
+    if (record.admission_school_name) {
+      return record.first_choice_school_name
+        ? `调剂录取：${record.admission_school_name}`
+        : `常规志愿录取：${record.admission_school_name}`;
+    }
+    return record.first_choice_school_name ? "尚未录取/待完成志愿" : "未填报";
   }
 
   async function ensureExamBank() {
@@ -516,6 +533,8 @@
     elements.detailTitle.textContent = `${record.nickname} · 逐题明细`;
     elements.detailSummary.textContent =
       `${record.province || "散修"}｜` +
+      `${record.first_choice_school_name ? `第一志愿 ${record.first_choice_school_name}` : "未填一志愿"}｜` +
+      `${admissionResultLabel(record)}｜` +
       `${invalid ? "问卷作废（计 0 分）" : `得分 ${formatScore(record.score)} / 100`}｜` +
       `答对 ${record.correct_count} / 100`;
     elements.detailList.replaceChildren();
@@ -656,13 +675,79 @@
     return data;
   }
 
+  async function exportQuestionAccuracy() {
+    try {
+      await ensureExamBank();
+    } catch (error) {
+      showToast(`无法导出题目正确率：${error.message}`);
+      return;
+    }
+
+    const records = state.records.filter((record) => record.status === "completed");
+    const questions = [...state.bankQuestions.entries()].sort(
+      (left, right) => Number(left[0]) - Number(right[0]),
+    );
+    const rows = [
+      [
+        "题号",
+        "作品",
+        "题目",
+        "出题人",
+        "难度",
+        "作答人数",
+        "答对人数",
+        "正确率",
+      ],
+      ...questions.map(([questionId, question]) => {
+        let answered = 0;
+        let correct = 0;
+        for (const record of records) {
+          const rawAnswer =
+            record.answers?.[questionId] ?? record.answers?.[String(questionId)];
+          const selected = String(rawAnswer || "").toUpperCase();
+          if (!selected) continue;
+          answered += 1;
+          if (selected === question.answer) correct += 1;
+        }
+        const accuracy = answered > 0 ? `${((correct / answered) * 100).toFixed(1)}%` : "0.0%";
+        return [
+          questionId,
+          question.sourceSheet,
+          question.prompt,
+          question.setter,
+          question.difficulty,
+          answered,
+          correct,
+          accuracy,
+        ];
+      }),
+    ];
+
+    downloadCsv(rows, `题目正确率-${formatFileDate(new Date())}.csv`);
+    showToast(`已导出 ${questions.length} 道题的正确率`);
+  }
+
   function exportCsv() {
     const records = filteredRecords();
     const rows = [
-      ["昵称", "所属地域", "得分", "答对题数", "状态", "作废原因", "开始时间", "提交时间", "考试编号"],
+      [
+        "昵称",
+        "所属地域",
+        "第一志愿",
+        "录取结果",
+        "得分",
+        "答对题数",
+        "状态",
+        "作废原因",
+        "开始时间",
+        "提交时间",
+        "考试编号",
+      ],
       ...records.map((record) => [
         record.nickname,
         record.province || "散修",
+        record.first_choice_school_name || "未填报",
+        admissionResultLabel(record),
         formatScore(record.score),
         `${record.correct_count}/100`,
         record.status === "invalidated" ? "问卷作废" : "正常提交",

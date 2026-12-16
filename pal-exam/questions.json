@@ -2985,31 +2985,31 @@
       "id": 97,
       "sourceSerial": 97,
       "sourceSheet": "跨代题目",
-      "prompt": "以下哪一代游戏中未出现乾坤一掷？",
+      "prompt": "以下被使用最多代数的属性相克关系是?",
       "options": [
         {
           "key": "A",
-          "text": "仙剑一",
+          "text": "风雷水火土",
           "correct": false
         },
         {
           "key": "B",
-          "text": "仙剑二",
+          "text": "水火雷风土",
           "correct": true
         },
         {
           "key": "C",
-          "text": "仙剑三",
+          "text": "风雷土水火",
           "correct": false
         },
         {
           "key": "D",
-          "text": "仙剑四",
+          "text": "水火土雷风",
           "correct": false
         }
       ],
       "answer": "B",
-      "setter": "葵羽",
+      "setter": "拉文克劳的小狮子",
       "difficulty": "易"
     },
     {
@@ -3047,26 +3047,26 @@
       "id": 99,
       "sourceSerial": 99,
       "sourceSheet": "跨代题目",
-      "prompt": "以下哪样道具在两部及以上游戏中提及？",
+      "prompt": "龙葵本人在哪一代游戏中出场过？",
       "options": [
         {
           "key": "A",
-          "text": "射影寒砂",
+          "text": "仙五",
           "correct": false
         },
         {
           "key": "B",
-          "text": "赤雪流珠丹",
+          "text": "仙六",
           "correct": true
         },
         {
           "key": "C",
-          "text": "九转还魂珠",
+          "text": "仙七",
           "correct": false
         },
         {
           "key": "D",
-          "text": "七宝琉璃花",
+          "text": "都没有出场",
           "correct": false
         }
       ],

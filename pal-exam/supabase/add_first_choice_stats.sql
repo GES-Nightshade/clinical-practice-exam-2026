@@ -53,6 +53,10 @@ begin
     return jsonb_build_object('ok', false, 'message', '第一志愿门派不存在。');
   end if;
 
+  delete from public.exam_first_choices
+  where nickname_key = v_attempt.nickname_key
+    and attempt_id <> v_attempt.attempt_id;
+
   insert into public.exam_first_choices (
     attempt_id, nickname, nickname_key, school_id, score
   )
@@ -68,6 +72,10 @@ begin
   select school_id into v_recorded_school
   from public.exam_first_choices
   where attempt_id = v_attempt_id;
+
+  if v_recorded_school is null then
+    return jsonb_build_object('ok', false, 'message', '第一志愿记录失败，请重试。');
+  end if;
 
   return jsonb_build_object('ok', true, 'school_id', v_recorded_school);
 end;

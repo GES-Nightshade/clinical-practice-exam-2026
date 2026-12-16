@@ -88,11 +88,12 @@ as $$
       s.min_score,
       s.sort_order,
       count(fc.attempt_id)::integer as first_choice_count,
-      count(fc.attempt_id) filter (
-        where fc.score >= s.min_score
-      )::integer as admitted_count
+      count(fa.id)::integer as admitted_count
     from public.exam_admission_schools s
     left join public.exam_first_choices fc on fc.school_id = s.id
+    left join public.exam_admissions fa
+      on fa.attempt_id = fc.attempt_id
+      and fa.school_id = fc.school_id
     group by s.id, s.name, s.tier, s.min_score, s.sort_order
   ),
   ranked as (
@@ -200,3 +201,46 @@ revoke all on function public.clear_first_choice_after_archive() from public;
 grant execute on function public.exam_record_first_choice(text, text) to anon, authenticated;
 grant execute on function public.exam_first_choice_stats() to anon, authenticated;
 grant execute on function public.exam_consume_retake(text) to anon, authenticated;
+
+create or replace function public.teacher_list_exam_attempts()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'id', e.id,
+        'attempt_id', e.attempt_id,
+        'nickname', e.nickname,
+        'province', e.province,
+        'question_ids', e.question_ids,
+        'answers', e.answers,
+        'correct_count', e.correct_count,
+        'score', e.score,
+        'status', e.status,
+        'submit_reason', e.submit_reason,
+        'started_at', e.started_at,
+        'completed_at', e.completed_at,
+        'first_choice_school_id', fc.school_id,
+        'first_choice_school_name', fcs.name,
+        'admission_school_id', a.school_id,
+        'admission_school_name', ads.name,
+        'first_choice_admitted',
+          (fc.school_id is not null and a.school_id = fc.school_id)
+      )
+      order by e.completed_at desc
+    ),
+    '[]'::jsonb
+  )
+  from public.exam_attempts e
+  left join public.exam_first_choices fc on fc.attempt_id = e.attempt_id
+  left join public.exam_admission_schools fcs on fcs.id = fc.school_id
+  left join public.exam_admissions a on a.attempt_id = e.attempt_id
+  left join public.exam_admission_schools ads on ads.id = a.school_id;
+$$;
+
+revoke all on function public.teacher_list_exam_attempts() from public;
+grant execute on function public.teacher_list_exam_attempts() to anon, authenticated;

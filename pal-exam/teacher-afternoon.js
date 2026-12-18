@@ -11,6 +11,7 @@
     bankQuestions: new Map(),
     bankError: null,
     detailRecord: null,
+    gateMode: "duration",
   };
 
   const elements = {
@@ -37,6 +38,12 @@
     gateStatusText: document.querySelector("#gate-status-text"),
     gateState: document.querySelector("#gate-state"),
     durationInput: document.querySelector("#duration-input"),
+    gateModeButtons: [...document.querySelectorAll("[data-gate-mode]")],
+    gateDurationField: document.querySelector("#gate-duration-field"),
+    gateStartField: document.querySelector("#gate-start-field"),
+    gateEndField: document.querySelector("#gate-end-field"),
+    gateStartInput: document.querySelector("#gate-start-input"),
+    gateEndInput: document.querySelector("#gate-end-input"),
     openGateButton: document.querySelector("#open-gate-button"),
     closeGateButton: document.querySelector("#close-gate-button"),
     examQr: document.querySelector("#exam-qr"),
@@ -94,6 +101,12 @@
     elements.logoutButton.addEventListener("click", logout);
     elements.openGateButton.addEventListener("click", openExamGate);
     elements.closeGateButton.addEventListener("click", closeExamGate);
+    for (const button of elements.gateModeButtons) {
+      button.addEventListener("click", () => {
+        setGateMode(button.dataset.gateMode || "duration");
+      });
+    }
+    initializeGateScheduleInputs();
     elements.manualRetakeButton.addEventListener("click", () => {
       const nickname = elements.manualNickname.value.trim();
       if (!nickname) {
@@ -842,6 +855,55 @@
     window.location.reload();
   }
 
+  function toDateTimeLocalValue(date) {
+    const pad = (value) => String(value).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  function initializeGateScheduleInputs() {
+    const now = new Date();
+    const end = new Date(now.getTime() + 2 * 60 * 60 * 1000);
+    if (!elements.gateStartInput.value) {
+      elements.gateStartInput.value = toDateTimeLocalValue(now);
+    }
+    if (!elements.gateEndInput.value) {
+      elements.gateEndInput.value = toDateTimeLocalValue(end);
+    }
+    setGateMode(state.gateMode);
+  }
+
+  function setGateMode(mode) {
+    state.gateMode = mode === "range" ? "range" : "duration";
+    const isRange = state.gateMode === "range";
+    for (const button of elements.gateModeButtons) {
+      const active = button.dataset.gateMode === state.gateMode;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-selected", String(active));
+    }
+    elements.gateDurationField.hidden = isRange;
+    elements.gateStartField.hidden = !isRange;
+    elements.gateEndField.hidden = !isRange;
+    elements.openGateButton.textContent = isRange ? "按时间段开放" : "开放考试";
+  }
+
+  function readGateSchedule() {
+    const start = new Date(elements.gateStartInput.value);
+    const end = new Date(elements.gateEndInput.value);
+    if (!elements.gateStartInput.value || Number.isNaN(start.getTime())) {
+      throw new Error("请填写有效的开放时间。");
+    }
+    if (!elements.gateEndInput.value || Number.isNaN(end.getTime())) {
+      throw new Error("请填写有效的关闭时间。");
+    }
+    if (end <= start) {
+      throw new Error("关闭时间必须晚于开放时间。");
+    }
+    if (end <= new Date()) {
+      throw new Error("关闭时间必须晚于当前时间。");
+    }
+    return { start, end };
+  }
+
   async function loadGate() {
     try {
       const response = await fetch(
@@ -864,15 +926,26 @@
 
   function renderGate(data) {
     const open = Boolean(data?.open);
-    elements.gateState.textContent = open ? "开放中" : data?.enabled ? "已关闭" : "未开启";
+    const phase = data?.phase || (open ? "open" : data?.enabled ? "ended" : "disabled");
+    elements.gateState.textContent =
+      phase === "open"
+        ? "开放中"
+        : phase === "scheduled"
+          ? "待开放"
+          : phase === "ended"
+            ? "已结束"
+            : "未开启";
     elements.gateState.classList.toggle("is-open", open);
     elements.closeGateButton.disabled = !data?.enabled;
 
-    if (open) {
+    if (phase === "open") {
       elements.gateStatusText.textContent =
         `考试开放中，${formatDateTime(data.close_at)} 自动关闭；不校验位置。`;
-    } else if (data?.enabled) {
-      elements.gateStatusText.textContent = "考试当前未开放，学生暂时不能开始。";
+    } else if (phase === "scheduled") {
+      elements.gateStatusText.textContent =
+        `考试将于 ${formatDateTime(data.open_at)} 开放，${formatDateTime(data.close_at)} 自动关闭。`;
+    } else if (phase === "ended") {
+      elements.gateStatusText.textContent = "考试开放时间已结束，当前不能开始答题。";
     } else {
       elements.gateStatusText.textContent = "考试尚未开放，学生目前不能开始。";
     }
@@ -880,31 +953,44 @@
 
   async function openExamGate() {
     elements.openGateButton.disabled = true;
-    elements.openGateButton.textContent = "正在开放…";
+    elements.openGateButton.textContent = "正在设置…";
     try {
-      const duration = Math.max(
-        5,
-        Math.min(240, Number(elements.durationInput.value) || 120)
-      );
+      let endpoint = "teacher_open_exam_gate";
+      let body;
+      let successMessage = "考试已开放";
+      if (state.gateMode === "range") {
+        const { start, end } = readGateSchedule();
+        endpoint = "teacher_schedule_exam_gate";
+        body = {
+          p_open_at: start.toISOString(),
+          p_close_at: end.toISOString(),
+        };
+        successMessage = "已设置考试开放时间段";
+      } else {
+        const duration = Math.max(
+          5,
+          Math.min(240, Number(elements.durationInput.value) || 120)
+        );
+        body = { p_duration_minutes: duration };
+      }
       const response = await fetch(
-        `${baseUrl()}/rest/v1/rpc/teacher_open_exam_gate`,
+        `${baseUrl()}/rest/v1/rpc/${endpoint}`,
         {
           method: "POST",
           headers: authHeaders(),
-          body: JSON.stringify({
-            p_duration_minutes: duration,
-          }),
+          body: JSON.stringify(body),
         }
       );
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
-      showToast("考试已开放");
+      if (!data?.ok) throw new Error(data?.message || "设置失败");
+      showToast(successMessage);
       await loadGate();
     } catch (error) {
-      showToast(`开放失败：${error.message || error}`);
+      showToast(`设置失败：${error.message || error}`);
     } finally {
       elements.openGateButton.disabled = false;
-      elements.openGateButton.textContent = "开放考试";
+      setGateMode(state.gateMode);
     }
   }
 

@@ -874,3 +874,42 @@ tbody tr:last-child td {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.gate-mode-tabs {
+  display: inline-flex;
+  margin-top: 16px;
+  padding: 4px;
+  border: 1px solid #d8dfda;
+  border-radius: 10px;
+  background: #f3f6f3;
+  gap: 4px;
+}
+
+.gate-mode-tabs button {
+  min-height: 32px;
+  padding: 0 14px;
+  color: #65746e;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.gate-mode-tabs button.is-active {
+  color: var(--teal-strong);
+  border-color: #c7d8d0;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(24, 61, 54, 0.08);
+}
+
+.gate-controls .gate-range-field {
+  width: 218px;
+  grid-template-columns: 1fr;
+}
+
+.gate-controls .gate-range-field input {
+  border-radius: 9px;
+}

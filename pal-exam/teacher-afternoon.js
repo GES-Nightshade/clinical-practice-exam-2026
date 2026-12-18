@@ -44,6 +44,12 @@
     gateEndField: document.querySelector("#gate-end-field"),
     gateStartInput: document.querySelector("#gate-start-input"),
     gateEndInput: document.querySelector("#gate-end-input"),
+    onlineTotal: document.querySelector("#online-total"),
+    onlineExamCount: document.querySelector("#online-exam-count"),
+    onlineEntryCount: document.querySelector("#online-entry-count"),
+    onlineResultCount: document.querySelector("#online-result-count"),
+    onlineStatus: document.querySelector("#online-status"),
+    onlineUsers: document.querySelector("#online-users"),
     openGateButton: document.querySelector("#open-gate-button"),
     closeGateButton: document.querySelector("#close-gate-button"),
     examQr: document.querySelector("#exam-qr"),
@@ -372,6 +378,7 @@
       elements.lastUpdated.textContent = `最后更新：${formatDateTime(new Date().toISOString())}`;
       await loadFeedback();
       await loadGate();
+      await loadOnlineStatus();
       try {
         await ensureExamBank();
       } catch (error) {
@@ -902,6 +909,66 @@
       throw new Error("关闭时间必须晚于当前时间。");
     }
     return { start, end };
+  }
+
+  async function loadOnlineStatus() {
+    try {
+      const response = await fetch(
+        `${baseUrl()}/rest/v1/rpc/teacher_get_online_status`,
+        {
+          method: "POST",
+          headers: authHeaders(),
+          body: "{}",
+        }
+      );
+      const data = await response.json();
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.message || `HTTP ${response.status}`);
+      }
+      renderOnlineStatus(data);
+    } catch (error) {
+      elements.onlineStatus.textContent =
+        "在线统计暂时不可用，请确认已执行在线状态数据库迁移。";
+    }
+  }
+
+  function renderOnlineStatus(data) {
+    const total = Number(data.total_count) || 0;
+    elements.onlineTotal.textContent = String(total);
+    elements.onlineExamCount.textContent = String(Number(data.exam_count) || 0);
+    elements.onlineEntryCount.textContent = String(Number(data.entry_count) || 0);
+    elements.onlineResultCount.textContent = String(Number(data.result_count) || 0);
+    elements.onlineStatus.textContent =
+      `最近 75 秒活跃设备 · 最后更新：${formatDateTime(data.updated_at)}`;
+    elements.onlineUsers.replaceChildren();
+
+    const labels = {
+      exam: "答题中",
+      entry: "入场页",
+      first_choice: "一志愿填报",
+      result: "查看结果",
+      other: "其他页面",
+    };
+    const users = Array.isArray(data.users) ? data.users : [];
+    if (!users.length) {
+      const empty = document.createElement("span");
+      empty.className = "online-user-chip";
+      empty.textContent = "当前暂无在线学生";
+      elements.onlineUsers.append(empty);
+      return;
+    }
+
+    for (const user of users) {
+      const chip = document.createElement("span");
+      chip.className = "online-user-chip";
+      if (user.page_state === "exam") chip.classList.add("is-exam");
+      const name = document.createElement("strong");
+      name.textContent = user.nickname || "未填写昵称";
+      const stateText = document.createElement("em");
+      stateText.textContent = labels[user.page_state] || "在线";
+      chip.append(name, stateText);
+      elements.onlineUsers.append(chip);
+    }
   }
 
   async function loadGate() {

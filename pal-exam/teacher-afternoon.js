@@ -83,14 +83,21 @@
       return;
     }
 
-    state.session = {
-      access_token: config.anonKey,
-      refresh_token: null,
-      expires_at: Date.now() + 365 * 24 * 60 * 60 * 1000,
-      email: "公开教师端",
-    };
-    showDashboard();
-    await loadRecords();
+    state.session = readSession();
+    try {
+      if (state.session && (await ensureFreshSession())) {
+        await verifyTeacherWhitelist(state.session.access_token);
+        showDashboard();
+        await loadRecords();
+      } else {
+        clearSession();
+        showLogin();
+      }
+    } catch (error) {
+      clearSession();
+      showLogin();
+      showLoginMessage(error.message || "请重新登录教师端。");
+    }
     window.setInterval(() => {
       if (!elements.dashboardView.hidden) loadRecords(true);
     }, 15000);
@@ -148,6 +155,25 @@
     return Boolean(config.url && config.anonKey);
   }
 
+  async function verifyTeacherWhitelist(accessToken) {
+    const response = await fetch(`${baseUrl()}/rest/v1/rpc/is_exam_teacher`, {
+      method: "POST",
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: "{}",
+    });
+    const allowed = await response.json().catch(() => false);
+    if (!response.ok) {
+      throw new Error("无法验证教师权限，请稍后重试。");
+    }
+    if (allowed !== true) {
+      throw new Error("该邮箱尚未加入教师白名单，请联系管理员在 Supabase 中添加。");
+    }
+  }
+
   async function handleLogin(event) {
     event.preventDefault();
     showLoginMessage("");
@@ -183,6 +209,7 @@
         throw new Error(rawMessage || "邮箱或密码不正确");
       }
 
+      await verifyTeacherWhitelist(data.access_token);
       state.session = {
         access_token: data.access_token,
         refresh_token: data.refresh_token,
@@ -227,6 +254,7 @@
       }
 
       if (data.access_token) {
+        await verifyTeacherWhitelist(data.access_token);
         state.session = {
           access_token: data.access_token,
           refresh_token: data.refresh_token,
@@ -401,7 +429,7 @@
   function showDashboard() {
     elements.loginView.hidden = true;
     elements.dashboardView.hidden = false;
-    elements.sessionBadge.textContent = "无需登录";
+    elements.sessionBadge.textContent = state.session?.email || "已登录";
     renderQrCode();
   }
 
@@ -859,6 +887,7 @@
   }
 
   function logout() {
+    clearSession();
     window.location.reload();
   }
 

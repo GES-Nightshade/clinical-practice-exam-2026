@@ -1843,7 +1843,7 @@
         {
           "key": "A",
           "text": "锟",
-          "correct": true
+          "correct": false
         },
         {
           "key": "B",
@@ -1858,10 +1858,10 @@
         {
           "key": "D",
           "text": "岐",
-          "correct": false
+          "correct": true
         }
       ],
-      "answer": "A",
+      "answer": "D",
       "setter": "葵羽",
       "difficulty": "难"
     },

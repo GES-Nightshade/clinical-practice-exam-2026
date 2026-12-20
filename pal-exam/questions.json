@@ -195,7 +195,7 @@
       "id": 7,
       "sourceSerial": 17,
       "sourceSheet": "仙剑一",
-      "prompt": "林家已经办了几次招亲？",
+      "prompt": "林家一共办了几次招亲?",
       "options": [
         {
           "key": "A",

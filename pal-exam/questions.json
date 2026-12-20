@@ -856,12 +856,12 @@
         {
           "key": "B",
           "text": "江山社稷图",
-          "correct": true
+          "correct": false
         },
         {
           "key": "C",
           "text": "山川社稷图",
-          "correct": false
+          "correct": true
         },
         {
           "key": "D",
@@ -869,7 +869,7 @@
           "correct": false
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "setter": "葵羽",
       "difficulty": "易"
     },

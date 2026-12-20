@@ -66,6 +66,7 @@
     detailSummary: document.querySelector("#detail-summary"),
     detailList: document.querySelector("#detail-list"),
     detailClose: document.querySelector("#detail-close"),
+    exportAdmissionNoticeButton: document.querySelector("#export-admission-notice-button"),
     exportDetailButton: document.querySelector("#export-detail-button"),
     toast: document.querySelector("#teacher-toast"),
   };
@@ -138,6 +139,10 @@
       if (event.target === elements.detailModal) closeDetail();
     });
     elements.exportDetailButton.addEventListener("click", exportDetailCsv);
+    elements.exportAdmissionNoticeButton.addEventListener(
+      "click",
+      downloadTeacherAdmissionNotice,
+    );
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !elements.detailModal.hidden) closeDetail();
     });
@@ -596,6 +601,14 @@
 
     state.detailRecord = record;
     const invalid = record.status === "invalidated";
+    const canDownloadAdmission =
+      record.status === "completed" &&
+      !record.is_banned &&
+      Boolean(record.admission_school_name);
+    elements.exportAdmissionNoticeButton.disabled = !canDownloadAdmission;
+    elements.exportAdmissionNoticeButton.title = canDownloadAdmission
+      ? ""
+      : "该考生尚未录取、成绩已作废或账号已封禁";
     elements.detailTitle.textContent = `${record.nickname} · 逐题明细`;
     elements.detailSummary.textContent =
       `${record.province || "散修"}｜` +
@@ -660,6 +673,63 @@
 
     elements.detailModal.hidden = false;
     elements.detailClose.focus();
+  }
+
+  async function downloadTeacherAdmissionNotice() {
+    const record = state.detailRecord;
+    if (
+      !record ||
+      record.status !== "completed" ||
+      record.is_banned ||
+      !record.admission_school_name
+    ) {
+      showToast("该考生没有可下载的录取通知书。");
+      return;
+    }
+    if (!window.PalAdmissionNotice?.render) {
+      showToast("录取通知书生成器加载失败，请刷新教师端。");
+      return;
+    }
+
+    elements.exportAdmissionNoticeButton.disabled = true;
+    elements.exportAdmissionNoticeButton.textContent = "正在生成…";
+    try {
+      const schools = window.__EXAM_ADMISSIONS__?.schools || [];
+      const school = schools.find(
+        (item) =>
+          item.id === record.admission_school_id ||
+          item.name === record.admission_school_name,
+      );
+      const blob = await window.PalAdmissionNotice.render({
+        nickname: record.nickname,
+        schoolName: record.admission_school_name,
+        tenet: school?.tenet || "",
+        slogan: school?.slogan || "",
+        score: record.score,
+        province: record.province || "散修",
+        completedAt: record.completed_at,
+        firstChoice: Boolean(record.first_choice_admitted),
+      });
+      const safe = (value) =>
+        String(value || "考生")
+          .replace(/[\\/:*?"<>|]/g, "_")
+          .trim()
+          .slice(0, 28);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `录取通知书_${safe(record.nickname)}_${safe(record.admission_school_name)}.png`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast("录取通知书已生成");
+    } catch (error) {
+      showToast(`生成失败：${error.message || error}`);
+    } finally {
+      elements.exportAdmissionNoticeButton.disabled = false;
+      elements.exportAdmissionNoticeButton.textContent = "下载录取通知书";
+    }
   }
 
   function optionSummary(question, answer) {

@@ -481,9 +481,17 @@
       const statusCell = document.createElement("td");
       const status = document.createElement("span");
       status.className = "status-pill";
-      if (record.status === "invalidated") status.classList.add("is-invalid");
-      status.textContent = record.status === "invalidated" ? "问卷作废" : "正常提交";
-      status.title = record.submit_reason || "";
+      if (record.status === "invalidated" || record.is_banned) {
+        status.classList.add("is-invalid");
+      }
+      status.textContent = record.is_banned
+        ? "取消并封禁"
+        : record.status === "invalidated"
+          ? "问卷作废"
+          : "正常提交";
+      status.title = record.is_banned
+        ? record.ban_reason || record.submit_reason || ""
+        : record.submit_reason || "";
       statusCell.append(status);
       row.append(statusCell, cell(formatDateTime(record.completed_at)));
 
@@ -497,9 +505,18 @@
       const resetButton = document.createElement("button");
       resetButton.className = "reset-button";
       resetButton.type = "button";
-      resetButton.textContent = "允许重考";
+      resetButton.textContent = record.is_banned ? "不可重考" : "允许重考";
+      resetButton.disabled = Boolean(record.is_banned);
       resetButton.addEventListener("click", () => resetRecord(record));
-      actionCell.append(detailButton, resetButton);
+
+      const banButton = document.createElement("button");
+      banButton.className = "ban-button";
+      banButton.type = "button";
+      banButton.textContent = record.is_banned ? "已封禁" : "取消并封禁";
+      banButton.disabled = Boolean(record.is_banned);
+      banButton.addEventListener("click", () => banRecord(record));
+
+      actionCell.append(detailButton, resetButton, banButton);
       row.append(actionCell);
       elements.resultsBody.append(row);
     }
@@ -513,6 +530,7 @@
   }
 
   function admissionResultLabel(record) {
+    if (record.is_banned) return "成绩取消/账号已封禁";
     if (record.status === "invalidated") return "问卷作废";
     if (record.first_choice_admitted && record.admission_school_name) {
       return `一志愿上岸：${record.admission_school_name}`;
@@ -685,6 +703,36 @@
     return Uint8Array.from(binary, (character) => character.charCodeAt(0));
   }
 
+  async function banRecord(record) {
+    const reason = window.prompt(
+      `确认取消昵称“${record.nickname}”的成绩并永久封禁该账号吗？\n请输入封禁原因（可留空）：`,
+      record.ban_reason || "违规行为",
+    );
+    if (reason === null) return;
+
+    try {
+      const response = await fetch(
+        `${baseUrl()}/rest/v1/rpc/teacher_invalidate_and_ban`,
+        {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({
+            p_nickname: record.nickname,
+            p_reason: reason.trim(),
+          }),
+        },
+      );
+      const data = await response.json();
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.message || `HTTP ${response.status}`);
+      }
+      showToast("成绩已取消，账号已封禁");
+      await loadRecords();
+    } catch (error) {
+      showToast(`操作失败：${error.message}`);
+    }
+  }
+
   async function resetRecord(record) {
     const confirmed = window.confirm(
       `确认授权昵称“${record.nickname}”重考一次吗？原记录会归档保留。`
@@ -798,8 +846,14 @@
         admissionResultLabel(record),
         formatScore(record.score),
         `${record.correct_count}/100`,
-        record.status === "invalidated" ? "问卷作废" : "正常提交",
-        record.submit_reason || "",
+        record.is_banned
+          ? "取消成绩并封禁"
+          : record.status === "invalidated"
+            ? "问卷作废"
+            : "正常提交",
+        record.is_banned
+          ? record.ban_reason || record.submit_reason || ""
+          : record.submit_reason || "",
         formatDateTime(record.started_at),
         formatDateTime(record.completed_at),
         record.attempt_id,

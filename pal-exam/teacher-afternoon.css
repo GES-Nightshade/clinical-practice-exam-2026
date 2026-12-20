@@ -736,6 +736,7 @@ tbody tr:last-child td {
   padding: 14px 25px 18px;
   justify-content: flex-end;
   border-top: 1px solid #e7ebe8;
+  gap: 8px;
 }
 
 .teacher-toast {

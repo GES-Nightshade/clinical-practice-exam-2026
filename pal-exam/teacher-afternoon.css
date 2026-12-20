@@ -558,6 +558,24 @@ tbody tr:last-child td {
   font-weight: 700;
 }
 
+.ban-button {
+  margin-left: 6px;
+  padding: 5px 8px;
+  color: #fff;
+  border: 1px solid #a8322b;
+  border-radius: 7px;
+  background: #b43a32;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.ban-button:disabled,
+.reset-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .detail-button {
   margin-right: 6px;
   padding: 5px 8px;

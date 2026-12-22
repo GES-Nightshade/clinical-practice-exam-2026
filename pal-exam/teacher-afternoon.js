@@ -111,7 +111,7 @@
     elements.passwordResetButton.addEventListener("click", handlePasswordReset);
     elements.refreshButton.addEventListener("click", () => loadRecords(false));
     elements.exportButton.addEventListener("click", exportCsv);
-    elements.exportQuestionStatsButton.addEventListener("click", exportQuestionAccuracy);
+    elements.exportQuestionStatsButton.addEventListener("click", exportQuestionStatistics);
     elements.logoutButton.addEventListener("click", logout);
     elements.openGateButton.addEventListener("click", openExamGate);
     elements.closeGateButton.addEventListener("click", closeExamGate);
@@ -841,18 +841,32 @@
     return data;
   }
 
-  async function exportQuestionAccuracy() {
+  async function exportQuestionStatistics() {
     try {
       await ensureExamBank();
     } catch (error) {
-      showToast(`无法导出题目正确率：${error.message}`);
+      showToast(`无法导出逐题作答统计：${error.message}`);
       return;
     }
 
-    const records = state.records.filter((record) => record.status === "completed");
+    const records = state.records.filter(
+      (record) => record.status === "completed" && !record.is_banned,
+    );
     const questions = [...state.bankQuestions.entries()].sort(
       (left, right) => Number(left[0]) - Number(right[0]),
     );
+    const optionKeys = [
+      ...new Set(
+        questions.flatMap(([, question]) =>
+          (question.options || []).map((option) => String(option.key || "").toUpperCase()),
+        ),
+      ),
+    ]
+      .filter(Boolean)
+      .sort((left, right) =>
+        left.localeCompare(right, "zh-CN", { numeric: true }),
+      );
+    const totalRecords = records.length;
     const rows = [
       [
         "题号",
@@ -860,37 +874,62 @@
         "题目",
         "出题人",
         "难度",
+        "正确答案",
+        ...optionKeys.flatMap((key) => [
+          `${key}选项`,
+          `${key}选择人数`,
+          `${key}选择占比`,
+        ]),
         "作答人数",
+        "未作答人数",
+        "作答率",
         "答对人数",
         "正确率",
       ],
       ...questions.map(([questionId, question]) => {
-        let answered = 0;
-        let correct = 0;
+        const optionCounts = new Map(optionKeys.map((key) => [key, 0]));
         for (const record of records) {
           const rawAnswer =
             record.answers?.[questionId] ?? record.answers?.[String(questionId)];
           const selected = String(rawAnswer || "").toUpperCase();
-          if (!selected) continue;
-          answered += 1;
-          if (selected === question.answer) correct += 1;
+          if (optionCounts.has(selected)) {
+            optionCounts.set(selected, optionCounts.get(selected) + 1);
+          }
         }
+        const answered = [...optionCounts.values()].reduce((sum, count) => sum + count, 0);
+        const unanswered = Math.max(0, totalRecords - answered);
+        const correctAnswer = String(question.answer || "").toUpperCase();
+        const correct = optionCounts.get(correctAnswer) || 0;
+        const answerRate = totalRecords > 0 ? `${((answered / totalRecords) * 100).toFixed(1)}%` : "0.0%";
         const accuracy = answered > 0 ? `${((correct / answered) * 100).toFixed(1)}%` : "0.0%";
+        const optionCells = optionKeys.flatMap((key) => {
+          const option = (question.options || []).find(
+            (item) => String(item.key || "").toUpperCase() === key,
+          );
+          const count = optionCounts.get(key) || 0;
+          const share = answered > 0 ? `${((count / answered) * 100).toFixed(1)}%` : "0.0%";
+          return [`${key}. ${option?.text || ""}`, count, share];
+        });
         return [
           questionId,
           question.sourceSheet,
           question.prompt,
           question.setter,
           question.difficulty,
+          correctAnswer,
+          ...optionCells,
           answered,
+          unanswered,
+          answerRate,
           correct,
           accuracy,
         ];
       }),
     ];
 
-    downloadCsv(rows, `题目正确率-${formatFileDate(new Date())}.csv`);
-    showToast(`已导出 ${questions.length} 道题的正确率`);
+    downloadCsv(rows, `逐题作答统计-${formatFileDate(new Date())}.csv`, {
+      message: `已导出 ${questions.length} 道题的选项作答统计`,
+    });
   }
 
   function exportCsv() {
@@ -946,7 +985,7 @@
     showToast(`已导出 ${records.length} 条成绩`);
   }
 
-  function downloadCsv(rows, filename) {
+  function downloadCsv(rows, filename, { message = "逐题明细已导出" } = {}) {
     const csv = `\uFEFF${rows
       .map((row) =>
         row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",")
@@ -961,7 +1000,7 @@
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    showToast("逐题明细已导出");
+    showToast(message);
   }
 
   async function loadFeedback() {

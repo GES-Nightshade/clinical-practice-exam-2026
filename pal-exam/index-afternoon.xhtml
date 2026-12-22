@@ -12,7 +12,7 @@
     />
     <meta name="theme-color" content="#17352d" />
     <title>全国籼米统一招生考试</title>
-    <link rel="stylesheet" href="./styles-release-14.css" />
+    <link rel="stylesheet" href="./styles-release-15.css" />
   </head>
   <body>
     <div class="site-shell">
@@ -694,6 +694,54 @@
       </footer>
     </div>
 
+    <div class="announcement-backdrop" id="announcement-dialog" hidden="hidden">
+      <section
+        class="announcement-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="announcement-title"
+        aria-describedby="announcement-description"
+      >
+        <button
+          class="announcement-close"
+          id="announcement-close-button"
+          type="button"
+          aria-label="关闭考试提醒"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+        <span class="announcement-seal" aria-hidden="true">仙<br />学</span>
+        <div class="announcement-copy">
+          <p class="announcement-kicker">EXAM NOTICE · 仙学考试院</p>
+          <h2 id="announcement-title">本轮考试提醒</h2>
+          <p class="announcement-lead">
+            本轮考试将于 <strong>12月22日 22：00</strong> 正式关闭，排行榜统计情况同步截止。
+          </p>
+          <p class="announcement-description" id="announcement-description">
+            欢迎扫码关注仙学考试院官方账号，后续考试开放、数据统计、新一轮考试通知等相关信息将于官方账号继续更新。
+          </p>
+        </div>
+        <div class="announcement-qr">
+          <div class="announcement-qr-frame">
+            <img
+              src="./announcement-qr.jpg"
+              alt="仙学考试院官方账号二维码"
+              width="1026"
+              height="1024"
+              decoding="async"
+            />
+          </div>
+          <strong>仙学考试院官方账号</strong>
+          <span>扫码关注 · 获取后续考试信息</span>
+        </div>
+        <div class="announcement-actions">
+          <button class="primary-button compact" id="announcement-confirm-button" type="button">
+            我知道了
+          </button>
+        </div>
+      </section>
+    </div>
+
     <div class="dialog-backdrop" id="submit-dialog" hidden="hidden">
       <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
         <span class="dialog-icon" aria-hidden="true">
@@ -742,6 +790,6 @@
     <script src="./exam-config-afternoon.js"></script>
     <script src="./music-release-2.js"></script>
     <script src="./admissions-release-1.js"></script>
-    <script src="./app-release-26.js"></script>
+    <script src="./app-release-27.js"></script>
   </body>
 </html>
